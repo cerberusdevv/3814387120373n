@@ -1,6 +1,6 @@
 // Offline support for Strength Log.
 // Bump VERSION whenever you change files below, so phones pick up the new copy.
-const VERSION = "v1";
+const VERSION = "v2";
 const CACHE = "strength-log-" + VERSION;
 const SHELL = [
   "./",

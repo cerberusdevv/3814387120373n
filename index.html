@@ -57,6 +57,11 @@ h1{font-size:28px;line-height:34px;letter-spacing:-.5px;font-weight:600}
 .pills::-webkit-scrollbar{display:none}
 .pill{flex-shrink:0;padding:4px 16px;border-radius:999px;color:var(--onv);font-size:13px;font-weight:500;line-height:18px}
 .pill.on{background:var(--chip);color:var(--on);border:1px solid var(--ov);padding:3px 15px}
+.hdr-r{display:flex;align-items:center;gap:10px}
+.icbtn{display:flex;align-items:center;justify-content:center;width:40px;height:40px;margin:-4px -8px 0 0;border-radius:999px;color:var(--on)}
+.icbtn:active{background:var(--low)}
+.lsearch{display:flex;align-items:center;gap:8px;padding:0 20px 14px}
+.lsearch .inp{flex:1}
 .rest{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-size:12px;font-weight:500;padding-top:6px}
 .seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--low)}
 .seg button{padding:4px 12px;border-radius:999px;color:var(--onv);font-size:12px;font-weight:500}
@@ -2055,6 +2060,7 @@ const ICONS = {
   "back":'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
   "chev":'<path d="m9 18 6-6-6-6"/>',
   "x":'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  "search":'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
   "dots":'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
   "sun":'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
   "timer":'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
@@ -2082,6 +2088,7 @@ const ui = {
   entry: { ex: null, key: null, w: "", r: "8" },
   sheet: null, q: "", detailEx: null, tf: "3M", bodyMetric: "weight",
   selMuscle: null, showAllLifts: false, restEnd: 0,
+  logQ: null, // exercise search on the Log tab: null = closed, string = open
 };
 activeTab = ui.logDay || WORKOUT_DAYS[0];
 
@@ -2141,6 +2148,16 @@ function logSet(wRaw, rRaw) {
 const ACT = {
   nav(t) { ui.tab = t; ui.detailEx = null; ui.sheet = null; render(); window.scrollTo(0, 0); },
   day(d) { ui.logDay = d; activeTab = d; render(); },
+  logsearch() {
+    ui.logQ = ui.logQ === null ? "" : null; render();
+    // Focus right away (not in a timeout) so iPhone opens the keyboard on this tap.
+    if (ui.logQ !== null) { const el = document.getElementById("log-search"); if (el) el.focus({ preventScroll: true }); }
+  },
+  logpick(ex, el) {
+    const d = el.dataset.d; ui.logQ = null; ui.logDay = d; activeTab = d; ui.sel[d] = ex; render();
+    const row = [...document.querySelectorAll('[data-act="toggleex"]')].find(b => b.dataset.a === ex);
+    if (row) row.scrollIntoView({ block: "start" });
+  },
   toggleex(name) { ui.sel[ui.logDay] = ui.sel[ui.logDay] === name ? null : name; render(); },
   wstep(dir) { const inc = parseFloat(settings.increment) || 2.5; const cur = parseFloat(ui.entry.w); ui.entry.w = fmtNum(Math.max(0, (isNaN(cur) ? 0 : cur) + (+dir) * inc)); render(); },
   rstep(dir) { const cur = parseInt(ui.entry.r, 10); ui.entry.r = String(Math.max(1, (isNaN(cur) ? 0 : cur) + (+dir))); render(); },
@@ -2240,6 +2257,7 @@ document.addEventListener("input", e => {
   if (t.id === "w-in") ui.entry.w = t.value;
   else if (t.id === "r-in") ui.entry.r = t.value;
   else if (t.id === "sheet-search") { ui.q = t.value; refreshPickList(); }
+  else if (t.id === "log-search") { ui.logQ = t.value; const el = document.getElementById("log-results"); if (el) el.innerHTML = logSearchHtml(); }
 });
 setInterval(() => {
   const el = document.getElementById("rest-text"); if (!el) return;
@@ -2295,9 +2313,23 @@ function renderLog() {
   const left = Math.ceil((ui.restEnd - Date.now()) / 1000);
   const rest = left > 0 ? `<span class="rest" id="rest-pill">${ic("clock", 14)}<span id="rest-text" class="tn">Rest ${mmss(left)}</span></span>` : "";
   const strip = WORKOUT_DAYS.map(d => `<button class="dchip ${d === day ? "on" : ""}" data-act="day" data-a="${esc(d)}">${DAY_ABBR[dayShort(d)] || dayShort(d)}${d === td ? '<i class="tdot"></i>' : ""}</button>`).join("");
-  return `<header class="hdr"><div><h1>${day ? esc(dayName(day)) : "Rest day"}</h1><div class="sub tn">${esc(dstr)}</div></div>${rest}</header>
-    <div class="strip">${strip}</div>
+  const searching = ui.logQ !== null;
+  const sbtn = `<button class="icbtn" data-act="logsearch" aria-label="${searching ? "Close search" : "Search exercises"}">${ic(searching ? "x" : "search", 22)}</button>`;
+  const head = `<header class="hdr"><div><h1>${day ? esc(dayName(day)) : "Rest day"}</h1><div class="sub tn">${esc(dstr)}</div></div><div class="hdr-r">${rest}${sbtn}</div></header>`;
+  if (searching) return head + `<div class="lsearch"><input id="log-search" class="inp" type="search" placeholder="Search your exercises" value="${esc(ui.logQ)}" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></div>
+    <div class="pad"><ul class="list" id="log-results">${logSearchHtml()}</ul></div>`;
+  return head + `<div class="strip">${strip}</div>
     ${day ? workoutView(day) : restDayView()}`;
+}
+// Exercise search: looks through every workout day, today's day first.
+function logSearchHtml() {
+  const q = (ui.logQ || "").trim().toLowerCase();
+  const days = WORKOUT_DAYS.slice().sort((a, b) => (b === ui.logDay) - (a === ui.logDay));
+  const hits = [];
+  for (const d of days) for (const ex of getExOrder(d)) if (!q || ex.toLowerCase().includes(q)) hits.push([d, ex]);
+  if (!hits.length) return `<li><div class="row"><span class="sub">${q ? `No exercises match "${esc(ui.logQ.trim())}"` : "No exercises yet"}</span></div></li>`;
+  return hits.map(([d, ex]) => `<li><button class="row" data-act="logpick" data-a="${esc(ex)}" data-d="${esc(d)}">
+      <div class="l"><span class="body-lg" style="font-weight:500">${esc(ex)}</span><span class="sub" style="font-size:13px">${esc(dayName(d))} · ${DAY_ABBR[dayShort(d)] || dayShort(d)}</span></div>${ic("chev", 18)}</button></li>`).join("");
 }
 function restDayView() {
   const order = [1, 2, 3, 5, 6], dow = new Date().getDay();
