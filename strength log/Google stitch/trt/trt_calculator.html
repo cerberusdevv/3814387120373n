@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRT — Calculator — Setbook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#B8371D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4E2DD',
+        'light-on-primary-container': '#7A1E0C',
+        'light-secondary': '#5C564E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7E2D8',
+        'light-on-secondary-container': '#2B2723',
+        'light-surface': '#F4F1EA',
+        'light-surface-dim': '#E8E3D9',
+        'light-surface-bright': '#FAF8F4',
+        'light-surface-container-lowest': '#FAF8F4',
+        'light-surface-container-low': '#EDE9E0',
+        'light-surface-container': '#E5E0D5',
+        'light-surface-container-high': '#DDD7CC',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#666158',
+        'light-outline': '#8B857B',
+        'light-outline-variant': '#DDD7CC',
+        'light-error': '#B3261E',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#265C3B',
+        'light-on-success': '#FFFFFF',
+        'dark-primary': '#E05A3F',
+        'dark-on-primary': '#2B0802',
+        'dark-primary-container': '#541A0E',
+        'dark-on-primary-container': '#FFDAD2',
+        'dark-secondary': '#C4BEB4',
+        'dark-on-secondary': '#2B2723',
+        'dark-secondary-container': '#34302B',
+        'dark-on-secondary-container': '#EAE5DC',
+        'dark-surface': '#1B1917',
+        'dark-surface-dim': '#151311',
+        'dark-surface-bright': '#2E2B27',
+        'dark-surface-container-lowest': '#151311',
+        'dark-surface-container-low': '#22201D',
+        'dark-surface-container': '#2A2724',
+        'dark-surface-container-high': '#332F2B',
+        'dark-on-surface': '#F2EFE9',
+        'dark-on-surface-variant': '#A8A298',
+        'dark-outline': '#7D776E',
+        'dark-outline-variant': '#34302C',
+        'dark-error': '#F2B8B5',
+        'dark-on-error': '#601410',
+        'dark-success': '#7BC496',
+        'dark-on-success': '#0B2917',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-surface-dim dark:bg-dark-surface-dim font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <a href="../more/More.html" aria-label="Back to More" class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:opacity-80 py-gutter-xs">
+        <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">More</span>
+      </a>
+      <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">TRT</span>
+    </header>
+
+    <main class="flex-1 flex flex-col px-page-margin pt-gutter-lg gap-gutter-lg">
+
+      <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Dose calculator</h1>
+
+      <!-- Three-Metric Results Strip -->
+      <section class="grid grid-cols-3 border-y border-light-outline-variant dark:border-dark-outline-variant py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs pr-gutter-sm border-r border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Volume</span>
+          <span id="res-ml" class="font-headline text-headline-md tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="headline-md">0.38 mL</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs px-gutter-sm border-r border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Insulin units</span>
+          <span id="res-units" class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">38 u</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pl-gutter-sm">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Per dose</span>
+          <span id="res-mg" class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">75 mg</span>
+        </div>
+      </section>
+
+      <!-- Clean Flat Visual Syringe Diagram -->
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Draw level</span>
+          <span id="syringe-cap-label" class="font-label text-label-sm tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">1.0 mL insulin syringe</span>
+        </div>
+
+        <svg viewBox="0 0 350 92" class="w-full h-24 overflow-visible" role="img" aria-label="Syringe draw diagram showing 0.38 mL">
+          <!-- Needle hub & tip on left -->
+          <line x1="8" y1="38" x2="34" y2="38" stroke-width="1.5" class="stroke-light-outline dark:stroke-dark-outline"></line>
+          <rect x="34" y="33" width="12" height="10" rx="2" class="fill-light-surface-container-high dark:fill-dark-surface-container-high"></rect>
+          <!-- Syringe barrel -->
+          <rect x="46" y="24" width="244" height="28" rx="4" fill="none" stroke-width="1.5" class="stroke-light-outline dark:stroke-dark-outline"></rect>
+          <!-- Filled draw volume -->
+          <rect id="syringe-fill" x="47" y="25" width="91" height="26" rx="2" class="fill-light-primary dark:fill-dark-primary"></rect>
+          <!-- Plunger rod -->
+          <line id="plunger-rod" x1="138" y1="38" x2="328" y2="38" stroke-width="2" class="stroke-light-on-surface-variant dark:stroke-dark-on-surface-variant"></line>
+          <line x1="328" y1="26" x2="328" y2="50" stroke-width="3" stroke-linecap="round" class="stroke-light-on-surface dark:stroke-dark-on-surface"></line>
+          <!-- Draw marker label above -->
+          <line id="marker-line" x1="138" y1="16" x2="138" y2="24" stroke-width="1.5" class="stroke-light-primary dark:stroke-dark-primary"></line>
+          <text id="marker-text" x="138" y="12" text-anchor="middle" class="fill-light-primary dark:fill-dark-primary text-[12px] font-semibold tabular-nums">0.38 mL</text>
+
+          <!-- Tick scale under barrel -->
+          <line x1="46" y1="54" x2="46" y2="60" stroke-width="1" class="stroke-light-outline dark:stroke-dark-outline"></line>
+          <text x="46" y="74" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[11px] tabular-nums">0</text>
+
+          <line x1="107" y1="54" x2="107" y2="59" stroke-width="1" class="stroke-light-outline dark:stroke-dark-outline"></line>
+          <text id="tick-1" x="107" y="74" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[11px] tabular-nums">0.25</text>
+
+          <line x1="168" y1="54" x2="168" y2="60" stroke-width="1" class="stroke-light-outline dark:stroke-dark-outline"></line>
+          <text id="tick-2" x="168" y="74" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[11px] tabular-nums">0.5</text>
+
+          <line x1="229" y1="54" x2="229" y2="59" stroke-width="1" class="stroke-light-outline dark:stroke-dark-outline"></line>
+          <text id="tick-3" x="229" y="74" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[11px] tabular-nums">0.75</text>
+
+          <line x1="290" y1="54" x2="290" y2="60" stroke-width="1" class="stroke-light-outline dark:stroke-dark-outline"></line>
+          <text id="tick-4" x="290" y="74" text-anchor="middle" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[11px] tabular-nums">1.0 mL</text>
+        </svg>
+      </section>
+
+      <!-- Inputs -->
+      <section class="flex flex-col gap-gutter-md">
+        <!-- Weekly Dose Stepper -->
+        <div role="group" aria-labelledby="weekly-dose-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="flex items-center justify-between py-gutter-xs">
+          <div class="flex flex-col">
+            <span id="weekly-dose-label" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Weekly dose</span>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Total mg per week</span>
+          </div>
+          <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <button type="button" id="dose-dec" aria-label="Decrease weekly dose" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+              <i data-lucide="minus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+            </button>
+            <input id="dose-input" type="number" inputmode="numeric" min="20" max="500" step="10" value="150" aria-label="Weekly dose (mg)" class="w-16 text-center bg-transparent border-0 p-0 font-title text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+            <button type="button" id="dose-inc" aria-label="Increase weekly dose" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+              <i data-lucide="plus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Injections per week -->
+        <div class="flex items-center justify-between py-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
+          <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Injections / week</span>
+          <div role="tablist" aria-label="Injections per week" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <button type="button" data-freq="1" role="tab" aria-selected="false" class="freq-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">1</button>
+            <button type="button" data-freq="2" role="tab" aria-selected="true" class="freq-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md tabular-nums" data-design-text-token="label-md">2</button>
+            <button type="button" data-freq="3" role="tab" aria-selected="false" class="freq-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">3</button>
+            <button type="button" data-freq="7" role="tab" aria-selected="false" class="freq-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md tabular-nums" data-design-text-token="label-md">7</button>
+          </div>
+        </div>
+
+        <!-- Vial Concentration Stepper + Presets -->
+        <div class="flex flex-col gap-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
+          <div role="group" aria-labelledby="conc-label" class="flex items-center justify-between">
+            <div class="flex flex-col">
+              <span id="conc-label" class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Concentration</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">mg per mL</span>
+            </div>
+            <div class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <button type="button" id="conc-dec" aria-label="Decrease concentration" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+                <i data-lucide="minus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+              </button>
+              <input id="conc-input" type="number" inputmode="numeric" min="50" max="400" step="25" value="200" aria-label="Concentration (mg/mL)" class="w-16 text-center bg-transparent border-0 p-0 font-title text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+              <button type="button" id="conc-inc" aria-label="Increase concentration" class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+                <i data-lucide="plus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center justify-end gap-gutter-xs">
+            <button type="button" data-conc="100" class="conc-preset px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">100</button>
+            <button type="button" data-conc="200" class="conc-preset px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">200</button>
+            <button type="button" data-conc="250" class="conc-preset px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm tabular-nums" data-design-text-token="label-sm">250</button>
+          </div>
+        </div>
+
+        <!-- Syringe Type Segmented Control -->
+        <div class="flex items-center justify-between border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-md">
+          <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Syringe</span>
+          <div role="tablist" aria-label="Syringe type" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <button type="button" data-syr="3" role="tab" aria-selected="false" class="syr-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">3 mL</button>
+            <button type="button" data-syr="1" role="tab" aria-selected="false" class="syr-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">1 mL</button>
+            <button type="button" data-syr="insulin" role="tab" aria-selected="true" class="syr-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">Insulin</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quiet Disclaimer -->
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant pt-gutter-xs" data-design-text-token="body-md">
+        Arithmetic only. Follow your prescriber&#39;s instructions.
+      </p>
+    </main>
+
+    <!-- TRT Bottom Tab Bar (4 items in thumb zone) -->
+    <nav aria-label="TRT navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-bright dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../trt-today/TrtToday.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="calendar-clock" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+          </a>
+        </li>
+        <li>
+          <a href="TrtCalculator.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+            <i data-lucide="calculator" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calculator</span>
+          </a>
+        </li>
+        <li>
+          <a href="../trt-levels/TrtLevels.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="activity" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Levels</span>
+          </a>
+        </li>
+        <li>
+          <a href="../trt-log/TrtLog.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="clipboard-list" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const doseInput = document.getElementById('dose-input');
+      const concInput = document.getElementById('conc-input');
+      let freq = 2;
+      let syrCap = 1.0;
+
+      function updateCalc() {
+        const weekly = parseFloat(doseInput.value || 150);
+        const conc = parseFloat(concInput.value || 200);
+        const perDoseMg = weekly / freq;
+        const perDoseMl = perDoseMg / conc;
+        const units = Math.round(perDoseMl * 100);
+
+        document.getElementById('res-ml').textContent = `${perDoseMl.toFixed(2)} mL`;
+        document.getElementById('res-units').textContent = `${units} u`;
+        document.getElementById('res-mg').textContent = `${Math.round(perDoseMg)} mg`;
+
+        const pct = Math.min(1, perDoseMl / syrCap);
+        const fillW = Math.max(4, Math.round(pct * 242));
+        const endX = 47 + fillW;
+        document.getElementById('syringe-fill').setAttribute('width', fillW);
+        document.getElementById('plunger-rod').setAttribute('x1', endX);
+        document.getElementById('marker-line').setAttribute('x1', endX);
+        document.getElementById('marker-line').setAttribute('x2', endX);
+        document.getElementById('marker-text').setAttribute('x', endX);
+        document.getElementById('marker-text').textContent = `${perDoseMl.toFixed(2)} mL`;
+      }
+
+      document.getElementById('dose-dec').addEventListener('click', () => {
+        doseInput.value = Math.max(20, parseInt(doseInput.value || 150, 10) - 10);
+        updateCalc();
+      });
+      document.getElementById('dose-inc').addEventListener('click', () => {
+        doseInput.value = Math.min(500, parseInt(doseInput.value || 150, 10) + 10);
+        updateCalc();
+      });
+      document.getElementById('conc-dec').addEventListener('click', () => {
+        concInput.value = Math.max(50, parseInt(concInput.value || 200, 10) - 25);
+        updateCalc();
+      });
+      document.getElementById('conc-inc').addEventListener('click', () => {
+        concInput.value = Math.min(400, parseInt(concInput.value || 200, 10) + 25);
+        updateCalc();
+      });
+
+      document.querySelectorAll('.freq-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          freq = parseInt(btn.dataset.freq, 10);
+          document.querySelectorAll('.freq-btn').forEach(b => {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+            b.className = b === btn
+              ? 'freq-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-md tabular-nums'
+              : 'freq-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md tabular-nums';
+          });
+          updateCalc();
+        });
+      });
+
+      document.querySelectorAll('.conc-preset').forEach(btn => {
+        btn.addEventListener('click', () => {
+          concInput.value = btn.dataset.conc;
+          updateCalc();
+        });
+      });
+
+      document.querySelectorAll('.syr-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const val = btn.dataset.syr;
+          syrCap = val === '3' ? 3.0 : 1.0;
+          document.getElementById('syringe-cap-label').textContent =
+            val === '3' ? '3.0 mL syringe' : (val === '1' ? '1.0 mL syringe' : '1.0 mL insulin syringe');
+          document.getElementById('tick-1').textContent = val === '3' ? '0.75' : '0.25';
+          document.getElementById('tick-2').textContent = val === '3' ? '1.5' : '0.5';
+          document.getElementById('tick-3').textContent = val === '3' ? '2.25' : '0.75';
+          document.getElementById('tick-4').textContent = val === '3' ? '3.0 mL' : '1.0 mL';
+          document.querySelectorAll('.syr-btn').forEach(b => {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+            b.className = b === btn
+              ? 'syr-btn px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm'
+              : 'syr-btn px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+          });
+          updateCalc();
+        });
+      });
+
+      updateCalc();
+    });
+  </script>
+
+
+</body></html>

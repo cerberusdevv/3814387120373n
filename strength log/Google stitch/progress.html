@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Progress — Setbook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#B8371D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4E2DD',
+        'light-on-primary-container': '#7A1E0C',
+        'light-secondary': '#5C564E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7E2D8',
+        'light-on-secondary-container': '#2B2723',
+        'light-surface': '#F4F1EA',
+        'light-surface-dim': '#E8E3D9',
+        'light-surface-bright': '#FAF8F4',
+        'light-surface-container-lowest': '#FAF8F4',
+        'light-surface-container-low': '#EDE9E0',
+        'light-surface-container': '#E5E0D5',
+        'light-surface-container-high': '#DDD7CC',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#666158',
+        'light-outline': '#8B857B',
+        'light-outline-variant': '#DDD7CC',
+        'light-error': '#B3261E',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#265C3B',
+        'light-on-success': '#FFFFFF',
+        'dark-primary': '#E05A3F',
+        'dark-on-primary': '#2B0802',
+        'dark-primary-container': '#541A0E',
+        'dark-on-primary-container': '#FFDAD2',
+        'dark-secondary': '#C4BEB4',
+        'dark-on-secondary': '#2B2723',
+        'dark-secondary-container': '#34302B',
+        'dark-on-secondary-container': '#EAE5DC',
+        'dark-surface': '#1B1917',
+        'dark-surface-dim': '#151311',
+        'dark-surface-bright': '#2E2B27',
+        'dark-surface-container-lowest': '#151311',
+        'dark-surface-container-low': '#22201D',
+        'dark-surface-container': '#2A2724',
+        'dark-surface-container-high': '#332F2B',
+        'dark-on-surface': '#F2EFE9',
+        'dark-on-surface-variant': '#A8A298',
+        'dark-outline': '#7D776E',
+        'dark-outline-variant': '#34302C',
+        'dark-error': '#F2B8B5',
+        'dark-on-error': '#601410',
+        'dark-success': '#7BC496',
+        'dark-on-success': '#0B2917',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-surface-dim dark:bg-dark-surface-dim font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Editorial Header -->
+    <header class="px-page-margin pt-gutter-xl pb-gutter-md flex flex-col gap-gutter-xs">
+      <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Progress</h1>
+      <p class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        14 sessions in the last 30 days
+      </p>
+    </header>
+
+    <main class="flex-1 flex flex-col px-page-margin pt-gutter-sm gap-gutter-xl">
+
+      <!-- Key Lifts Overview (Hairline-divided rows, hero weight numerals) -->
+      <section class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between pb-gutter-xs">
+          <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Key lifts</h2>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Best recent</span>
+        </div>
+
+        <ul data-component-id="list-interactive" data-component-type="list" data-component-variant="interactive" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <li>
+            <a href="../exercise-detail/ExerciseDetail.html" class="flex items-center justify-between py-gutter-md hover:opacity-80">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Barbell Squat</span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+                    PR
+                  </span>
+                </div>
+                <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">5 reps · Dec 11</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">275 lb</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a href="../exercise-detail/ExerciseDetail.html" class="flex items-center justify-between py-gutter-md hover:opacity-80">
+              <div class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Barbell Bench Press</span>
+                  <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">
+                    <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+                    PR
+                  </span>
+                </div>
+                <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">8 reps · Today</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">185 lb</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a href="../exercise-detail/ExerciseDetail.html" class="flex items-center justify-between py-gutter-md hover:opacity-80">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Romanian Deadlift</span>
+                <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">8 reps · Dec 12</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">245 lb</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a href="../exercise-detail/ExerciseDetail.html" class="flex items-center justify-between py-gutter-md hover:opacity-80">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Overhead Press</span>
+                <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">6 reps · Dec 8</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">125 lb</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+              </div>
+            </a>
+          </li>
+
+          <li>
+            <a href="../exercise-detail/ExerciseDetail.html" class="flex items-center justify-between py-gutter-md hover:opacity-80">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-body text-body-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Weighted Pull-up</span>
+                <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">6 reps · Dec 12</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">+45 lb</span>
+                <i data-lucide="chevron-right" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+              </div>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Recent Sessions Notebook Log -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Recent sessions</h2>
+
+        <ul class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li class="flex items-center justify-between py-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Pull B</span>
+            <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Fri, Dec 12 · 48 min</span>
+          </li>
+          <li class="flex items-center justify-between py-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Legs</span>
+            <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Wed, Dec 10 · 54 min</span>
+          </li>
+          <li class="flex items-center justify-between py-gutter-md">
+            <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Push A</span>
+            <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Mon, Dec 8 · 46 min</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar (4 items in thumb zone) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-bright dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../workout-log/WorkoutLog.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="pen-line" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+          </a>
+        </li>
+        <li>
+          <a href="Progress.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+            <i data-lucide="trending-up" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+          </a>
+        </li>
+        <li>
+          <a href="../body/Body.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="scale" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Body</span>
+          </a>
+        </li>
+        <li>
+          <a href="../more/More.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+
+
+</body></html>

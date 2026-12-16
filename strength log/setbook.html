@@ -1,0 +1,2997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Strength Log">
+<meta name="theme-color" content="#F4F1EA">
+<title>Strength Log</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#B8371D;--on-primary:#fff;--primary-c:#F4E2DD;--surface:#F4F1EA;--dim:#E8E3D9;--bright:#FAF8F4;--low:#EDE9E0;--cont:#E5E0D5;--high:#DDD7CC;--chip:#FAF8F4;--on:#1C1A17;--onv:#666158;--outline:#8B857B;--ov:#DDD7CC;--nav:#FAF8F4;--success:#265C3B;--figure:#E5E0D5;color-scheme:light}
+html.dark{--primary:#E05A3F;--on-primary:#2B0802;--primary-c:#541A0E;--surface:#1B1917;--dim:#151311;--bright:#2E2B27;--low:#22201D;--cont:#2A2724;--high:#332F2B;--chip:#332F2B;--on:#F2EFE9;--onv:#A8A298;--outline:#7D776E;--ov:#34302C;--nav:#22201D;--success:#7BC496;--figure:#2A2724;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--dim)}
+body{font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--on);-webkit-font-smoothing:antialiased;font-size:14px;line-height:20px}
+#app{max-width:430px;margin:0 auto;min-height:100vh;background:var(--surface);padding-bottom:calc(96px + env(safe-area-inset-bottom));position:relative}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit}
+input,select{font:inherit;color:inherit}
+.tn{font-variant-numeric:tabular-nums}
+.pad{padding:0 20px}
+.hdr{padding:calc(env(safe-area-inset-top) + 28px) 20px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+h1{font-size:28px;line-height:34px;letter-spacing:-.5px;font-weight:600}
+.h2{font-size:22px;line-height:28px;letter-spacing:-.3px;font-weight:600}
+.title{font-size:17px;line-height:22px;letter-spacing:-.1px;font-weight:600}
+.body-lg{font-size:16px;line-height:24px}
+.sub{color:var(--onv);font-size:14px}
+.lbl{color:var(--onv);font-size:13px;font-weight:500}
+.sm{font-size:12px;line-height:16px;font-weight:500}
+.disp{font-size:32px;line-height:36px;letter-spacing:-.8px;font-weight:600}
+.accent{color:var(--primary)}
+.link{color:var(--primary);font-weight:500;font-size:15px;display:inline-flex;align-items:center;gap:4px;padding:4px 8px;margin:-4px -8px}
+.sec{padding:0 20px;margin-top:28px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;padding-bottom:6px}
+.list{list-style:none;border-top:1px solid var(--ov)}
+.list>li{border-bottom:1px solid var(--ov)}
+.list.plain{border-top:0}
+.row{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:12px;width:100%}
+.row .l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row .r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.pr{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-size:12px;font-weight:500}
+.pr i{width:6px;height:6px;border-radius:50%;background:var(--primary);display:inline-block}
+.ic{flex-shrink:0;display:block}
+.ghost-ic{color:var(--onv);padding:6px;margin:-6px}
+.strip{display:flex;gap:6px;padding:0 20px 14px;overflow-x:auto;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.dchip{flex-shrink:0;padding:6px 14px;border-radius:999px;color:var(--onv);font-size:13px;font-weight:500;position:relative}
+.dchip.on{background:var(--chip);color:var(--on);border:1px solid var(--ov);padding:5px 13px}
+.tdot{position:absolute;top:3px;right:6px;width:5px;height:5px;border-radius:50%;background:var(--primary)}
+.pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px}
+.pills::-webkit-scrollbar{display:none}
+.pill{flex-shrink:0;padding:4px 16px;border-radius:999px;color:var(--onv);font-size:13px;font-weight:500;line-height:18px}
+.pill.on{background:var(--chip);color:var(--on);border:1px solid var(--ov);padding:3px 15px}
+.rest{display:inline-flex;align-items:center;gap:4px;color:var(--primary);font-size:12px;font-weight:500;padding-top:6px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--low)}
+.seg button{padding:4px 12px;border-radius:999px;color:var(--onv);font-size:12px;font-weight:500}
+.seg.md button{padding:4px 16px;font-size:13px}
+.seg button.on{background:var(--chip);color:var(--on)}
+.entry{margin:20px 20px 0;padding-top:16px;border-top:1px solid var(--ov);display:flex;flex-direction:column;gap:16px}
+.entry .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.steppers{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.stepper{display:flex;flex-direction:column;gap:4px;min-width:0}
+.stbox{display:flex;align-items:center;justify-content:space-between;gap:4px;padding:4px;border-radius:16px;background:var(--low)}
+.stb{width:38px;height:44px;border-radius:12px;background:var(--chip);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.stb:active{transform:scale(.96)}
+.stbox input{width:100%;min-width:0;text-align:center;background:transparent;border:0;outline:0;font-size:30px;line-height:36px;letter-spacing:-.8px;font-weight:600;font-variant-numeric:tabular-nums}
+.btn{width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:999px;font-size:15px;font-weight:500;font-variant-numeric:tabular-nums}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--primary);color:var(--on-primary);min-height:52px}
+.btn.ghost{background:var(--low);border:1px solid var(--ov)}
+.btn.danger{color:var(--primary);background:transparent;border:1px solid var(--ov)}
+.note{color:var(--onv);font-size:14px}
+.empty{padding:40px 20px;text-align:center;display:flex;flex-direction:column;gap:12px;align-items:center}
+nav.bar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:430px;background:var(--nav);border-top:1px solid var(--ov);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 16px calc(8px + env(safe-area-inset-bottom));z-index:30}
+nav.bar button{display:flex;flex-direction:column;align-items:center;gap:4px;padding:4px 0;color:var(--onv);font-size:12px;font-weight:500;line-height:16px;text-align:center}
+nav.bar button.on{color:var(--primary)}
+.split{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--ov);border-bottom:1px solid var(--ov);padding:16px 0}
+.split>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.split>div:first-child{padding-right:16px;border-right:1px solid var(--ov)}
+.split>div:last-child{padding-left:16px}
+svg.chart{width:100%;height:144px;overflow:visible;display:block}
+.chart .t{fill:var(--onv);font-size:11px}
+.chart .v{fill:var(--onv);font-size:12px;font-weight:500}
+.chart .e{fill:var(--primary);font-size:13px;font-weight:600}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.42);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bright);width:100%;max-width:430px;max-height:86vh;overflow-y:auto;border-radius:20px 20px 0 0;padding:8px 20px calc(24px + env(safe-area-inset-bottom))}
+.grab{width:36px;height:4px;border-radius:2px;background:var(--high);margin:6px auto 14px}
+.field{display:flex;flex-direction:column;gap:4px;margin-bottom:14px}
+.field input,.field select,.inp{width:100%;background:var(--low);border:1px solid var(--ov);border-radius:12px;padding:11px 12px;outline:0;font-size:15px}
+.field input:focus,.inp:focus{border-color:var(--outline)}
+.rowinp{background:transparent;border:0;outline:0;text-align:right;font-size:14px;color:var(--onv);width:120px}
+.sel{background:var(--low);border:1px solid var(--ov);border-radius:10px;padding:5px 8px;font-size:13px;color:var(--on)}
+.figs{display:flex;gap:4px;justify-content:center}
+.figs svg{width:50%;max-width:190px;height:auto}
+.mz{cursor:pointer;stroke:var(--surface);stroke-width:1.5}
+.cap{text-align:center;min-height:40px;margin-top:6px}
+.rbar{height:4px;border-radius:2px;background:var(--low);overflow:hidden;margin-top:8px}
+.rbar i{display:block;height:100%;border-radius:2px}
+.badge{font-weight:600;font-size:14px}
+.import-status{display:none;font-size:13px;padding:8px 0;color:var(--success)}
+.import-status.err{color:var(--primary)}
+.bw-paste-status{font-size:13px;min-height:18px;padding-top:6px;color:var(--onv)}
+.bw-paste-status.ok{color:var(--success)}
+.bw-paste-status.err{color:var(--primary)}
+.vbar{height:4px;border-radius:2px;background:var(--low);margin-top:6px;overflow:hidden}
+.vbar i{display:block;height:100%;background:var(--primary);border-radius:2px}
+.xmain{display:flex;width:100%;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.xmain .l{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.xmain .r{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.chv{display:flex;color:var(--onv);transition:transform .15s}
+.chv.open{transform:rotate(90deg)}
+.xpanel{padding:0 0 22px;display:flex;flex-direction:column;gap:16px}
+.xpanel .entry{margin:0;padding-top:0;border-top:0}
+.hdr2{padding:calc(env(safe-area-inset-top) + 20px) 20px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--ov)}
+.back{display:inline-flex;align-items:center;gap:4px;font-size:15px;font-weight:500;padding:4px 0}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:16px;padding:16px 0;border-top:1px solid var(--ov);border-bottom:1px solid var(--ov)}
+.cc{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:34px}
+.dt{display:block;width:12px;height:12px;border-radius:50%;box-sizing:border-box}
+.dt.full{background:var(--on)}.dt.full.s{width:8px;height:8px;margin:2px 0;opacity:.6}
+.dt.ring{border:2px solid var(--primary)}.dt.dash{border:2px dashed var(--outline)}
+.dt.tiny{width:6px;height:6px;margin:3px 0;background:var(--ov)}
+.legend{display:flex;gap:16px;color:var(--onv)}.legend span{display:inline-flex;align-items:center;gap:4px}
+.split>div{gap:4px}
+.split3{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ov);border-bottom:1px solid var(--ov);padding:16px 0}
+.split3>div{display:flex;flex-direction:column;gap:4px;padding:0 8px;border-right:1px solid var(--ov);min-width:0}
+.split3>div:first-child{padding-left:0}.split3>div:last-child{padding-right:0;border-right:0}
+.syr{width:100%;height:96px;overflow:visible;display:block}
+.syr text{fill:var(--onv);font-size:11px}.syr text.mk{fill:var(--primary);font-size:12px;font-weight:600}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-top:1px solid var(--ov)}
+.srow:first-child{border-top:0}
+.srow .stbox{width:auto;padding:4px;gap:4px}
+.srow .stb{width:40px;height:40px}
+.srow .stbox input{width:64px;font-size:17px;line-height:22px;letter-spacing:-.1px}
+.seg button.tn{min-width:28px;text-align:center}
+.spark{width:48px;height:20px;overflow:visible}
+.figrow{display:block;padding:12px 0;border-top:1px solid var(--ov);border-bottom:1px solid var(--ov)}
+.srl{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:2px;margin-top:12px}
+.srr{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:20px;padding:4px 0;white-space:nowrap}
+.srr.accent{font-weight:600}
+select{max-width:100%}
+.field select{appearance:auto}
+.colophon{padding:28px 20px 0;color:var(--onv)}</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+
+const SPLIT_META = {
+  "MON · Push":  "2x6-8 unless marked",
+  "TUE · Pull":  "2x5-8 unless marked",
+  "WED · Legs":  "Mixed rep ranges",
+  "FRI · Upper": "2x6-8 unless marked",
+  "SAT · Legs":  "Mixed rep ranges",
+  "BODY":        "Weight · body fat · muscle mass",
+  "PROFILE":     "Strength · endurance · fitness classification",
+  "VITAMINS":    "Daily supplement tracker · resets at midnight",
+};
+const WORKOUT_DAYS = ["MON · Push","TUE · Pull","WED · Legs","FRI · Upper","SAT · Legs"];
+const ALL_TABS = [...WORKOUT_DAYS, "BODY", "PROFILE", "VITAMINS"];
+
+const DEFAULT_DATA = {
+  "MON · Push": {
+    "Incline Bench": [],
+    "Pec Dec": [],
+    "JM Press / Tricep Pushdown": [],
+    "Lateral Raises": [],
+  },
+  "TUE · Pull": {
+    "Pull-Ups": [],
+    "Lat Pulldowns": [],
+    "T-Bar Rows": [],
+    "Preacher Curls": [],
+    "Hammer Curls": [],
+    "Rear Delt Fly": [],
+    "Ab Cable Crunch": [],
+    "Wrist Cable Curls": [],
+  },
+  "WED · Legs": {
+    "Leg Extensions": [], "Smith Squat": [], "Lying Hamstring Curls": [],
+    "Bulgarian Split Squats": [], "Calf Raises": [], "RDLs": [],
+  },
+  "FRI · Upper": {
+    "Shoulder / Strict Press": [],
+    "Barbell Rows": [],
+  },
+  "SAT · Legs": {
+    "Leg Extensions": [], "RDLs": [], "Squat": [],
+    "Lying Hamstring Curls": [], "Bulgarian Split Squats": [], "Calf Raises": [],
+  },
+  "BODY": [],
+};
+
+// State
+let data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+let activeTab = ALL_TABS[0];
+let expanded = {};
+let addingEx = null;
+let addingNew = false;
+let addNewTab = ALL_TABS[0];
+let addingBW = false;
+let bwHistOpen = false;
+
+// Vitamin tracker — data.vitamins[\"MM/DD/YYYY\"] = true
+let bwGraphOpen = true;
+let bwPasteOpen = false;
+let bwGraphMetric = "weight"; // "weight" | "fat" | "lean" | "bmi"
+let searchQuery = "";
+let activeTheme = "default"; // default | ocean | ember | mono
+
+// Stats state
+let statsEx = null;        // exercise name
+let statsTab = null;       // which day
+let statsShowBW = false;   // toggle body weight overlay
+let statsMetric = "1rm"; // "1rm" | "weight" | "volume" | "avg"
+let statsActiveDate = null; // tapped dot date — shows session detail panel
+let statsRangeStart = null; // fractional 0–1, left handle position
+let statsRangeEnd = null;   // fractional 0–1, right handle position
+
+// Manage state
+let manageEx = null;
+let manageTab = null;
+
+// Drag reorder state
+let dragSrcEx = null;
+let dragOverEx = null;
+
+// Exercise picker state
+let pickerOpen = false;
+let pickerMuscle = "ALL";   // active muscle group filter
+let pickerSearch = "";       // search query
+let pickerDays = new Set();  // which days to add to (multi-select)
+
+
+// Nav state — LOG | BODY | PROGRESS | MORE
+let activeNav = "LOG";
+
+// Settings state
+let settingsOpen = false;
+let settings = {
+  name: "",
+  height: "",
+  age: "",
+  sex: "male",
+  units: "lbs",
+};
+
+// Per-exercise notes (stored in data.notes = { "DAY|ExName": "note text" })
+function getExNote(tab, ex) {
+  return (data.notes && data.notes[tab+"|"+ex]) || "";
+}
+function setExNote(tab, ex, txt) {
+  if (!data.notes) data.notes = {};
+  if (txt) data.notes[tab+"|"+ex] = txt;
+  else delete data.notes[tab+"|"+ex];
+  save(); render();
+}
+
+function setTheme(t) {
+  activeTheme = t;
+  applyTheme();
+  save();
+}
+function applyTheme() {
+  document.documentElement.classList.toggle("dark", activeTheme === "dark");
+}
+
+function save() {
+  try {
+    localStorage.setItem("wt-v3", JSON.stringify(data));
+    localStorage.setItem("wt-settings", JSON.stringify({...settings, __theme: activeTheme}));
+  } catch(e) {
+    if (!window._saveWarned) {
+      window._saveWarned = true;
+      alert("Could not save: storage is full or blocked. Export your data now so nothing is lost.");
+    }
+  }
+}
+function sanitizeEntries(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(e => e && typeof e === "object" && typeof e.date === "string" &&
+    ((typeof e.weight === "number" && isFinite(e.weight)) || (typeof e.weight === "string" && e.weight.trim())) &&
+    Array.isArray(e.sets) && e.sets.length &&
+    e.sets.every(n => typeof n === "number" && isFinite(n) && n > 0));
+}
+function sanitizeBody(arr) {
+  if (!Array.isArray(arr)) return [];
+  return arr.filter(e => e && typeof e === "object" && typeof e.date === "string" &&
+    isFinite(parseFloat(e.weight)) && parseFloat(e.weight) > 0);
+}
+function load() {
+  try {
+    const s = localStorage.getItem("wt-v3");
+    if (s) {
+      const p = JSON.parse(s);
+      // Start from a clean structure — don't inject DEFAULT_DATA keys
+      // into days the user hasn't explicitly added exercises to
+      for (const day of WORKOUT_DAYS) {
+        data[day] = {}; // wipe DEFAULT_DATA for this day
+        if (!p[day]) continue;
+        for (const [ex, entries] of Object.entries(p[day])) {
+          data[day][ex] = sanitizeEntries(entries);
+        }
+      }
+      // Restore BODY, vitamins, notes, __order
+      if (Array.isArray(p["BODY"])) data["BODY"] = sanitizeBody(p["BODY"]);
+      if (p.__order) data.__order = p.__order;
+      if (p.vitamins && typeof p.vitamins === "object") data.vitamins = p.vitamins;
+      if (p.notes && typeof p.notes === "object") data.notes = p.notes;
+    }
+  } catch(e) {}
+  // Load settings separately
+  try {
+    const ss = localStorage.getItem("wt-settings");
+    if (ss) {
+      const parsed = JSON.parse(ss);
+      const safeFields = ["name","height","age","sex","units","weightUnit","increment","rest"];
+      for (const field of safeFields) {
+        if (parsed[field] !== undefined && parsed[field] !== "") {
+          settings[field] = parsed[field];
+        }
+      }
+      if (parsed.__theme) activeTheme = parsed.__theme;
+    }
+  } catch(e) {}
+  applyTheme();
+}
+
+// Finds exercises that appear on multiple days and consolidates their entries
+// onto the first (canonical) day, clearing duplicates from the rest.
+
+////////////////////////////////////////////////////////////////////////
+// ◆ UTILS                                                    · utils.js ◆ //
+////////////////////////////////////////////////////////////////////////
+function today() {
+  const d = new Date();
+  return `${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}/${d.getFullYear()}`;
+}
+function totalReps(sets) { return sets.reduce((a,b)=>a+b,0); }
+function avgReps(sets) { return sets.length ? totalReps(sets)/sets.length : 0; }
+function fmtSets(sets) { return sets.join(" / "); }
+function sgn(n) { return n>0 ? "+" : ""; }
+
+// Parse a date string — supports both MM/DD and MM/DD/YYYY.
+// Returns a real JS Date object (noon local time to avoid DST edge cases).
+function parseEntryDate(str) {
+  if (!str) return null;
+  const parts = String(str).split("/").map(Number);
+  if (parts.length === 3) {
+    // MM/DD/YYYY
+    const [m, d, y] = parts;
+    if (!m || !d || !y) return null;
+    return new Date(y, m - 1, d, 12);
+  }
+  if (parts.length === 2) {
+    // MM/DD — infer year: if the date would be in the future, use last year
+    const [m, d] = parts;
+    if (!m || !d) return null;
+    const now = new Date();
+    let year = now.getFullYear();
+    const candidate = new Date(year, m - 1, d, 12);
+    if (candidate - now > 86400000) candidate.setFullYear(year - 1);
+    return candidate;
+  }
+  return null;
+}
+
+// Days since a date string (MM/DD or MM/DD/YYYY)
+function daysAgo(str) {
+  const d = parseEntryDate(str);
+  if (!d) return null;
+  return Math.round((Date.now() - d.getTime()) / 86400000);
+}
+
+function fmtDaysAgo(n) {
+  if (n === null) return "";
+  if (n === 0) return "today";
+  if (n === 1) return "1d ago";
+  return `${n}d ago`;
+}
+
+// Display format — strip year for compactness in UI
+function fmtDate(str) {
+  if (!str) return "";
+  const parts = String(str).split("/");
+  if (parts.length === 3) return `${parts[0]}/${parts[1]}`; // MM/DD
+  return str;
+}
+
+// Accepts MM/DD, MM/DD/YY, MM/DD/YYYY or YYYY-MM-DD; returns MM/DD/YYYY or null if invalid.
+function normalizeDate(str) {
+  str = String(str || "").trim();
+  let m, d, y, r;
+  if ((r = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/))) { y = +r[1]; m = +r[2]; d = +r[3]; }
+  else if ((r = str.match(/^(\d{1,2})[\/.-](\d{1,2})(?:[\/.-](\d{2}|\d{4}))?$/))) {
+    m = +r[1]; d = +r[2];
+    if (r[3]) y = r[3].length === 2 ? 2000 + +r[3] : +r[3];
+    else { const p = parseEntryDate(m + "/" + d); if (!p) return null; y = p.getFullYear(); }
+  } else return null;
+  const dt = new Date(y, m - 1, d, 12);
+  if (dt.getFullYear() !== y || dt.getMonth() !== m - 1 || dt.getDate() !== d) return null;
+  return String(m).padStart(2, "0") + "/" + String(d).padStart(2, "0") + "/" + y;
+}
+
+// Parse plate notation: "2pl" → 90 lbs (each plate = 45 lbs, barbell = 45 lbs)
+// "2pl" = 2 plates each side = 2*2*45 + 45 bar = 225... wait, convention:
+// Common gym shorthand: "Npl" = N plates per side. Total = N*2*45 + 45(bar)
+// 1pl=135, 2pl=225, 3pl=315, 4pl=405
+// Also handle "Npl+X" e.g. "2pl+25" = 225+25 = 250
+function parsePlateWeight(w) {
+  if (typeof w === "number") return w;
+  const s = String(w).toLowerCase().trim();
+  const m = s.match(/^(\d+(?:\.\d+)?)pl(?:\+(\d+(?:\.\d+)?))?$/);
+  if (m) {
+    const plates = parseFloat(m[1]);
+    const extra = m[2] ? parseFloat(m[2]) : 0;
+    return plates * 2 * 45 + 45 + extra;
+  }
+  return null; // truly unparseable
+}
+
+// Get numeric weight from entry (plates or number), null if unparseable
+function numericWeight(w) {
+  if (typeof w === "number") return w;
+  return parsePlateWeight(w);
+}
+
+// Resolve the actual numeric weight for an entry — handles BW entries by
+// looking up the logged bodyweight for that date (or most recent before it)
+function resolveWeight(entry) {
+  const w = entry.weight;
+  const parsed = numericWeight(w);
+  if (parsed !== null) return parsed;
+  // Check if it's a bodyweight-based entry (BW, bw, Bodyweight, etc.)
+  const s = String(w).toLowerCase().trim();
+  if (s === "bw" || s === "bodyweight" || s === "body weight") {
+    return getBWForDate(entry.date) ?? null;
+  }
+  // BW+X (e.g. "BW+25" for weighted pullups)
+  const bwPlus = s.match(/^bw\+(\d+(?:\.\d+)?)$/);
+  if (bwPlus) {
+    const bw = getBWForDate(entry.date);
+    return bw ? bw + parseFloat(bwPlus[1]) : null;
+  }
+  return null;
+}
+
+// Display weight — show both notation and lbs equivalent for plate weights
+function fmtW(w) {
+  if (typeof w === "number") return w + " lbs";
+  const lbs = parsePlateWeight(w);
+  if (lbs !== null) return `${w} (${lbs} lbs)`;
+  return String(w);
+}
+
+function getBWForDate(date) {
+  const bwEntries = Array.isArray(data["BODY"]) ? data["BODY"] : [];
+  if (!bwEntries.length) return null;
+  const targetKey = dateKey(date);
+  // Exact date match first
+  const exact = bwEntries.find(e => dateKey(e.date) === targetKey);
+  if (exact) return exact.weight;
+  // Fall back to most recent entry ON OR BEFORE this date
+  const sorted = sortedEntries(bwEntries);
+  const before = sorted.filter(e => dateKey(e.date) <= targetKey);
+  if (before.length) return before[before.length - 1].weight;
+  // If all entries are after this date, use the earliest one
+  return sorted[0].weight;
+}
+
+// Sort key — milliseconds since epoch so MM/DD/YYYY entries sort correctly across years
+function dateKey(str) {
+  const d = parseEntryDate(str);
+  return d ? d.getTime() : 0;
+}
+
+function sortedEntries(entries) {
+  return entries.slice().sort((a,b) => dateKey(a.date) - dateKey(b.date));
+}
+
+// Returns the Monday of the week containing a given Date (local time)
+function getMondayOf(date) {
+  const d = new Date(date);
+  const day = d.getDay(); // 0=Sun,1=Mon,...
+  const diff = (day === 0) ? -6 : 1 - day; // shift to Monday
+  d.setDate(d.getDate() + diff);
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
+function getDelta(entries) {
+  const sorted = sortedEntries(entries);
+  if (sorted.length < 2) return null;
+  const prev = sorted[sorted.length - 2];
+  const last = sorted[sorted.length - 1];
+  const pw = numericWeight(prev.weight);
+  const lw = numericWeight(last.weight);
+  if (pw !== null && lw !== null) {
+    const wd = lw - pw;
+    if (wd !== 0) return { type:"weight", wv: sgn(wd) + Math.abs(wd) + " lbs" };
+  }
+  return null;
+}
+
+// Epley estimated 1RM
+function est1RM(weight, reps) {
+  if (reps === 1) return weight;
+  return Math.round(weight * (1 + reps / 30));
+}
+
+function getBest1RM(entries) {
+  let best = 0;
+  for (const e of entries) {
+    const w = resolveWeight(e);
+    if (!w) continue;
+    for (const r of e.sets) {
+      const rm = est1RM(w, r);
+      if (rm > best) best = rm;
+    }
+  }
+  return best > 0 ? best : null;
+}
+
+function isPR(entries) {
+  const sorted = sortedEntries(entries);
+  if (sorted.length < 2) return false;
+  const last = sorted[sorted.length - 1];
+  const lw = resolveWeight(last);
+  const prevEntries = sorted.slice(0, -1);
+
+  if (lw !== null) {
+    // Use estimated 1RM as the source of truth so that adding weight
+    // but losing reps (net 1RM drop) does NOT count as a PR.
+    const last1RM = Math.max(...last.sets.map(r => est1RM(lw, r)));
+    const prev1RM = Math.max(...prevEntries.map(e => {
+      const ew = resolveWeight(e);
+      if (!ew) return 0;
+      return Math.max(...e.sets.map(r => est1RM(ew, r)));
+    }));
+    return last1RM > prev1RM;
+  } else {
+    // Non-parseable weight — PR on reps only
+    const lastMaxRep = Math.max(...last.sets);
+    const prevMaxRep = Math.max(...prevEntries.flatMap(e => e.sets), 0);
+    return lastMaxRep > prevMaxRep;
+  }
+}
+
+function escH(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+function escQ(s) { return escH(String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'").replace(/\r?\n/g,"\\n")); }
+
+
+////////////////////////////////////////////////////////////////////////
+// ◆ SHARED EXERCISE HELPERS                                  · utils.js ◆ //
+////////////////////////////////////////////////////////////////////////
+// ── Shared-exercise helpers ───────────────────────────────────────────────────
+// Returns the canonical (first) day that owns this exercise name.
+// All writes go here so every day listing the same name reads the same data.
+function canonicalDay(exName) {
+  // Prefer the day that has actual entries
+  for (const day of WORKOUT_DAYS) {
+    if (data[day]?.[exName]?.length > 0) return day;
+  }
+  // Fall back to first day that has the key at all (user added it but no entries yet)
+  // but only if it was explicitly added to that day (check __order)
+  for (const day of WORKOUT_DAYS) {
+    const order = data.__order?.[day];
+    if (order && order.includes(exName)) return day;
+  }
+  // Last resort: first day with the key
+  for (const day of WORKOUT_DAYS) {
+    if (data[day] && exName in data[day]) return day;
+  }
+  return activeTab;
+}
+
+
+////////////////////////////////////////////////////////////////////////
+// ◆ STATS                                                    · stats.js ◆ //
+////////////////////////////////////////////////////////////////////////
+// ────────────────────────────────────────────────────────────
+// STATS MODAL
+// ────────────────────────────────────────────────────────────
+// Pool entries for the same exercise name across all workout days
+function getAllEntriesForEx(exName) {
+  const all = [];
+  for (const day of WORKOUT_DAYS) {
+    const entries = data[day]?.[exName];
+    if (Array.isArray(entries)) all.push(...entries);
+  }
+  return all;
+}
+
+
+function groupSessionsByDate(entries) {
+  // Group by normalized date key (timestamp) so MM/DD and MM/DD/YYYY don't split
+  const map = new Map();
+  const keyToDate = new Map(); // canonical date string per key
+  for (const e of entries) {
+    const k = dateKey(e.date);
+    if (!map.has(k)) {
+      map.set(k, []);
+      keyToDate.set(k, e.date); // store the first date string seen for this day
+    }
+    map.get(k).push(e);
+  }
+  // Sort by timestamp so sessions are chronological
+  const sortedKeys = [...map.keys()].sort((a,b) => a - b);
+  return sortedKeys.map(k => {
+    const raws = map.get(k);
+    const date = keyToDate.get(k);
+
+    // Top weight: highest resolved weight in session
+    const resolvedWeights = raws.map(e => resolveWeight(e)).filter(v => v !== null);
+    const topWeight = resolvedWeights.length ? Math.max(...resolvedWeights) : null;
+
+    const topEntry = topWeight !== null
+      ? raws.reduce((best, e) => {
+          const w = resolveWeight(e) ?? 0;
+          const rm = est1RM(w, Math.max(...e.sets));
+          const bw2 = est1RM(resolveWeight(best) ?? 0, Math.max(...best.sets));
+          return rm > bw2 ? e : best;
+        })
+      : raws.reduce((best, e) => totalReps(e.sets) > totalReps(best.sets) ? e : best);
+
+    const sessionVolume = raws.reduce((sum, e) => {
+      const w = resolveWeight(e) ?? 1;
+      return sum + totalReps(e.sets) * w;
+    }, 0);
+    const sessionAvgReps = raws.reduce((sum, e) => sum + avgReps(e.sets), 0) / raws.length;
+
+    // Best estimated 1RM for the session
+    const top1RM = raws.reduce((best, e) => {
+      const w = resolveWeight(e);
+      if (!w) return best;
+      const rm = Math.max(...e.sets.map(r => est1RM(w, r)));
+      return rm > best ? rm : best;
+    }, 0) || null;
+
+    // BW for this date — always look up fresh so it reflects actual logged BW
+    const bw = getBWForDate(date);
+
+    return { date, raws, topEntry, topWeight, top1RM, sessionVolume, sessionAvgReps, bw };
+  });
+}
+
+
+function exportData() {
+  try {
+    const exportObj = {
+      version: 3,
+      exportedAt: new Date().toISOString(),
+      data,                              // all workout logs, BODY, __order
+      settings: { ...settings },         // name, height, age, sex, units
+      theme: activeTheme,                // active theme
+    };
+    const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "strength-log-" + new Date().toISOString().slice(0,10) + ".json";
+    a.click();
+    URL.revokeObjectURL(url);
+  } catch(e) { alert("Export failed: " + e.message); }
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const parsed = JSON.parse(e.target.result);
+
+      // Support both { data, settings } wrapper and raw data object
+      const importedData    = parsed.data || parsed;
+      const importedSettings = parsed.settings || null;
+      const importedTheme   = parsed.theme || (importedSettings && importedSettings.__theme) || null;
+
+      if (typeof importedData !== "object" || Array.isArray(importedData)) throw new Error("Invalid format");
+
+      // ── Restore workout days ──────────────────────────────
+      // Start from current data (preserves DEFAULT_DATA structure),
+      // then overlay imported exercises. Exercises in import fully replace
+      // the matching exercise in that day — don't merge entry-by-entry.
+      for (const day of WORKOUT_DAYS) {
+        if (!importedData[day]) continue;
+        for (const [ex, entries] of Object.entries(importedData[day])) {
+          if (!data[day]) data[day] = {};
+          data[day][ex] = sanitizeEntries(entries);
+        }
+      }
+
+      // ── Restore BODY, vitamins, notes, exercise order ─────
+      if (Array.isArray(importedData["BODY"])) {
+        data["BODY"] = sanitizeBody(importedData["BODY"]);
+      }
+      if (importedData.__order) data.__order = importedData.__order;
+      if (importedData.vitamins && typeof importedData.vitamins === "object") data.vitamins = importedData.vitamins;
+      if (importedData.notes && typeof importedData.notes === "object") data.notes = importedData.notes;
+
+      // ── Restore settings (only non-empty values) ──────────
+      if (importedSettings) {
+        const safeFields = ["name","height","age","sex","units","weightUnit","increment","rest"];
+        for (const field of safeFields) {
+          if (importedSettings[field] !== undefined && importedSettings[field] !== "") {
+            settings[field] = importedSettings[field];
+          }
+        }
+      }
+      if (importedTheme) { activeTheme = importedTheme; applyTheme(); }
+
+      save();
+
+      const statusEl = document.getElementById("import-status");
+      if (statusEl) {
+        statusEl.textContent = "✓ Import successful";
+        statusEl.style.display = "block";
+        statusEl.className = "import-status";
+        setTimeout(() => { if(statusEl) statusEl.style.display = "none"; }, 3000);
+      }
+      render();
+    } catch(err) {
+      const statusEl = document.getElementById("import-status");
+      if (statusEl) {
+        statusEl.textContent = "✗ Import failed: " + err.message;
+        statusEl.style.display = "block";
+        statusEl.className = "import-status err";
+      }
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = "";
+}
+
+function confirmReset() {
+  if (confirm("This will delete ALL your logs permanently. Are you sure?")) {
+    data = JSON.parse(JSON.stringify(DEFAULT_DATA));
+    save();
+    settingsOpen = false;
+    render();
+  }
+}
+
+// ────────────────────────────────────────────────────────────
+// PROFILE TAB — Fitness classification chart
+// ────────────────────────────────────────────────────────────
+// Strength standards for 5'11" (~182cm), bodyweight ~183 lbs
+// Source: Strength Level / ExRx relative strength ratios adapted for BW
+// Tiers: Beginner / Intermediate / Advanced / Elite (1RM lbs)
+// ────────────────────────────────────────────────────────────
+// EXERCISE LIBRARY
+// Each entry: { name, muscle, tags }
+// muscle: display group label
+// tags: array of day keys that suggest this exercise (for auto-day)
+// ────────────────────────────────────────────────────────────
+
+////////////////////////////////////////////////////////////////////////
+// ◆ EXERCISE LIBRARY                                       · library.js ◆ //
+////////////////////////////////////////////////////////////////////////
+const EXERCISE_LIBRARY = [
+
+  // ══════════════════════════════════════════
+  // CHEST
+  // ══════════════════════════════════════════
+  // Barbell
+  { name:"Flat Bench Press",              muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Incline Bench Press",           muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Decline Bench Press",           muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Close Grip Bench Press",        muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Paused Bench Press",            muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Spoto Press",                   muscle:"Chest",     tags:["MON · Push"] },
+  // Smith
+  { name:"Smith Machine Bench",           muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Smith Incline Bench",           muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Smith Decline Bench",           muscle:"Chest",     tags:["MON · Push"] },
+  // Dumbbell
+  { name:"DB Bench Press",                muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Incline DB Press",              muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Decline DB Press",              muscle:"Chest",     tags:["MON · Push"] },
+  { name:"DB Fly",                        muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Incline DB Fly",                muscle:"Chest",     tags:["MON · Push"] },
+  { name:"DB Pullover",                   muscle:"Chest",     tags:["MON · Push"] },
+  // Cable
+  { name:"Cable Fly",                     muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Low Cable Fly",                 muscle:"Chest",     tags:["MON · Push"] },
+  { name:"High Cable Fly",                muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Mid Cable Fly",                 muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Single Arm Cable Fly",          muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Cable Pullover",                muscle:"Chest",     tags:["MON · Push"] },
+  // Machine
+  { name:"Pec Dec",                       muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Chest Press Machine",           muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Incline Chest Press Machine",   muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Hammer Strength Chest Press",   muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Hammer Strength Incline",       muscle:"Chest",     tags:["MON · Push"] },
+  { name:"Cybex Chest Press",             muscle:"Chest",     tags:["MON · Push"] },
+  // Bodyweight
+  { name:"Dips",                          muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+  { name:"Weighted Dips",                 muscle:"Chest",     tags:["MON · Push","FRI · Upper"] },
+
+  // ══════════════════════════════════════════
+  // SHOULDERS
+  // ══════════════════════════════════════════
+  // Barbell
+  { name:"Overhead Press",                muscle:"Shoulders", tags:["MON · Push","FRI · Upper"] },
+  { name:"Shoulder / Strict Press",       muscle:"Shoulders", tags:["MON · Push","FRI · Upper"] },
+  { name:"Push Press",                    muscle:"Shoulders", tags:["MON · Push","FRI · Upper"] },
+  { name:"Behind The Neck Press",         muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"Z Press",                       muscle:"Shoulders", tags:["MON · Push"] },
+  // Smith
+  { name:"Smith OHP",                     muscle:"Shoulders", tags:["MON · Push"] },
+  // Dumbbell
+  { name:"DB Shoulder Press",             muscle:"Shoulders", tags:["MON · Push","FRI · Upper"] },
+  { name:"Arnold Press",                  muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"Lateral Raises",                muscle:"Shoulders", tags:["MON · Push","FRI · Upper"] },
+  { name:"DB Front Raise",                muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"DB Rear Delt Fly",              muscle:"Shoulders", tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Incline DB Lateral Raise",      muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"Prone DB Rear Delt Fly",        muscle:"Shoulders", tags:["TUE · Pull"] },
+  { name:"DB Upright Row",                muscle:"Shoulders", tags:["MON · Push","FRI · Upper"] },
+  // Cable
+  { name:"Cable Lateral Raise",           muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"Single Arm Cable Lateral",      muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"Cable Front Raise",             muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"Face Pulls",                    muscle:"Shoulders", tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Cable Rear Delt Fly",           muscle:"Shoulders", tags:["TUE · Pull"] },
+  { name:"Cable Upright Row",             muscle:"Shoulders", tags:["MON · Push"] },
+  // Machine
+  { name:"Shoulder Press Machine",        muscle:"Shoulders", tags:["MON · Push","FRI · Upper"] },
+  { name:"Lateral Raise Machine",         muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"Rear Delt Machine",             muscle:"Shoulders", tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Hammer Strength OHP",           muscle:"Shoulders", tags:["MON · Push"] },
+  { name:"Pec Dec Rear Delt",             muscle:"Shoulders", tags:["TUE · Pull"] },
+  // Trap
+  { name:"Barbell Shrugs",                muscle:"Shoulders", tags:["TUE · Pull"] },
+  { name:"DB Shrugs",                     muscle:"Shoulders", tags:["TUE · Pull"] },
+  { name:"Cable Shrugs",                  muscle:"Shoulders", tags:["TUE · Pull"] },
+  { name:"Behind Back Shrugs",            muscle:"Shoulders", tags:["TUE · Pull"] },
+
+  // ══════════════════════════════════════════
+  // TRICEPS
+  // ══════════════════════════════════════════
+  // Barbell
+  { name:"JM Press",                      muscle:"Triceps",   tags:["MON · Push","FRI · Upper"] },
+  { name:"JM Press / Tricep Pushdown",    muscle:"Triceps",   tags:["MON · Push","FRI · Upper"] },
+  { name:"Skull Crushers",                muscle:"Triceps",   tags:["MON · Push","FRI · Upper"] },
+  { name:"Close Grip Bench",              muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Board Press",                   muscle:"Triceps",   tags:["MON · Push"] },
+  // Cable
+  { name:"Tricep Pushdown",               muscle:"Triceps",   tags:["MON · Push","FRI · Upper"] },
+  { name:"Rope Pushdown",                 muscle:"Triceps",   tags:["MON · Push","FRI · Upper"] },
+  { name:"Single Arm Pushdown",           muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Overhead Cable Tricep Ext",     muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Single Arm Overhead Cable Ext", muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Cable Kickback",                muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Straight Bar Pushdown",         muscle:"Triceps",   tags:["MON · Push"] },
+  // Dumbbell
+  { name:"DB Skull Crushers",             muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Overhead DB Tricep Ext",        muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Single Arm DB Tricep Ext",      muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"DB Kickback",                   muscle:"Triceps",   tags:["MON · Push"] },
+  // Machine
+  { name:"Tricep Dip Machine",            muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Tricep Extension Machine",      muscle:"Triceps",   tags:["MON · Push"] },
+  { name:"Assisted Dip Machine",          muscle:"Triceps",   tags:["MON · Push"] },
+
+  // ══════════════════════════════════════════
+  // BACK
+  // ══════════════════════════════════════════
+  // Barbell
+  { name:"Barbell Rows",                  muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Pendlay Row",                   muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Yates Row",                     muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Deadlift",                      muscle:"Back",      tags:["WED · Legs","SAT · Legs"] },
+  { name:"Rack Pull",                     muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Good Mornings",                 muscle:"Back",      tags:["WED · Legs","SAT · Legs"] },
+  // T-Bar
+  { name:"T-Bar Rows",                    muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"T-Bar Row Machine",             muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Landmine Row",                  muscle:"Back",      tags:["TUE · Pull"] },
+  // Dumbbell
+  { name:"Single Arm DB Row",             muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"DB Row",                        muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Incline DB Row",                muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Meadows Row",                   muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Chest Supported DB Row",        muscle:"Back",      tags:["TUE · Pull"] },
+  // Cable
+  { name:"Seated Cable Row",              muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Seated Rows",                   muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Wide Grip Cable Row",           muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Close Grip Cable Row",          muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Single Arm Cable Row",          muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Straight Arm Pulldown",         muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Cable Row",                     muscle:"Back",      tags:["TUE · Pull"] },
+  // Pulldowns
+  { name:"Lat Pulldowns",                 muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Wide Grip Pulldown",            muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Close Grip Pulldown",           muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Neutral Grip Pulldown",         muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Single Arm Pulldown",           muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Reverse Grip Pulldown",         muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Pulldown Machine",              muscle:"Back",      tags:["TUE · Pull"] },
+  // Bodyweight / Weighted
+  { name:"Pull-Ups",                      muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Weighted Pull-Ups",             muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Chin-Ups",                      muscle:"Back",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Weighted Chin-Ups",             muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Neutral Grip Pull-Ups",         muscle:"Back",      tags:["TUE · Pull"] },
+  // Machine
+  { name:"Hammer Strength Row",           muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Hammer Strength Pulldown",      muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Chest Supported Row Machine",   muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Iso Lateral Row",               muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Low Row Machine",               muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Cybex Row",                     muscle:"Back",      tags:["TUE · Pull"] },
+  { name:"Pullover Machine",              muscle:"Back",      tags:["TUE · Pull"] },
+
+  // ══════════════════════════════════════════
+  // BICEPS
+  // ══════════════════════════════════════════
+  // Barbell
+  { name:"Barbell Curl",                  muscle:"Biceps",    tags:["TUE · Pull","FRI · Upper"] },
+  { name:"EZ Bar Curl",                   muscle:"Biceps",    tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Reverse Barbell Curl",          muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Cheat Curl",                    muscle:"Biceps",    tags:["TUE · Pull"] },
+  // Dumbbell
+  { name:"DB Curl",                       muscle:"Biceps",    tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Hammer Curls",                  muscle:"Biceps",    tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Incline DB Curl",               muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Concentration Curl",            muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Spider Curl",                   muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Cross Body Hammer Curl",        muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Zottman Curl",                  muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"DB Reverse Curl",               muscle:"Biceps",    tags:["TUE · Pull"] },
+  // Cable
+  { name:"Cable Curl",                    muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Single Arm Cable Curl",         muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Rope Hammer Curl",              muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Cable Reverse Curl",            muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"High Cable Curl",               muscle:"Biceps",    tags:["TUE · Pull"] },
+  // Machine
+  { name:"Preacher Curls",                muscle:"Biceps",    tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Preacher Curl Machine",         muscle:"Biceps",    tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Seated Curl Machine",           muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Hammer Strength Curl",          muscle:"Biceps",    tags:["TUE · Pull"] },
+  // Forearms
+  { name:"Wrist Curls",                   muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Reverse Wrist Curls",           muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Wrist Cable Curls",             muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Wrist Roller",                  muscle:"Biceps",    tags:["TUE · Pull"] },
+  { name:"Dead Hangs",                    muscle:"Biceps",    tags:["TUE · Pull"] },
+
+  // ══════════════════════════════════════════
+  // QUADS
+  // ══════════════════════════════════════════
+  // Barbell
+  { name:"Squat",                         muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Front Squat",                   muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Low Bar Squat",                 muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"High Bar Squat",                muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Pause Squat",                   muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Box Squat",                     muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  // Smith
+  { name:"Smith Squat",                   muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Smith Split Squat",             muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  // Machine
+  { name:"Hack Squat",                    muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Leg Press",                     muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Leg Extensions",                muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Single Leg Press",              muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Single Leg Extension",          muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Pendulum Squat",                muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"V-Squat Machine",               muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Belt Squat",                    muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  // Dumbbell / Bodyweight
+  { name:"Bulgarian Split Squats",        muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"DB Bulgarian Split Squat",      muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Walking Lunges",                muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"DB Walking Lunges",             muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Reverse Lunges",                muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"DB Reverse Lunges",             muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Step Ups",                      muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"DB Step Ups",                   muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Sissy Squats",                  muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+  { name:"Goblet Squat",                  muscle:"Quads",     tags:["WED · Legs","SAT · Legs"] },
+
+  // ══════════════════════════════════════════
+  // HAMSTRINGS
+  // ══════════════════════════════════════════
+  // Barbell
+  { name:"RDLs",                          muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Stiff Leg Deadlift",            muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Deadlift",                      muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Sumo Deadlift",                 muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Trap Bar Deadlift",             muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Deficit Deadlift",              muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Rack Pull",                     muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  // Dumbbell
+  { name:"DB RDL",                        muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Single Leg DB RDL",             muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  // Machine
+  { name:"Lying Hamstring Curls",         muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Seated Hamstring Curl",         muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Standing Hamstring Curl",       muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Single Leg Lying Curl",         muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Single Leg Seated Curl",        muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Nordic Curls",                  muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  // Cable
+  { name:"Cable Pull Through",            muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+  { name:"Cable RDL",                     muscle:"Hamstrings",tags:["WED · Legs","SAT · Legs"] },
+
+  // ══════════════════════════════════════════
+  // GLUTES
+  // ══════════════════════════════════════════
+  // Barbell
+  { name:"Hip Thrust",                    muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Barbell Glute Bridge",          muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Smith Hip Thrust",              muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  // Dumbbell
+  { name:"DB Hip Thrust",                 muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Single Leg Hip Thrust",         muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  // Machine
+  { name:"Abductor Machine",              muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Adductor Machine",              muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Glute Kickback Machine",        muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Hip Thrust Machine",            muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Pendulum Hip Thrust",           muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  // Cable
+  { name:"Cable Kickback",                muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Cable Pull Through",            muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Cable Hip Abduction",           muscle:"Glutes",    tags:["WED · Legs","SAT · Legs"] },
+
+  // ══════════════════════════════════════════
+  // CALVES
+  // ══════════════════════════════════════════
+  { name:"Calf Raises",                   muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Seated Calf Raises",            muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Single Leg Calf Raise",         muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Leg Press Calf Raise",          muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Smith Calf Raises",             muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"DB Calf Raises",                muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Donkey Calf Raise",             muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Tibialis Raise",                muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Calf Raise Machine",            muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+  { name:"Seated Calf Machine",           muscle:"Calves",    tags:["WED · Legs","SAT · Legs"] },
+
+  // ══════════════════════════════════════════
+  // CORE
+  // ══════════════════════════════════════════
+  // Weighted
+  { name:"Ab Cable Crunch",               muscle:"Core",      tags:["TUE · Pull","FRI · Upper"] },
+  { name:"Cable Woodchop",                muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Decline Weighted Crunch",       muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Landmine Rotation",             muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Pallof Press",                  muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Ab Wheel Rollout",              muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Weighted Situp",                muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Dragon Flag",                   muscle:"Core",      tags:["TUE · Pull"] },
+  // Machine
+  { name:"Crunch Machine",                muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Torso Rotation Machine",        muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Ab Machine",                    muscle:"Core",      tags:["TUE · Pull"] },
+  // Hanging
+  { name:"Hanging Leg Raise",             muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Hanging Knee Raise",            muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Toes To Bar",                   muscle:"Core",      tags:["TUE · Pull"] },
+  // Bodyweight
+  { name:"Plank",                         muscle:"Core",      tags:["WED · Legs"] },
+  { name:"Side Plank",                    muscle:"Core",      tags:["WED · Legs"] },
+  { name:"Oblique Crunch",                muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Decline Crunch",                muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Bicycle Crunch",                muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Reverse Crunch",                muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"V-Ups",                         muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Dead Bug",                      muscle:"Core",      tags:["TUE · Pull"] },
+  { name:"Hollow Body Hold",              muscle:"Core",      tags:["TUE · Pull"] },
+
+  // ══════════════════════════════════════════
+  // FOREARMS
+  // ══════════════════════════════════════════
+  { name:"Barbell Wrist Curl",            muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"Barbell Reverse Wrist Curl",    muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"DB Wrist Curl",                 muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"Wrist Cable Curls",             muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"Wrist Roller",                  muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"Reverse Curl",                  muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"Hammer Curl",                   muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"Dead Hangs",                    muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"Farmer Carry",                  muscle:"Forearms",  tags:["TUE · Pull"] },
+  { name:"Plate Pinch",                   muscle:"Forearms",  tags:["TUE · Pull"] },
+];
+
+// Unique muscle groups in order
+const MUSCLE_GROUPS = ["ALL", ...new Set(EXERCISE_LIBRARY.map(e => e.muscle))];
+
+
+// Strength standards as bodyweight multipliers
+// [beginner, intermediate, advanced, elite] × bodyweight
+// Derived from widely-used relative strength tables
+
+////////////////////////////////////////////////////////////////////////
+// ◆ STRENGTH STANDARDS                                     · profile.js ◆ //
+////////////////////////////////////////////////////////////////////////
+const STRENGTH_STANDARDS = {
+  "Bench Press":       [0.63, 1.01, 1.39, 1.80],
+  "Incline Bench":     [0.52, 0.85, 1.17, 1.53],
+  "Decline Bench":     [0.66, 1.07, 1.45, 1.89],
+  "Dumbbell Bench":    [0.38, 0.63, 0.87, 1.15],
+  "Incline DB Bench":  [0.33, 0.55, 0.77, 1.01],
+  "Squat":             [0.79, 1.26, 1.75, 2.27],
+  "Front Squat":       [0.60, 0.96, 1.34, 1.72],
+  "Hack Squat":        [0.71, 1.15, 1.59, 2.05],
+  "Deadlift":          [0.96, 1.50, 2.08, 2.68],
+  "RDLs":              [0.74, 1.18, 1.61, 2.08],
+  "Sumo Deadlift":     [0.93, 1.45, 2.00, 2.57],
+  "Trap Bar Deadlift": [1.01, 1.59, 2.19, 2.79],
+  "T-Bar Rows":        [0.55, 0.87, 1.20, 1.56],
+  "Barbell Rows":      [0.52, 0.85, 1.17, 1.53],
+  "Pull-Ups":          [0.63, 0.93, 1.26, 1.64],
+  "Seated Cable Row":  [0.49, 0.79, 1.09, 1.42],
+  "Overhead Press":    [0.41, 0.66, 0.90, 1.18],
+  "Push Press":        [0.52, 0.82, 1.12, 1.45],
+  "Dips":              [0.63, 0.96, 1.31, 1.69],
+  "Hip Thrust":        [0.85, 1.34, 1.86, 2.40],
+  "Leg Press":         [1.23, 1.97, 2.70, 3.50],
+};
+
+function getTierIndex(rm, standards) {
+  if (rm >= standards[3]) return 3;
+  if (rm >= standards[2]) return 2;
+  if (rm >= standards[1]) return 1;
+  if (rm >= standards[0]) return 0;
+  return -1;
+}
+
+function getTierLabel(idx) {
+  return ["BEGINNER","INTERMEDIATE","ADVANCED","ELITE"][idx] ?? "SUB-BEG";
+}
+function getTierClass(idx) {
+  return ["beg","int","adv","eli"][idx] ?? "beg";
+}
+
+// Map exercise names in data to standard names (fuzzy match)
+const EX_ALIAS = {
+  // Chest
+  "Incline Bench":           "Incline Bench",
+  "Incline Smith":           "Incline Bench",
+  "Flat Bench Press":        "Bench Press",
+  "Bench Press":             "Bench Press",
+  "Decline Bench Press":     "Decline Bench",
+  "DB Bench Press":          "Dumbbell Bench",
+  "Incline DB Press":        "Incline DB Bench",
+  // Back
+  "T-Bar Rows":              "T-Bar Rows",
+  "Barbell Rows":            "Barbell Rows",
+  "Seated Rows":             "Seated Cable Row",
+  "Seated / Barbell Rows":   "Barbell Rows",
+  "Pull-Ups":                "Pull-Ups",
+  "Weighted Pull-Ups":       "Pull-Ups",
+  "Lat Pulldowns":           "Pull-Ups",
+  // Shoulders
+  "Shoulder / Strict Press": "Overhead Press",
+  "Overhead Press":          "Overhead Press",
+  "Push Press":              "Push Press",
+  // Legs
+  "Squat":                   "Squat",
+  "Smith Squat":             "Squat",
+  "Front Squat":             "Front Squat",
+  "Hack Squat":              "Hack Squat",
+  "Sumo Deadlift":           "Sumo Deadlift",
+  "Trap Bar Deadlift":       "Trap Bar Deadlift",
+  "RDLs":                    "RDLs",
+  "Hip Thrust":              "Hip Thrust",
+  "Leg Press":               "Leg Press",
+  // Chest/triceps
+  "Weighted Dips":           "Dips",
+  "Dips":                    "Dips",
+};
+
+function computeProfileScores() {
+  // Use most recent logged bodyweight, fall back to settings, then 183 as last resort
+  const bwEntries = sortedEntries(Array.isArray(data["BODY"]) ? data["BODY"] : []);
+  const latestBW = bwEntries.length ? parseFloat(bwEntries[bwEntries.length-1].weight) : null;
+  const settingsBW = settings.weight ? parseFloat(settings.weight) : null;
+  const bodyweight = latestBW || settingsBW || 183;
+
+  // Scale standards to actual bodyweight
+  const scaledStandards = {};
+  for (const [name, ratios] of Object.entries(STRENGTH_STANDARDS)) {
+    scaledStandards[name] = ratios.map(r => Math.round(r * bodyweight));
+  }
+
+  // Gather best 1RMs across all workout days
+  const best1RMs = {};
+  for (const day of WORKOUT_DAYS) {
+    const exs = data[day] || {};
+    for (const [exName, entries] of Object.entries(exs)) {
+      const stdName = EX_ALIAS[exName] || (STRENGTH_STANDARDS[exName] ? exName : null);
+      if (!stdName) continue;
+      const rm = getBest1RM(sortedEntries(entries));
+      if (rm && (!best1RMs[stdName] || rm > best1RMs[stdName])) {
+        best1RMs[stdName] = rm;
+      }
+    }
+  }
+
+  // Score each lift against BW-scaled standards
+  const scores = [];
+  for (const [stdName, ratios] of Object.entries(STRENGTH_STANDARDS)) {
+    const rm = best1RMs[stdName];
+    if (!rm) continue;
+    const standards = scaledStandards[stdName];
+    const tierIdx = getTierIndex(rm, standards);
+    let score;
+    if (tierIdx < 0) {
+      score = Math.round((rm / standards[0]) * 20);
+    } else if (tierIdx === 3) {
+      score = Math.min(100, 75 + Math.round(((rm - standards[3]) / standards[3]) * 25));
+    } else {
+      const lo = tierIdx === 0 ? 0 : standards[tierIdx - 1];
+      const hi = standards[tierIdx];
+      const within = (rm - lo) / (hi - lo);
+      score = Math.round(tierIdx * 25 + within * 25);
+    }
+    scores.push({ name: stdName, rm, tierIdx, score, standards, bodyweight });
+  }
+  return scores;
+}
+
+function computeEnduranceScore() {
+  // Endurance = avg reps across all logged sets (target: 12+ = good)
+  let totalSets = 0, totalRepsAll = 0;
+  for (const day of WORKOUT_DAYS) {
+    for (const entries of Object.values(data[day] || {})) {
+      for (const e of entries) {
+        for (const r of e.sets) { totalRepsAll += r; totalSets++; }
+      }
+    }
+  }
+  if (totalSets === 0) return null;
+  const avg = totalRepsAll / totalSets;
+  // 6 reps → 30, 10 reps → 60, 15+ reps → 90+
+  return Math.min(100, Math.round((avg / 15) * 90));
+}
+
+function computeConsistencyScore() {
+  // Consistency = total sessions logged across all days (20+ = great)
+  let total = 0;
+  for (const day of WORKOUT_DAYS) {
+    for (const entries of Object.values(data[day] || {})) {
+      total += entries.length;
+    }
+  }
+  return Math.min(100, Math.round((total / 30) * 100));
+}
+
+// ─── Volume tracking system ──────────────────────────────────────────────────
+
+// Muscle group definitions: target sets/wk (min, max), rep range, training note
+const MUSCLE_TARGETS = {
+  "Chest":          { min: 10, max: 20, reps: "6–15", note: "Incline + pec dec covers upper/mid chest well." },
+  "Triceps":        { min: 6,  max: 12, reps: "8–20",  note: "JM Press hits long head — don't just do pushdowns." },
+  "Side Delts":     { min: 12, max: 20, reps: "12–25", note: "High rep, high freq. Hard to overtrain." },
+  "Back (Width)":   { min: 10, max: 20, reps: "6–15",  note: "Pulldowns — full stretch at bottom, elbows to hips." },
+  "Back (Thickness)":{ min: 10, max: 18, reps: "6–12", note: "Rows — brace, drive elbows, control the negative." },
+  "Biceps":         { min: 8,  max: 14, reps: "8–15",  note: "Preacher + hammer = short head + brachialis covered." },
+  "Rear Delts":     { min: 10, max: 18, reps: "15–30", note: "Easy to undervolume. Treat as its own muscle group." },
+  "Quads":          { min: 12, max: 20, reps: "8–15",  note: "Extensions are elite stimulus. Full ROM matters." },
+  "Hamstrings":     { min: 10, max: 16, reps: "6–12",  note: "RDLs for stretch, curls for peak contraction." },
+  "Calves":         { min: 12, max: 16, reps: "10–20", note: "Full stretch every rep. Slow eccentrics." },
+  "Abs / Core":     { min: 6,  max: 12, reps: "10–20", note: "Weighted cable crunch — treat it like any lift." },
+  "Front Delts":    { min: 4,  max: 8,  reps: "8–15",  note: "Mostly covered by pressing. Low direct volume needed." },
+};
+
+// Exercise name → muscle groups it primarily trains (can train multiple)
+// Compound lifts credit multiple groups
+const EX_MUSCLE_MAP = {
+  // Chest
+  "Incline Bench":        ["Chest", "Front Delts", "Triceps"],
+  "Bench Press":          ["Chest", "Front Delts", "Triceps"],
+  "Flat Bench":           ["Chest", "Front Delts", "Triceps"],
+  "Pec Dec":              ["Chest"],
+  "Cable Fly":            ["Chest"],
+  "Chest Fly":            ["Chest"],
+  "Weighted Dips":        ["Chest", "Triceps"],
+  "Dips":                 ["Chest", "Triceps"],
+  // Triceps
+  "JM Press / Tricep Pushdown": ["Triceps"],
+  "Tricep Pushdown":      ["Triceps"],
+  "JM Press":             ["Triceps"],
+  "Overhead Tricep Extension": ["Triceps"],
+  "Skull Crushers":       ["Triceps"],
+  // Shoulders
+  "Lateral Raises":       ["Side Delts"],
+  "Cable Lateral Raises": ["Side Delts"],
+  "Shoulder / Strict Press": ["Front Delts", "Side Delts", "Triceps"],
+  "Overhead Press":       ["Front Delts", "Side Delts", "Triceps"],
+  "Arnold Press":         ["Front Delts", "Side Delts", "Triceps"],
+  "Rear Delt Fly":        ["Rear Delts"],
+  "Face Pulls":           ["Rear Delts"],
+  "Reverse Pec Dec":      ["Rear Delts"],
+  // Back width — Pull-Ups and Lat Pulldowns are interchangeable here
+  "Pull-Ups":             ["Back (Width)", "Biceps"],
+  "Lat Pulldowns":        ["Back (Width)", "Biceps"],
+  "Chin-Ups":             ["Back (Width)", "Biceps"],
+  // Back thickness
+  "T-Bar Rows":           ["Back (Thickness)", "Biceps"],
+  "Barbell Rows":         ["Back (Thickness)", "Biceps"],
+  "Seated Cable Rows":    ["Back (Thickness)", "Biceps"],
+  "DB Rows":              ["Back (Thickness)", "Biceps"],
+  "Machine Rows":         ["Back (Thickness)", "Biceps"],
+  // Biceps
+  "Preacher Curls":       ["Biceps"],
+  "Hammer Curls":         ["Biceps"],
+  "Barbell Curls":        ["Biceps"],
+  "Cable Curls":          ["Biceps"],
+  "Incline DB Curls":     ["Biceps"],
+  "Wrist Cable Curls":    ["Biceps"],  // forearms mostly, credit biceps as proxy
+  // Quads
+  "Leg Extensions":       ["Quads"],
+  "Smith Squat":          ["Quads", "Hamstrings"],
+  "Squat":                ["Quads", "Hamstrings"],
+  "Bulgarian Split Squats": ["Quads", "Hamstrings"],
+  "Hack Squat":           ["Quads"],
+  "Leg Press":            ["Quads", "Hamstrings"],
+  // Hamstrings
+  "Lying Hamstring Curls": ["Hamstrings"],
+  "Seated Hamstring Curls": ["Hamstrings"],
+  "RDLs":                 ["Hamstrings", "Back (Thickness)"],
+  // Calves
+  "Calf Raises":          ["Calves"],
+  "Seated Calf Raises":   ["Calves"],
+  // Abs
+  "Ab Cable Crunch":      ["Abs / Core"],
+  "Cable Crunch":         ["Abs / Core"],
+  "Hanging Leg Raises":   ["Abs / Core"],
+  "Plank":                ["Abs / Core"],
+};
+
+const _LIB_MUSCLE = new Map();
+function musclesFor(exName) {
+  if (EX_MUSCLE_MAP[exName]) return EX_MUSCLE_MAP[exName];
+  if (_LIB_MUSCLE.has(exName)) return _LIB_MUSCLE.get(exName);
+  const lib = EXERCISE_LIBRARY.find(e => e.name === exName);
+  let m = null;
+  if (lib) {
+    const n = exName.toLowerCase();
+    switch (lib.muscle) {
+      case "Chest": m = /fly|pec dec|pullover/.test(n) ? ["Chest"] : ["Chest","Front Delts","Triceps"]; break;
+      case "Shoulders":
+        if (/shrug/.test(n)) m = null;
+        else if (/rear|face pull/.test(n)) m = ["Rear Delts"];
+        else if (/lateral|upright/.test(n)) m = ["Side Delts"];
+        else if (/front raise/.test(n)) m = ["Front Delts"];
+        else m = ["Front Delts","Side Delts","Triceps"];
+        break;
+      case "Triceps": m = /close grip|board/.test(n) ? ["Triceps","Chest"] : ["Triceps"]; break;
+      case "Back":
+        if (/deadlift|rack pull|good morning/.test(n)) m = ["Back (Thickness)","Hamstrings"];
+        else if (/pull-?up|chin|pulldown|pullover/.test(n)) m = ["Back (Width)","Biceps"];
+        else m = ["Back (Thickness)","Biceps"];
+        break;
+      case "Biceps": m = /wrist|roller|hang/.test(n) ? null : ["Biceps"]; break;
+      case "Quads": m = ["Quads"]; break;
+      case "Hamstrings": m = /deadlift|rack pull/.test(n) ? ["Hamstrings","Back (Thickness)"] : ["Hamstrings"]; break;
+      case "Calves": m = /tibialis/.test(n) ? null : ["Calves"]; break;
+      case "Core": m = ["Abs / Core"]; break;
+    }
+  }
+  _LIB_MUSCLE.set(exName, m);
+  return m;
+}
+
+// Returns midnight ms for the Monday of the week that is `offsetWeeks` ago
+function getWeekWindow(offsetWeeks) {
+  const now = new Date();
+  const monday = getMondayOf(now);
+  const windowStart = new Date(monday);
+  windowStart.setDate(monday.getDate() - offsetWeeks * 7);
+  const windowEnd = new Date(windowStart);
+  windowEnd.setDate(windowStart.getDate() + 6);
+  windowEnd.setHours(23, 59, 59, 999);
+  return { windowStart, windowEnd };
+}
+
+function weekWindowLabel(offsetWeeks) {
+  const { windowStart, windowEnd } = getWeekWindow(offsetWeeks);
+  const fmt = d => `${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`;
+  if (offsetWeeks === 0) return `THIS WEEK  ${fmt(windowStart)}–${fmt(windowEnd)}`;
+  if (offsetWeeks === 1) return `LAST WEEK  ${fmt(windowStart)}–${fmt(windowEnd)}`;
+  return `${fmt(windowStart)}–${fmt(windowEnd)}`;
+}
+
+// State for the volume week window (0 = this Mon–Sun, 1 = last Mon–Sun, etc.)
+let volWeekOffset = 0;
+
+// Compute sets per muscle group for a given Mon–Sun calendar week
+function computeWeeklyVolume(offsetWeeks) {
+  const { windowStart, windowEnd } = getWeekWindow(offsetWeeks);
+  const wsMs = windowStart.getTime();
+  const weMs = windowEnd.getTime();
+
+  const totals = {};
+  for (const muscle of Object.keys(MUSCLE_TARGETS)) {
+    totals[muscle] = { sets: 0, exercises: new Set() };
+  }
+
+  for (const day of WORKOUT_DAYS) {
+    const exs = data[day] || {};
+    for (const [exName, entries] of Object.entries(exs)) {
+      const muscles = musclesFor(exName);
+      if (!muscles) continue;
+      for (const entry of entries) {
+        const d = parseEntryDate(entry.date);
+        if (!d) continue;
+        const ms = d.getTime();
+        if (ms < wsMs || ms > weMs) continue;
+        const setsInEntry = entry.sets.length;
+        for (const muscle of muscles) {
+          if (!totals[muscle]) continue;
+          const isPrimary = muscles[0] === muscle;
+          totals[muscle].sets += isPrimary ? setsInEntry : Math.ceil(setsInEntry / 2);
+          totals[muscle].exercises.add(exName);
+        }
+      }
+    }
+  }
+
+  return { totals, windowStart, windowEnd };
+}
+
+// Look up which exercises in the log map to a given muscle
+function getExercisesForMuscle(muscle) {
+  const found = [];
+  for (const day of WORKOUT_DAYS) {
+    for (const exName of Object.keys(data[day] || {})) {
+      const muscles = musclesFor(exName);
+      if (muscles && muscles.includes(muscle) && !found.includes(exName)) {
+        found.push(exName);
+      }
+    }
+  }
+  return found;
+}
+
+
+////////////////////////////////////////////////////////////////////////
+// ◆ 
+function importBWFromClipboard() {
+  const statusEl = document.getElementById("bw-paste-status");
+  const setStatus = (msg, ok) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.className = "bw-paste-status " + (ok ? "ok" : "err");
+    statusEl.style.display = "block";
+  };
+  if (!navigator.clipboard || !navigator.clipboard.readText) {
+    setStatus("Clipboard not available — try a different browser.", false);
+    return;
+  }
+  setStatus("Reading clipboard…", true);
+  navigator.clipboard.readText().then(text => {
+    if (!text.trim()) { setStatus("Clipboard is empty.", false); return; }
+    submitBWPaste(text);
+  }).catch(() => {
+    setStatus("Clipboard permission denied — grant access and try again.", false);
+  });
+}
+
+function submitBWPaste(raw) {
+  if (raw === undefined) raw = (document.getElementById("bw-paste-input") || {}).value || "";
+  const statusEl = document.getElementById("bw-paste-status");
+  const setStatus = (msg, ok) => {
+    if (!statusEl) return;
+    statusEl.textContent = msg;
+    statusEl.className = "bw-paste-status " + (ok ? "ok" : "err");
+    statusEl.style.display = "block";
+  };
+  if (!raw.trim()) { setStatus("Nothing to import.", false); return; }
+
+  let parsed;
+  try { parsed = JSON.parse(raw.trim()); }
+  catch(e) { setStatus("Invalid JSON — check your format.", false); return; }
+
+  const arr = Array.isArray(parsed) ? parsed : [parsed];
+  if (!arr.length) { setStatus("Empty array.", false); return; }
+
+  let added = 0, skipped = 0;
+  if (!Array.isArray(data["BODY"])) data["BODY"] = [];
+
+  for (const item of arr) {
+    const w = parseFloat(item.weight || item.Weight);
+    let f = parseFloat(item.bodyFat || item.body_fat || item.bodyFatPercentage || item.fatPercent);
+    let d = item.date || item.Date || item.timestamp || "";
+
+    // If bodyFat is a ratio (0-1) not a percentage, convert it
+    if (!isNaN(f) && f > 0 && f < 1) f = f * 100;
+    // Round to 2 decimal places for display
+    if (!isNaN(f)) f = Math.round(f * 100) / 100;
+
+    // Normalise weight to 1 decimal
+    const wRounded = Math.round(w * 10) / 10;
+
+    // Normalise date formats → MM/DD/YYYY
+    if (typeof d === "string") {
+      if (d.match(/^\d{4}-\d{2}-\d{2}/)) {
+        const parts = d.slice(0, 10).split("-");
+        d = parts[1] + "/" + parts[2] + "/" + parts[0];
+      } else if (d.match(/^[A-Za-z]+ \d/)) {
+        const pd = new Date(d.replace(" at ", " "));
+        if (!isNaN(pd)) d = String(pd.getMonth()+1).padStart(2,"0") + "/" + String(pd.getDate()).padStart(2,"0") + "/" + pd.getFullYear();
+      } else if (d.match(/^\d{10,}/)) {
+        const pd = new Date(parseInt(d) * (d.length === 10 ? 1000 : 1));
+        if (!isNaN(pd)) d = String(pd.getMonth()+1).padStart(2,"0") + "/" + String(pd.getDate()).padStart(2,"0") + "/" + pd.getFullYear();
+      }
+    } else if (typeof d === "number") {
+      const pd = new Date(d < 1e10 ? d * 1000 : d);
+      if (!isNaN(pd)) d = String(pd.getMonth()+1).padStart(2,"0") + "/" + String(pd.getDate()).padStart(2,"0") + "/" + pd.getFullYear();
+    }
+
+    if (isNaN(wRounded) || wRounded <= 0) { skipped++; continue; }
+    if (!d) d = today();
+
+    // Avoid exact duplicates — use dateKey so format differences don't create dupes
+    const dKey = dateKey(d);
+    const dup = data["BODY"].find(e => dateKey(e.date) === dKey && e.weight === wRounded);
+    if (dup) { skipped++; continue; }
+
+    const entry = { date: d, weight: wRounded };
+    if (!isNaN(f) && f > 0) entry.fat = f;
+    data["BODY"].push(entry);
+    added++;
+  }
+
+  if (added === 0) {
+    setStatus(`Nothing new to add (${skipped} duplicate${skipped!==1?"s":""} skipped).`, false);
+    return;
+  }
+  save();
+  setStatus(`✓ Added ${added} entr${added!==1?"ies":"y"}${skipped ? ", " + skipped + " skipped" : ""}.`, true);
+  setTimeout(() => { bwPasteOpen = false; render(); }, 1400);
+}
+
+
+function calcBMI(weight, heightStr) {
+  if (!heightStr) return null;
+  // parse height like "5'11" or "71" (inches) or "180cm"
+  let inches = null;
+  const ftIn = heightStr.match(/(\d+)'(\d+)/);
+  const ftOnly = heightStr.match(/^(\d+)'$/);
+  const inOnly = heightStr.match(/^(\d+)"?$/);
+  const cm = heightStr.match(/(\d+)\s*cm/i);
+  if (ftIn) inches = parseInt(ftIn[1]) * 12 + parseInt(ftIn[2]);
+  else if (ftOnly) inches = parseInt(ftOnly[1]) * 12;
+  else if (cm) inches = parseFloat(cm[1]) / 2.54;
+  else if (inOnly) inches = parseInt(inOnly[1]);
+  if (!inches) return null;
+  return ((weight / (inches * inches)) * 703).toFixed(1);
+}
+
+function calcLean(weight, fatPct) {
+  if (!fatPct) return null;
+  return (weight * (1 - fatPct / 100)).toFixed(1);
+}
+
+
+function getExOrder(tab) {
+  const keys = Object.keys(data[tab] || {}).filter(k => k !== "__order");
+  const saved = data.__order && data.__order[tab];
+  if (!saved) return keys;
+  // Merge: saved order first, then any new exercises not yet in saved
+  const ordered = saved.filter(k => keys.includes(k));
+  const extra = keys.filter(k => !ordered.includes(k));
+  return [...ordered, ...extra];
+}
+
+function saveExOrder(tab, order) {
+  if (!data.__order) data.__order = {};
+  data.__order[tab] = order;
+  save();
+}
+
+
+/* ======================================================================
+   TRT LOGIC  (no UI)  ·  trt-logic.js
+   Calculator + injection log + schedule/adherence + site rotation +
+   estimated-levels model + lab results + storage.
+
+   Everything is user-entered. The calculator is plain arithmetic and the
+   levels curve is a simple pharmacokinetic MODEL (not a lab value).
+   Nothing here recommends a dose.
+
+   Usage (browser): load this file with a script tag  ->  window.TRT
+   Storage: localStorage key "wt-trt-v1" (separate from the main app data).
+   ====================================================================== */
+(function (root) {
+  "use strict";
+
+  const KEY = "wt-trt-v1";
+  const DAY = 86400000, HOUR = 3600000, LN2 = Math.LN2;
+
+  /* ---------------- reference tables (editable) ---------------- */
+  const SYRINGES = {
+    "3ml":    { label: "3 mL",    capMl: 3, resolutionMl: 0.1  },  // typical 3 mL barrel marks every 0.1 mL
+    "1ml":    { label: "1 mL",    capMl: 1, resolutionMl: 0.01 },
+    "insulin":{ label: "Insulin", capMl: 1, resolutionMl: 0.01, unitsPerMl: 100 }, // 100 units = 1 mL
+  };
+  // Approximate, user-adjustable defaults. Half-lives are "apparent" values for the model only.
+  const ESTERS = {
+    cypionate:  { label: "Cypionate",  halfLifeDays: 8.0, absorptionHalfLifeDays: 1.0, tFraction: 0.69 },
+    enanthate:  { label: "Enanthate",  halfLifeDays: 4.5, absorptionHalfLifeDays: 0.8, tFraction: 0.72 },
+    propionate: { label: "Propionate", halfLifeDays: 0.8, absorptionHalfLifeDays: 0.3, tFraction: 0.83 },
+  };
+  const SITES = ["Left glute", "Right glute", "Left quad", "Right quad", "Left delt", "Right delt"];
+  const LAB_TYPES = {
+    total_t:    { label: "Total testosterone", unit: "ng/dL" },
+    free_t:     { label: "Free testosterone",  unit: "pg/mL" },
+    estradiol:  { label: "Estradiol",          unit: "pg/mL" },
+    shbg:       { label: "SHBG",               unit: "nmol/L" },
+    hematocrit: { label: "Hematocrit",         unit: "%" },
+    hemoglobin: { label: "Hemoglobin",         unit: "g/dL" },
+    psa:        { label: "PSA",                unit: "ng/mL" },
+  };
+  const DEFAULT_DAYS = { 1: [1], 2: [1, 4], 3: [1, 3, 5], 4: [1, 2, 4, 5], 5: [1, 2, 3, 4, 5], 6: [1, 2, 3, 4, 5, 6], 7: [0, 1, 2, 3, 4, 5, 6] }; // 0 = Sunday
+
+  /* ---------------- helpers ---------------- */
+  const num = v => (typeof v === "number" ? v : parseFloat(v));
+  const round = (x, d) => { const p = Math.pow(10, d); return Math.round(x * p + 1e-9) / p; };
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  const toMs = t => (t instanceof Date ? t.getTime() : typeof t === "number" ? t : Date.parse(t));
+  const startOfDay = ms => { const d = new Date(ms); d.setHours(0, 0, 0, 0); return d.getTime(); };
+  const dayKey = ms => { const d = new Date(ms); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  function slotMs(dayStartMs, time) {
+    const m = /^(\d{1,2}):(\d{2})$/.exec(time || "08:00") || [0, 8, 0];
+    const d = new Date(dayStartMs); d.setHours(+m[1], +m[2], 0, 0); return d.getTime();
+  }
+  function defaultDays(perWeek) { return (DEFAULT_DAYS[Math.max(1, Math.min(7, Math.round(perWeek)))] || [1]).slice(); }
+
+  /* ---------------- state ---------------- */
+  function freshState() {
+    return {
+      version: 1,
+      regimen: {
+        weeklyMg: 150, perWeek: 2, concentration: 200, syringe: "3ml",
+        ester: "cypionate", halfLifeDays: null, absorptionHalfLifeDays: null,
+        days: defaultDays(2), time: "08:00", sites: SITES.slice(),
+      },
+      injections: [],   // { id, ts, mg, ml, site, note }
+      labs: [],         // { id, date, type, value, unit, note }
+    };
+  }
+  let state = freshState();
+  let persistEnabled = true;
+  const listeners = [];
+  function emit() { listeners.forEach(fn => { try { fn(state); } catch (e) {} }); }
+  function persist() {
+    if (!persistEnabled) return;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); }
+    catch (e) { if (!root._trtSaveWarned) { root._trtSaveWarned = true; try { alert("Could not save TRT data: storage is full or blocked. Export it now."); } catch (_) {} } }
+  }
+  function commit() { persist(); emit(); }
+
+  function sanitize(raw) {
+    const s = freshState();
+    if (!raw || typeof raw !== "object") return s;
+    const r = raw.regimen || {};
+    const R = s.regimen;
+    if (num(r.weeklyMg) > 0) R.weeklyMg = num(r.weeklyMg);
+    if (num(r.perWeek) >= 1 && num(r.perWeek) <= 14) R.perWeek = Math.round(num(r.perWeek));
+    if (num(r.concentration) > 0) R.concentration = num(r.concentration);
+    if (SYRINGES[r.syringe]) R.syringe = r.syringe;
+    if (ESTERS[r.ester]) R.ester = r.ester;
+    if (num(r.halfLifeDays) > 0) R.halfLifeDays = num(r.halfLifeDays);
+    if (num(r.absorptionHalfLifeDays) > 0) R.absorptionHalfLifeDays = num(r.absorptionHalfLifeDays);
+    R.days = Array.isArray(r.days) && r.days.length && r.days.every(d => d >= 0 && d <= 6) ? [...new Set(r.days.map(Number))].sort() : defaultDays(R.perWeek);
+    if (/^\d{1,2}:\d{2}$/.test(r.time || "")) R.time = r.time;
+    if (Array.isArray(r.sites) && r.sites.length) R.sites = r.sites.map(String);
+    s.injections = (Array.isArray(raw.injections) ? raw.injections : []).filter(i => i && isFinite(toMs(i.ts)) && num(i.mg) > 0)
+      .map(i => ({ id: String(i.id || uid()), ts: toMs(i.ts), mg: num(i.mg), ml: isFinite(num(i.ml)) ? num(i.ml) : null, site: i.site ? String(i.site) : "", note: i.note ? String(i.note) : "" }));
+    s.labs = (Array.isArray(raw.labs) ? raw.labs : []).filter(l => l && LAB_TYPES[l.type] && isFinite(num(l.value)) && isFinite(toMs(l.date)))
+      .map(l => ({ id: String(l.id || uid()), date: toMs(l.date), type: l.type, value: num(l.value), unit: l.unit || LAB_TYPES[l.type].unit, note: l.note ? String(l.note) : "" }));
+    return s;
+  }
+  function load() {
+    try { const raw = localStorage.getItem(KEY); state = sanitize(raw ? JSON.parse(raw) : null); }
+    catch (e) { state = freshState(); }
+    emit();
+  }
+
+  /* ---------------- calculator ---------------- */
+  // weeklyMg / perWeek -> mg per injection -> mL (mg / concentration) -> insulin units (100 units = 1 mL)
+  function calcDose(o) {
+    const weeklyMg = num(o.weeklyMg), perWeek = num(o.perWeek), conc = num(o.concentration);
+    const syr = SYRINGES[o.syringe] || SYRINGES["3ml"];
+    if (!(weeklyMg > 0)) return { error: "Enter a weekly dose above 0." };
+    if (!(perWeek >= 1 && perWeek <= 14)) return { error: "Injections per week must be between 1 and 14." };
+    if (!(conc > 0)) return { error: "Enter the vial concentration in mg/mL." };
+    const mg = weeklyMg / perWeek;
+    const mlExact = mg / conc;
+    const drawMl = round(Math.round(mlExact / syr.resolutionMl + 1e-9) * syr.resolutionMl, 3); // what you can actually read on this syringe
+    const drawMg = drawMl * conc;
+    const warnings = [];
+    if (mlExact > syr.capMl) warnings.push(`Volume exceeds a ${syr.label} syringe (${syr.capMl} mL).`);
+    if (mlExact < syr.resolutionMl * 2) warnings.push("Very small volume: hard to measure precisely on this syringe.");
+    const diffPct = mg ? ((drawMg - mg) / mg) * 100 : 0;
+    if (Math.abs(diffPct) >= 5) warnings.push(`Syringe markings round this to ${drawMl} mL (${round(drawMg, 1)} mg, ${diffPct > 0 ? "+" : ""}${round(diffPct, 1)}%).`);
+    return {
+      mgPerInjection: round(mg, 2),
+      mlExact,
+      ml: round(mlExact, 2),                         // display value, e.g. 0.38
+      units: Math.round(mlExact * 100 + 1e-9),       // insulin syringe units, e.g. 38
+      syringe: o.syringe in SYRINGES ? o.syringe : "3ml",
+      capMl: syr.capMl,
+      fits: mlExact <= syr.capMl,
+      fillFraction: Math.min(1, mlExact / syr.capMl), // for drawing the plunger fill
+      drawMl, drawMg: round(drawMg, 2), drawDiffPct: round(diffPct, 1),
+      ticks: syringeTicks(o.syringe),
+      warnings,
+    };
+  }
+  function syringeTicks(key) {
+    const s = SYRINGES[key] || SYRINGES["3ml"];
+    if (s.unitsPerMl) return [0, 25, 50, 75, 100].map(u => ({ value: u / 100, label: String(u) + " u" }));
+    const step = s.capMl > 1 ? 0.5 : 0.25, out = [];
+    for (let v = 0; v <= s.capMl + 1e-9; v += step) out.push({ value: round(v, 2), label: String(round(v, 2)) });
+    return out;
+  }
+  function currentDose() { return calcDose(state.regimen); }
+
+  /* ---------------- regimen ---------------- */
+  function getRegimen() { return JSON.parse(JSON.stringify(state.regimen)); }
+  function setRegimen(patch) {
+    const before = state.regimen, p = patch || {};
+    const merged = Object.assign({}, before, p);
+    if (p.perWeek !== undefined && p.days === undefined) merged.days = defaultDays(num(p.perWeek));
+    const clean = sanitize({ regimen: merged }).regimen;
+    // allow explicit null overrides for model parameters
+    if (p.halfLifeDays === null) clean.halfLifeDays = null;
+    if (p.absorptionHalfLifeDays === null) clean.absorptionHalfLifeDays = null;
+    state.regimen = clean; commit(); return getRegimen();
+  }
+
+  /* ---------------- injections ---------------- */
+  function logInjection(o) {
+    o = o || {};
+    const d = currentDose();
+    const mg = num(o.mg) > 0 ? num(o.mg) : (d.error ? NaN : d.mgPerInjection);
+    if (!(mg > 0)) return { error: "No dose to log. Set a regimen or enter mg." };
+    const ml = isFinite(num(o.ml)) ? num(o.ml) : (d.error ? null : round(mg / state.regimen.concentration, 2));
+    const entry = { id: uid(), ts: o.ts !== undefined ? toMs(o.ts) : Date.now(), mg, ml, site: o.site ? String(o.site) : suggestSite(), note: o.note ? String(o.note) : "" };
+    if (!isFinite(entry.ts)) return { error: "Invalid date." };
+    state.injections.push(entry); state.injections.sort((a, b) => a.ts - b.ts); commit(); return entry;
+  }
+  function updateInjection(id, patch) {
+    const i = state.injections.find(x => x.id === id); if (!i) return null;
+    if (patch.ts !== undefined && isFinite(toMs(patch.ts))) i.ts = toMs(patch.ts);
+    if (num(patch.mg) > 0) i.mg = num(patch.mg);
+    if (patch.ml !== undefined) i.ml = isFinite(num(patch.ml)) ? num(patch.ml) : null;
+    if (patch.site !== undefined) i.site = String(patch.site);
+    if (patch.note !== undefined) i.note = String(patch.note);
+    state.injections.sort((a, b) => a.ts - b.ts); commit(); return i;
+  }
+  function deleteInjection(id) { const n = state.injections.length; state.injections = state.injections.filter(x => x.id !== id); if (state.injections.length !== n) commit(); return state.injections.length !== n; }
+  function listInjections(f) { f = f || {}; return state.injections.filter(i => (!f.site || i.site === f.site) && (!f.from || i.ts >= toMs(f.from)) && (!f.to || i.ts <= toMs(f.to))).slice().sort((a, b) => b.ts - a.ts); }
+
+  /* ---------------- schedule / next dose / adherence ---------------- */
+  function slotsBetween(fromMs, toMs_) {
+    const r = state.regimen, out = [];
+    for (let d = startOfDay(fromMs); d <= toMs_; d += DAY) {
+      const dt = new Date(d); // DST-safe: re-derive each day
+      const day = new Date(dt.getFullYear(), dt.getMonth(), dt.getDate()).getDay();
+      if (r.days.includes(day)) { const ts = slotMs(startOfDay(d + 12 * HOUR), r.time); if (ts >= fromMs && ts <= toMs_) out.push(ts); }
+    }
+    return out;
+  }
+  function injectionDays() { return new Set(state.injections.map(i => dayKey(i.ts))); }
+  function nextInjection(now) {
+    now = now === undefined ? Date.now() : toMs(now);
+    const taken = injectionDays();
+    const slots = slotsBetween(startOfDay(now), now + 15 * DAY);
+    const d = currentDose();
+    for (const ts of slots) {
+      if (taken.has(dayKey(ts))) continue;
+      return { ts, overdue: ts < now, inMs: ts - now, inDays: round((ts - now) / DAY, 2), mg: d.error ? null : d.mgPerInjection, ml: d.error ? null : d.ml, units: d.error ? null : d.units, site: suggestSite() };
+    }
+    return null;
+  }
+  // One entry per day for the last `days` days (+ `ahead` upcoming): taken | missed | due | upcoming | extra | none
+  function adherence(days, now, ahead) {
+    days = days || 14; ahead = ahead || 0; now = now === undefined ? Date.now() : toMs(now);
+    const r = state.regimen, taken = injectionDays(), today = startOfDay(now), out = [];
+    const first = state.injections.length ? startOfDay(Math.min(...state.injections.map(i => i.ts))) : null; // days before the first logged injection are not "missed"
+    for (let i = -(days - 1); i <= ahead; i++) {
+      const base = startOfDay(today + i * DAY + 12 * HOUR);
+      const dow = new Date(base).getDay(), key = dayKey(base);
+      const scheduled = r.days.includes(dow), did = taken.has(key);
+      let status;
+      if (scheduled) status = did ? "taken" : base < today ? (first !== null && base >= first ? "missed" : "before") : base === today ? (slotMs(base, r.time) < now ? "due" : "upcoming") : "upcoming";
+      else status = did ? "extra" : "none";
+      out.push({ date: key, ts: base, scheduled: scheduled && status !== "before", status });
+    }
+    // streak: consecutive scheduled days taken, counting back from the latest scheduled day that is not still open
+    let streak = 0;
+    for (let i = out.length - 1; i >= 0; i--) {
+      const e = out[i]; if (e.ts > today || !e.scheduled) continue;
+      if (e.status === "upcoming" || e.status === "due") continue;
+      if (e.status === "taken") streak++; else break;
+    }
+    const past = out.filter(e => e.scheduled && e.ts <= today && e.status !== "upcoming" && e.status !== "due");
+    const pct = past.length ? Math.round(past.filter(e => e.status === "taken").length / past.length * 100) : null;
+    return { days: out, streak, onSchedulePct: pct };
+  }
+  const lastInjection = () => (state.injections.length ? state.injections[state.injections.length - 1] : null);
+
+  /* ---------------- injection-site rotation ---------------- */
+  function siteStats(now) {
+    now = now === undefined ? Date.now() : toMs(now);
+    const sites = state.regimen.sites.slice();
+    state.injections.forEach(i => { if (i.site && !sites.includes(i.site)) sites.push(i.site); });
+    return sites.map(site => {
+      const mine = state.injections.filter(i => i.site === site);
+      const last = mine.length ? mine[mine.length - 1].ts : null;
+      return { site, count: mine.length, lastTs: last, daysAgo: last === null ? null : Math.floor((now - last) / DAY) };
+    });
+  }
+  // The site that has rested longest (never-used sites first, in list order).
+  function suggestSite(now) {
+    const stats = siteStats(now).filter(s => state.regimen.sites.includes(s.site));
+    if (!stats.length) return "";
+    let best = stats[0];
+    for (const s of stats) { const a = s.lastTs === null ? -Infinity : s.lastTs, b = best.lastTs === null ? -Infinity : best.lastTs; if (a < b) best = s; }
+    return best.site;
+  }
+
+  /* ---------------- estimated levels (model) ---------------- */
+  function modelParams() {
+    const r = state.regimen, es = ESTERS[r.ester] || ESTERS.cypionate;
+    const hl = r.halfLifeDays || es.halfLifeDays, ahl = r.absorptionHalfLifeDays || es.absorptionHalfLifeDays;
+    const ke = LN2 / hl; let ka = LN2 / ahl; if (ka <= ke * 1.05) ka = ke * 1.05 + 1e-6; // Bateman needs ka != ke
+    return { hl, ahl, ke, ka, tFraction: es.tFraction };
+  }
+  const bateman = (mg, dtDays, p) => (dtDays < 0 ? 0 : mg * p.ka / (p.ka - p.ke) * (Math.exp(-p.ke * dtDays) - Math.exp(-p.ka * dtDays)));
+  function levelAt(doses, tMs, p) { let s = 0; for (const d of doses) s += bateman(d.mg, (tMs - d.t) / DAY, p); return s; }
+
+  // Amount of the injected compound estimated to be in the body (mg), over time.
+  // opts: { now, fromDays (negative), toDays, stepHours, includePlanned, tOnly }
+  function estimatedLevels(opts) {
+    opts = opts || {};
+    const now = opts.now === undefined ? Date.now() : toMs(opts.now);
+    const from = now + (opts.fromDays === undefined ? -28 : opts.fromDays) * DAY, to = now + (opts.toDays === undefined ? 28 : opts.toDays) * DAY;
+    const step = (opts.stepHours || 6) * HOUR, p = modelParams(), mult = opts.tOnly ? p.tFraction : 1;
+    const doses = state.injections.map(i => ({ t: i.ts, mg: i.mg * mult }));
+    if (opts.includePlanned !== false) {
+      const d = currentDose();
+      if (!d.error) {
+        const logged = injectionDays();
+        slotsBetween(startOfDay(now), to).forEach(ts => { if (ts > now && !logged.has(dayKey(ts))) doses.push({ t: ts, mg: d.mgPerInjection * mult, planned: true }); });
+      }
+    }
+    const pts = []; let peak = 0;
+    for (let t = from; t <= to; t += step) { const mg = levelAt(doses, t, p); if (mg > peak) peak = mg; pts.push({ t, mg: round(mg, 3), planned: t > now }); }
+    pts.forEach(q => { q.rel = peak ? round(q.mg / peak, 4) : 0; });
+    return { points: pts, peakMg: round(peak, 2), currentMg: round(levelAt(doses, now, p), 2), params: { halfLifeDays: p.hl, absorptionHalfLifeDays: p.ahl }, note: "Estimated from a modeled half-life; individual response varies. Not a lab value." };
+  }
+  // Steady-state summary for the current regimen (no logged data needed).
+  function steadyState() {
+    const d = currentDose(); if (d.error) return { error: d.error };
+    const p = modelParams(), r = state.regimen, start = Date.UTC(2024, 0, 1), spanDays = Math.max(60, p.hl * 14);
+    const doses = [];
+    for (let day = 0; day <= spanDays; day++) { const ms = start + day * DAY; if (r.days.includes(new Date(ms).getUTCDay())) doses.push({ t: ms + 8 * HOUR, mg: d.mgPerInjection }); }
+    const end = start + spanDays * DAY, win0 = end - 14 * DAY;
+    let min = Infinity, max = 0, sum = 0, n = 0;
+    for (let t = win0; t <= end; t += 3 * HOUR) { const v = levelAt(doses, t, p); if (v < min) min = v; if (v > max) max = v; sum += v; n++; }
+    return { avgMg: round(sum / n, 1), peakMg: round(max, 1), troughMg: round(min, 1), troughPctOfPeak: max ? Math.round(min / max * 100) : null, weeksToSteadyState: Math.ceil(5 * p.hl / 7), halfLifeDays: p.hl };
+  }
+
+  /* ---------------- labs ---------------- */
+  function addLab(o) {
+    if (!o || !LAB_TYPES[o.type]) return { error: "Unknown lab type." };
+    if (!isFinite(num(o.value))) return { error: "Enter a number." };
+    const date = o.date !== undefined ? toMs(o.date) : Date.now(); if (!isFinite(date)) return { error: "Invalid date." };
+    const e = { id: uid(), date, type: o.type, value: num(o.value), unit: o.unit || LAB_TYPES[o.type].unit, note: o.note ? String(o.note) : "" };
+    state.labs.push(e); state.labs.sort((a, b) => a.date - b.date); commit(); return e;
+  }
+  function deleteLab(id) { const n = state.labs.length; state.labs = state.labs.filter(l => l.id !== id); if (state.labs.length !== n) commit(); return state.labs.length !== n; }
+  const labSeries = type => state.labs.filter(l => l.type === type);
+  function labSummary(type) {
+    const s = labSeries(type); if (!s.length) return null;
+    const latest = s[s.length - 1], prev = s.length > 1 ? s[s.length - 2] : null;
+    return { type, label: LAB_TYPES[type].label, unit: latest.unit, latest, previous: prev, delta: prev ? round(latest.value - prev.value, 2) : null, count: s.length };
+  }
+
+  /* ---------------- export / import ---------------- */
+  function exportState() { return JSON.parse(JSON.stringify({ trt: true, exportedAt: new Date().toISOString(), state })); }
+  // merge=true keeps existing entries and adds new ones by id; merge=false replaces everything.
+  function importState(obj, opts) {
+    const merge = !opts || opts.merge !== false;
+    const inc = sanitize(obj && obj.state ? obj.state : obj);
+    if (!merge) state = inc;
+    else {
+      const ids = new Set(state.injections.map(i => i.id)), lids = new Set(state.labs.map(l => l.id));
+      inc.injections.forEach(i => { if (!ids.has(i.id)) state.injections.push(i); });
+      inc.labs.forEach(l => { if (!lids.has(l.id)) state.labs.push(l); });
+      state.injections.sort((a, b) => a.ts - b.ts); state.labs.sort((a, b) => a.date - b.date);
+    }
+    commit(); return { injections: state.injections.length, labs: state.labs.length };
+  }
+  function reset() { state = freshState(); commit(); }
+  function onChange(fn) { listeners.push(fn); return () => { const i = listeners.indexOf(fn); if (i >= 0) listeners.splice(i, 1); }; }
+
+  /* ---------------- self test ---------------- */
+  function selfTest() {
+    const results = [], saved = state, savedPersist = persistEnabled;
+    persistEnabled = false;
+    const ok = (name, cond, extra) => results.push({ name, pass: !!cond, ...(cond ? {} : { got: extra }) });
+    try {
+      // calculator: the 75 mg @ 200 mg/mL example
+      let c = calcDose({ weeklyMg: 150, perWeek: 2, concentration: 200, syringe: "3ml" });
+      ok("calc 150mg/2 @200 -> 75 mg", c.mgPerInjection === 75, c.mgPerInjection);
+      ok("calc 0.375 -> 0.38 mL", c.ml === 0.38, c.ml);
+      ok("calc 38 insulin units", c.units === 38, c.units);
+      ok("3 mL syringe rounds to 0.4 mL", c.drawMl === 0.4 && c.warnings.length >= 1, [c.drawMl, c.warnings]);
+      c = calcDose({ weeklyMg: 200, perWeek: 1, concentration: 200, syringe: "1ml" });
+      ok("1 mL: 200mg @200 = 1 mL fits", c.ml === 1 && c.fits, c);
+      c = calcDose({ weeklyMg: 500, perWeek: 1, concentration: 100, syringe: "3ml" });
+      ok("5 mL does not fit 3 mL", !c.fits && c.warnings.some(w => /exceeds/.test(w)), c.warnings);
+      ok("bad input returns error", !!calcDose({ weeklyMg: 0, perWeek: 2, concentration: 200 }).error);
+
+      // schedule: Mon & Thu 08:00, "now" = a known Wednesday 10:00
+      state = freshState(); state.regimen.days = [1, 4]; state.regimen.time = "08:00";
+      const wed = new Date(2025, 5, 11, 10, 0).getTime(); // Wed 11 Jun 2025
+      let nx = nextInjection(wed);
+      ok("next injection after Wed is Thu", nx && new Date(nx.ts).getDay() === 4 && !nx.overdue, nx);
+      const mon = new Date(2025, 5, 9, 9, 0).getTime(); // Mon 9 Jun 09:00 (slot 08:00 already passed)
+      nx = nextInjection(mon);
+      ok("unlogged slot earlier today is overdue", nx && nx.overdue, nx);
+      state.injections.push({ id: "a", ts: new Date(2025, 5, 9, 8, 5).getTime(), mg: 75, ml: 0.38, site: "Left glute", note: "" });
+      nx = nextInjection(mon);
+      ok("after logging Monday, next is Thursday", nx && new Date(nx.ts).getDay() === 4, nx);
+
+      // adherence + streak
+      state.injections = [new Date(2025, 5, 2, 8).getTime(), new Date(2025, 5, 5, 8).getTime(), new Date(2025, 5, 9, 8).getTime()]
+        .map((ts, i) => ({ id: "x" + i, ts, mg: 75, ml: 0.38, site: SITES[i], note: "" }));
+      let ad = adherence(14, new Date(2025, 5, 11, 12).getTime());
+      ok("streak counts 3 taken scheduled days", ad.streak === 3, ad.streak);
+      state.injections.pop(); // miss Mon 9th
+      ad = adherence(14, new Date(2025, 5, 11, 12).getTime());
+      ok("a missed day breaks streak", ad.streak === 0 && ad.days.some(d => d.status === "missed"), ad.streak);
+
+      // site rotation: oldest-used first, never-used first
+      state.injections = [];
+      ok("fresh rotation starts at first site", suggestSite() === SITES[0], suggestSite());
+      state.injections = [
+        { id: "s1", ts: 1000, mg: 75, site: "Left glute" }, { id: "s2", ts: 2000, mg: 75, site: "Right glute" },
+        { id: "s3", ts: 3000, mg: 75, site: "Left quad" }, { id: "s4", ts: 4000, mg: 75, site: "Right quad" },
+        { id: "s5", ts: 5000, mg: 75, site: "Left delt" }, { id: "s6", ts: 6000, mg: 75, site: "Right delt" },
+      ];
+      ok("all used -> longest-rested is Left glute", suggestSite(7000) === "Left glute", suggestSite(7000));
+
+      // levels: steady state trough should be a sane fraction of peak; peaks after dose
+      state = freshState();
+      const ss = steadyState();
+      ok("steady-state trough 0-100% of peak", ss.troughPctOfPeak > 0 && ss.troughPctOfPeak < 100, ss);
+      ok("weeks to steady state ~ 5 half-lives", ss.weeksToSteadyState === Math.ceil(5 * 8 / 7), ss.weeksToSteadyState);
+      state.injections = [{ id: "l1", ts: Date.now() - 2 * DAY, mg: 100, ml: 0.5, site: "", note: "" }];
+      const lv = estimatedLevels({ includePlanned: false, fromDays: -3, toDays: 10, stepHours: 12 });
+      const i0 = lv.points.findIndex(q => q.mg > 0), mx = lv.points.reduce((a, q) => (q.mg > a.mg ? q : a), lv.points[0]);
+      ok("level is 0 before first dose, rises, then decays", i0 > 0 && mx.mg > 0 && lv.points[lv.points.length - 1].mg < mx.mg, [i0, mx.mg]);
+      ok("rel peaks at 1", Math.max(...lv.points.map(q => q.rel)) === 1);
+
+      // labs
+      state = freshState();
+      addLabNoPersist();
+      function addLabNoPersist() {
+        const a = addLab({ type: "total_t", value: 450, date: Date.UTC(2025, 0, 1) }), b = addLab({ type: "total_t", value: 620, date: Date.UTC(2025, 3, 1) });
+        const s = labSummary("total_t");
+        ok("lab summary latest/delta", s.latest.value === 620 && s.delta === 170 && s.count === 2, s);
+        ok("unknown lab rejected", !!addLab({ type: "nope", value: 1 }).error);
+      }
+
+      // export / import merge
+      state = freshState(); logInjection({ mg: 75, site: "Left glute", ts: 5000 });
+      const exp = exportState();
+      state = freshState(); const r1 = importState(exp, { merge: true }), r2 = importState(exp, { merge: true });
+      ok("import merges by id without duplicates", r1.injections === 1 && r2.injections === 1, [r1, r2]);
+      ok("garbage import is sanitized", (() => { state = freshState(); importState({ state: { injections: [{ ts: "x", mg: -1 }, null, { ts: 1, mg: 5 }] } }, { merge: false }); return state.injections.length === 1; })());
+    } catch (e) { results.push({ name: "EXCEPTION", pass: false, got: String(e && e.stack || e) }); }
+    state = saved; persistEnabled = savedPersist;
+    return { passed: results.filter(r => r.pass).length, failed: results.filter(r => !r.pass), total: results.length, results };
+  }
+
+  load();
+
+  const API = {
+    // reference data
+    SYRINGES, ESTERS, SITES, LAB_TYPES,
+    // calculator
+    calcDose, currentDose,
+    // regimen
+    getRegimen, setRegimen,
+    // injections
+    logInjection, updateInjection, deleteInjection, listInjections, lastInjection,
+    // schedule / adherence / sites
+    nextInjection, adherence, slotsBetween, siteStats, suggestSite,
+    // levels
+    estimatedLevels, steadyState,
+    // labs
+    addLab, deleteLab, labSeries, labSummary,
+    // storage
+    exportState, importState, reset, onChange, load,
+    _getState: () => state, _selfTest: selfTest,
+  };
+  root.TRT = API;
+  if (typeof module !== "undefined" && module.exports) module.exports = API;
+})(typeof window !== "undefined" ? window : globalThis);
+
+
+/* ================================================================
+   SETBOOK UI  (new front end; data/logic above is the original app)
+   ================================================================ */
+const ICONS = {
+  "pen-line":'<path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/>',
+  "trending-up":'<polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/>',
+  "scale":'<path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/>',
+  "sliders":'<line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>',
+  "minus":'<path d="M5 12h14"/>',
+  "plus":'<path d="M5 12h14"/><path d="M12 5v14"/>',
+  "check":'<path d="M20 6 9 17l-5-5"/>',
+  "clock":'<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>',
+  "rotate":'<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
+  "back":'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+  "chev":'<path d="m9 18 6-6-6-6"/>',
+  "x":'<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+  "dots":'<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>',
+  "sun":'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+  "timer":'<line x1="10" x2="14" y1="2" y2="2"/><line x1="12" x2="15" y1="14" y2="11"/><circle cx="12" cy="14" r="8"/>',
+  "download":'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/>',
+  "upload":'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/>',
+  "trash":'<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>',
+  "clip":'<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
+  "pill":'<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+  "ruler":'<path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z"/><path d="m14.5 12.5 2-2"/><path d="m11.5 9.5 2-2"/><path d="m8.5 6.5 2-2"/><path d="m17.5 15.5 2-2"/>',
+  "refresh":'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+  "arrows":'<path d="m18 8 4 4-4 4"/><path d="M2 12h20"/><path d="m6 8-4 4 4 4"/>',
+};
+function ic(n, sz, cls) {
+  return `<svg class="ic ${cls||""}" width="${sz||20}" height="${sz||20}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[n]||""}</svg>`;
+}
+const esc = escH;
+const dayShort = d => d.split(" ")[0];
+const dayName = d => d.split(" ").pop();
+const DAY_ABBR = { MON:"Mon", TUE:"Tue", WED:"Wed", FRI:"Fri", SAT:"Sat" };
+const DOW_IDX = { 1:0, 2:1, 3:2, 5:3, 6:4 };
+function todaySplitDay() { const i = DOW_IDX[new Date().getDay()]; return i === undefined ? null : WORKOUT_DAYS[i]; }
+
+const ui = {
+  tab: "LOG", logDay: todaySplitDay(), sel: {}, logDate: null,
+  entry: { ex: null, key: null, w: "", r: "8" },
+  sheet: null, q: "", detailEx: null, tf: "3M", bodyMetric: "weight",
+  selMuscle: null, showAllLifts: false, restEnd: 0,
+};
+activeTab = ui.logDay || WORKOUT_DAYS[0];
+
+/* ---------- small formatters ---------- */
+function fmtNum(n) { return String(Math.round(n * 10) / 10); }
+function fmtLb(n) { return fmtNum(n) + " lb"; }
+function shortW(w) { const n = numericWeight(w); return n !== null ? fmtNum(n) : String(w); }
+function fmtWt(w) { const n = numericWeight(w); return n !== null ? fmtLb(n) : String(w); }
+function fmtDay(str) { const d = parseEntryDate(str); return d ? d.toLocaleDateString("en-US", { month: "short", day: "numeric" }) : String(str || ""); }
+function mmss(s) { s = Math.max(0, s); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+
+/* ---------- data helpers ---------- */
+function sessionEntries(ex, key) { return sortedEntries(getAllEntriesForEx(ex)).filter(e => dateKey(e.date) === key); }
+function entryOwner(e, ex) { for (const d of WORKOUT_DAYS) { const a = data[d] && data[d][ex]; if (Array.isArray(a) && a.indexOf(e) !== -1) return a; } return null; }
+function ownerDay(e, ex) { for (const d of WORKOUT_DAYS) { const a = data[d] && data[d][ex]; if (Array.isArray(a) && a.indexOf(e) !== -1) return d; } return null; }
+function lastSession(ex, key) {
+  const prev = sortedEntries(getAllEntriesForEx(ex)).filter(e => dateKey(e.date) < key);
+  if (!prev.length) return null;
+  const k = dateKey(prev[prev.length - 1].date);
+  return { key: k, date: prev[prev.length - 1].date, entries: prev.filter(e => dateKey(e.date) === k) };
+}
+function fmtSessionSets(entries) { return entries.map(e => `${shortW(e.weight)} × ${e.sets.join(", ")}`).join("  ·  "); }
+function selectedEx() {
+  const day = ui.logDay; if (!day) return null;
+  const ex = ui.sel[day];
+  return ex && getExOrder(day).includes(ex) ? ex : null;
+}
+function entryDefaults(ex, key) {
+  const t = sessionEntries(ex, key);
+  if (t.length) { const e = t[t.length - 1]; return { w: String(e.weight), r: String(e.sets[e.sets.length - 1]) }; }
+  const ls = lastSession(ex, key);
+  if (ls) { const e = ls.entries[0]; return { w: String(e.weight), r: String(e.sets[0]) }; }
+  return { w: "", r: "8" };
+}
+
+/* ---------- actions ---------- */
+function logSet(wRaw, rRaw) {
+  const ex = selectedEx(); if (!ex) return;
+  const r = parseInt(rRaw, 10), ws = String(wRaw).trim();
+  if (!ws || !(r > 0)) { const b = document.getElementById("log-btn"); if (b) { b.style.opacity = ".5"; setTimeout(() => b.style.opacity = "", 300); } return; }
+  const weight = isNaN(Number(ws)) ? ws : Number(ws);
+  activeTab = ui.logDay;
+  const dstr = normalizeDate(ui.logDate || today()), key = dateKey(dstr);
+  const same = sessionEntries(ex, key).find(e => e.weight === weight);
+  if (same) same.sets.push(r);
+  else {
+    const wd = canonicalDay(ex);
+    if (!data[wd]) data[wd] = {};
+    if (!Array.isArray(data[wd][ex])) data[wd][ex] = [];
+    data[wd][ex].push({ date: dstr, weight, sets: [r] });
+  }
+  save();
+  ui.restEnd = Date.now() + (parseInt(settings.rest, 10) || 90) * 1000;
+  render();
+}
+
+const ACT = {
+  nav(t) { ui.tab = t; ui.detailEx = null; ui.sheet = null; render(); window.scrollTo(0, 0); },
+  day(d) { ui.logDay = d; activeTab = d; render(); },
+  toggleex(name) { ui.sel[ui.logDay] = ui.sel[ui.logDay] === name ? null : name; render(); },
+  wstep(dir) { const inc = parseFloat(settings.increment) || 2.5; const cur = parseFloat(ui.entry.w); ui.entry.w = fmtNum(Math.max(0, (isNaN(cur) ? 0 : cur) + (+dir) * inc)); render(); },
+  rstep(dir) { const cur = parseInt(ui.entry.r, 10); ui.entry.r = String(Math.max(1, (isNaN(cur) ? 0 : cur) + (+dir))); render(); },
+  log() { logSet(ui.entry.w, ui.entry.r); },
+  repeat() {
+    const ex = selectedEx(), key = dateKey(ui.logDate || today());
+    const t = sessionEntries(ex, key); let w, r;
+    if (t.length) { const e = t[t.length - 1]; w = e.weight; r = e.sets[e.sets.length - 1]; }
+    else { const ls = lastSession(ex, key); if (!ls) return; w = ls.entries[0].weight; r = ls.entries[0].sets[0]; }
+    logSet(w, r);
+  },
+  rmset(a) {
+    const [ei, ri] = a.split(":").map(Number); const ex = selectedEx(), key = dateKey(ui.logDate || today());
+    const e = sessionEntries(ex, key)[ei]; if (!e) return;
+    e.sets.splice(ri, 1);
+    if (!e.sets.length) { const arr = entryOwner(e, ex); if (arr) arr.splice(arr.indexOf(e), 1); }
+    save(); render();
+  },
+  chgdate() {
+    const v = prompt("Log for which date? (MM/DD/YYYY, blank = today)", ui.logDate || "");
+    if (v === null) return;
+    if (!v.trim()) ui.logDate = null;
+    else { const n = normalizeDate(v); if (!n) { alert("That date doesn't look right."); return; } ui.logDate = n === today() ? null : n; }
+    ui.entry.ex = null; render();
+  },
+  addsheet() { ui.sheet = "add"; ui.q = ""; render(); setTimeout(() => { const el = document.getElementById("sheet-search"); if (el) el.focus(); }, 60); },
+  optsheet(name) { if (name) ui.sel[ui.logDay] = name; ui.sheet = "opts"; render(); },
+  closesheet(a, el, e) { if (e.target === el) { ui.sheet = null; render(); } },
+  pick(name) {
+    const day = ui.logDay;
+    if (!data[day]) data[day] = {};
+    if (!data[day][name]) data[day][name] = [];
+    const order = getExOrder(day); if (!order.includes(name)) order.push(name);
+    saveExOrder(day, order); ui.sel[day] = name; ui.sheet = null; render();
+  },
+  custom() { const n = (ui.q || "").trim(); if (n) ACT.pick(n); },
+  savenote() { const el = document.getElementById("note-in"); const ex = selectedEx(); ui.sheet = null; setExNote(ui.logDay, ex, el ? el.value.trim() : ""); },
+  move(dir) {
+    const day = ui.logDay, ex = selectedEx(), order = getExOrder(day), i = order.indexOf(ex), j = i + (+dir);
+    if (j < 0 || j >= order.length) return;
+    [order[i], order[j]] = [order[j], order[i]]; saveExOrder(day, order); render();
+  },
+  delex() {
+    const ex = selectedEx();
+    if (!confirm(`Delete "${ex}" and all its logged sets? This can't be undone.`)) return;
+    for (const day of WORKOUT_DAYS) {
+      if (data[day] && ex in data[day]) delete data[day][ex];
+      if (data.__order && data.__order[day]) data.__order[day] = data.__order[day].filter(n => n !== ex);
+    }
+    ui.sel[ui.logDay] = null; ui.sheet = null; save(); render();
+  },
+  open(ex) { ui.detailEx = ex; ui.tf = "3M"; render(); window.scrollTo(0, 0); },
+  back() { ui.detailEx = null; render(); },
+  tf(v) { ui.tf = v; render(); },
+  delsess(k) {
+    const ex = ui.detailEx; if (!confirm("Delete this session's sets?")) return;
+    for (const d of WORKOUT_DAYS) if (data[d] && Array.isArray(data[d][ex])) data[d][ex] = data[d][ex].filter(e => dateKey(e.date) !== +k);
+    save(); render();
+  },
+  muscle(m) { ui.selMuscle = ui.selMuscle === m ? null : m; render(); },
+  alllifts() { ui.showAllLifts = !ui.showAllLifts; render(); },
+  volprev() { volWeekOffset++; render(); },
+  volnext() { if (volWeekOffset > 0) { volWeekOffset--; render(); } },
+  bmetric(m) { ui.bodyMetric = m; render(); },
+  weighsheet() { ui.sheet = "weigh"; render(); },
+  saveweigh() {
+    const dv = normalizeDate(document.getElementById("wg-date").value || today());
+    const w = parseFloat(document.getElementById("wg-w").value), f = parseFloat(document.getElementById("wg-f").value);
+    const nv = document.getElementById("wg-n").value.trim();
+    if (!dv) { document.getElementById("wg-date").style.borderColor = "var(--primary)"; return; }
+    if (isNaN(w) || w <= 0) { document.getElementById("wg-w").style.borderColor = "var(--primary)"; return; }
+    if (!Array.isArray(data.BODY)) data.BODY = [];
+    data.BODY.push({ date: dv, weight: w, ...(!isNaN(f) && f > 0 ? { fat: f } : {}), ...(nv ? { note: nv } : {}) });
+    save(); ui.sheet = null; render();
+  },
+  delbw(i) {
+    const sorted = sortedEntries(data.BODY || []); const e = sorted[+i]; if (!e) return;
+    data.BODY.splice(data.BODY.indexOf(e), 1); save(); render();
+  },
+  bwclip() { importBWFromClipboard(); },
+  theme(t) { setTheme(t); render(); },
+  vit() { if (!data.vitamins) data.vitamins = {}; const k = vitKey(); data.vitamins[k] = !data.vitamins[k]; save(); render(); },
+  doexport() { exportData(); },
+  doimport() { document.getElementById("import-file-input").click(); },
+  doreset() { confirmReset(); },
+};
+const CHG = {
+  inc(v) { settings.increment = v; save(); },
+  rest(v) { settings.rest = v; save(); },
+  height(v) { settings.height = v.trim(); save(); },
+  import(v, el) { importData({ target: el }); },
+};
+document.addEventListener("click", e => { const el = e.target.closest("[data-act]"); if (!el) return; const f = ACT[el.dataset.act]; if (f) f(el.dataset.a, el, e); });
+document.addEventListener("change", e => { const el = e.target.closest("[data-chg]"); if (!el) return; const f = CHG[el.dataset.chg]; if (f) f(el.value, el, e); });
+document.addEventListener("input", e => {
+  const t = e.target;
+  if (t.id === "w-in") ui.entry.w = t.value;
+  else if (t.id === "r-in") ui.entry.r = t.value;
+  else if (t.id === "sheet-search") { ui.q = t.value; refreshPickList(); }
+});
+setInterval(() => {
+  const el = document.getElementById("rest-text"); if (!el) return;
+  const left = Math.ceil((ui.restEnd - Date.now()) / 1000);
+  if (left <= 0) { const p = document.getElementById("rest-pill"); if (p) p.style.display = "none"; }
+  else el.textContent = "Rest " + mmss(left);
+}, 1000);
+
+/* ---------- vitamins ---------- */
+function vitKey(d) { d = d || new Date(); return String(d.getMonth() + 1).padStart(2, "0") + "/" + String(d.getDate()).padStart(2, "0") + "/" + d.getFullYear(); }
+function vitStreak() {
+  const d = new Date(); const v = data.vitamins || {};
+  if (!v[vitKey(d)]) d.setDate(d.getDate() - 1);
+  let n = 0; while (v[vitKey(d)]) { n++; d.setDate(d.getDate() - 1); }
+  return n;
+}
+
+/* ---------- charts ---------- */
+function tLabel(t) {
+  const d = new Date(t), n = new Date();
+  if (d.toDateString() === n.toDateString()) return "Today";
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+function chartSvg(series, dots, unit, dec) {
+  const all = series.concat(dots);
+  if (all.length < 2 || !series.length) return `<p class="sub" style="padding:24px 0">Log at least two entries to see a trend.</p>`;
+  const t0 = Math.min(...all.map(p => p.t)), t1 = Math.max(...all.map(p => p.t)), tr = (t1 - t0) || 1;
+  const v0 = Math.min(...all.map(p => p.v)), v1 = Math.max(...all.map(p => p.v)), vr = (v1 - v0) || 1;
+  const X = t => 10 + ((t - t0) / tr) * 310, Y = v => 132 - ((v - v0) / vr) * 84;
+  const pts = series.map(p => [X(p.t), Y(p.v)]);
+  const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  const area = d + ` L ${pts[pts.length - 1][0].toFixed(1)} 132 L ${pts[0][0].toFixed(1)} 132 Z`;
+  const f = v => v.toFixed(dec || 0);
+  const first = series[0], last = series[series.length - 1];
+  const dotEls = dots.map(p => `<circle cx="${X(p.t).toFixed(1)}" cy="${Y(p.v).toFixed(1)}" r="2.5" fill="var(--outline)"/>`).join("");
+  return `<svg class="chart" viewBox="0 0 350 150" role="img" aria-label="Trend from ${f(first.v)} to ${f(last.v)}${unit ? " " + unit : ""}">
+    <path d="${area}" fill="var(--primary-c)" opacity=".5"/>
+    ${dotEls}
+    <path d="${d}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="${pts[0][0].toFixed(1)}" cy="${pts[0][1].toFixed(1)}" r="3" fill="var(--onv)"/>
+    <text class="v tn" x="${pts[0][0].toFixed(1)}" y="${(pts[0][1] - 12).toFixed(1)}">${f(first.v)}</text>
+    <circle cx="${pts[pts.length - 1][0].toFixed(1)}" cy="${pts[pts.length - 1][1].toFixed(1)}" r="4" fill="var(--primary)"/>
+    <text class="e tn" x="${Math.min(pts[pts.length - 1][0], 318).toFixed(1)}" y="${(pts[pts.length - 1][1] - 14).toFixed(1)}" text-anchor="middle">${f(last.v)}${unit ? " " + unit : ""}</text>
+    <text class="t tn" x="10" y="146">${esc(tLabel(t0))}</text>
+    <text class="t tn" x="320" y="146" text-anchor="end">${esc(tLabel(t1))}</text>
+  </svg>`;
+}
+
+/* ================= LOG ================= */
+function renderLog() {
+  const td = todaySplitDay(), day = ui.logDay;
+  const dstr = new Date().toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+  const left = Math.ceil((ui.restEnd - Date.now()) / 1000);
+  const rest = left > 0 ? `<span class="rest" id="rest-pill">${ic("clock", 14)}<span id="rest-text" class="tn">Rest ${mmss(left)}</span></span>` : "";
+  const strip = WORKOUT_DAYS.map(d => `<button class="dchip ${d === day ? "on" : ""}" data-act="day" data-a="${esc(d)}">${DAY_ABBR[dayShort(d)] || dayShort(d)}${d === td ? '<i class="tdot"></i>' : ""}</button>`).join("");
+  return `<header class="hdr"><div><h1>${day ? esc(dayName(day)) : "Rest day"}</h1><div class="sub tn">${esc(dstr)}</div></div>${rest}</header>
+    <div class="strip">${strip}</div>
+    ${day ? workoutView(day) : restDayView()}`;
+}
+function restDayView() {
+  const order = [1, 2, 3, 5, 6], dow = new Date().getDay();
+  const nd = order.find(x => x > dow) || order[0];
+  const next = WORKOUT_DAYS[DOW_IDX[nd]];
+  return `<div class="pad" style="margin-top:28px;display:flex;flex-direction:column;gap:12px">
+    <p class="body-lg sub" style="max-width:34ch">Nothing scheduled today. Muscles rebuild between sessions, so take a walk, eat well, and come back fresh.</p>
+    <div class="split" style="margin-top:20px"><div><span class="lbl">Next up</span><span class="title">${esc(dayName(next))} · ${DAY_ABBR[dayShort(next)]}</span></div>
+    <div style="justify-content:center"><button class="link" data-act="day" data-a="${esc(next)}">Open ${esc(dayName(next))} ${ic("chev", 16)}</button></div></div></div>`;
+}
+function workoutView(day) {
+  const order = getExOrder(day);
+  if (!order.length) return `<div class="empty"><p class="sub">No exercises on this day yet.</p><button class="btn ghost" style="max-width:240px" data-act="addsheet">${ic("plus", 18)} Add exercise</button></div>`;
+  const key = dateKey(ui.logDate || today());
+  const open = selectedEx();
+  const rows = order.map(ex => {
+    const isOpen = ex === open;
+    const todays = sessionEntries(ex, key);
+    const nT = todays.reduce((a, e) => a + e.sets.length, 0);
+    const ls = lastSession(ex, key);
+    const sub = nT ? `${nT} ${nT === 1 ? "set" : "sets"} today · ${fmtSessionSets(todays)}`
+      : ls ? `Last: ${fmtSessionSets(ls.entries)} · ${fmtDay(ls.date)}`
+      : "No sets logged yet";
+    return `<li><button class="xmain" data-act="toggleex" data-a="${esc(ex)}" aria-expanded="${isOpen}">
+        <div class="l"><span class="body-lg" style="font-weight:500">${esc(ex)}</span><span class="sub tn" style="font-size:13px">${esc(sub)}</span></div>
+        <span class="r">${nT ? `<span class="accent" style="display:flex">${ic("check", 18)}</span>` : ""}<span class="chv ${isOpen ? "open" : ""}">${ic("chev", 18)}</span></span></button>
+      ${isOpen ? exPanel(ex, day, key) : ""}</li>`;
+  }).join("");
+  const dateLink = `<button class="link" style="font-size:13px" data-act="chgdate">${ui.logDate ? "Logging for " + esc(fmtDay(ui.logDate)) : "Logging for today"} · change</button>`;
+  return `<div class="pad"><ul class="list">${rows}</ul>
+    <button class="link" style="margin-top:16px" data-act="addsheet">${ic("plus", 16)} Add exercise</button>
+    <div style="margin-top:6px">${dateLink}</div></div>`;
+}
+
+function exPanel(ex, day, key) {
+  if (ui.entry.ex !== ex || ui.entry.key !== key) Object.assign(ui.entry, entryDefaults(ex, key), { ex, key });
+  const all = sortedEntries(getAllEntriesForEx(ex));
+  const sess = groupSessionsByDate(all);
+  const useRM = sess.some(s => s.top1RM !== null);
+  const series = sess.filter(s => (useRM ? s.top1RM : s.sessionAvgReps) !== null).slice(-12)
+    .map(s => ({ t: parseEntryDate(s.date).getTime(), v: useRM ? s.top1RM : s.sessionAvgReps }));
+  const graph = series.length >= 2
+    ? `<div><div style="display:flex;justify-content:space-between;align-items:center"><span class="lbl">${useRM ? "Est. 1RM" : "Avg reps"} · last ${series.length} sessions</span></div>${chartSvg(series, [], useRM ? "lb" : "reps", useRM ? 0 : 1)}</div>`
+    : `<p class="sub" style="font-size:13px">Log two sessions to see your trend here.</p>`;
+
+  const todays = sessionEntries(ex, key);
+  const priorBest = getBest1RM(all.filter(e => dateKey(e.date) < key)) || 0;
+  const flat = []; let bestV = -1, bestI = -1;
+  todays.forEach((e, ei) => e.sets.forEach((r, ri) => {
+    const w = resolveWeight(e), v = w ? est1RM(w, r) : 0;
+    if (v > bestV) { bestV = v; bestI = flat.length; }
+    flat.push({ e, r, ri, ei });
+  }));
+  const ls = lastSession(ex, key);
+  const hasPrior = ls !== null;
+  const setRows = flat.map((s, i) => `<li class="row" style="padding:12px 0"><div style="display:flex;align-items:baseline;gap:16px"><span class="lbl tn">Set ${i + 1}</span><span class="title tn">${esc(fmtWt(s.e.weight))} × ${s.r}</span></div>
+    <div class="r">${hasPrior && i === bestI && bestV > priorBest ? `<span class="pr"><i></i>PR</span>` : ""}<button class="ghost-ic" data-act="rmset" data-a="${s.ei}:${s.ri}" aria-label="Remove set">${ic("x", 16)}</button></div></li>`).join("");
+
+  const n = flat.length;
+  let repLabel = "";
+  if (n) { const e = todays[todays.length - 1]; repLabel = `Repeat ${shortW(e.weight)} × ${e.sets[e.sets.length - 1]}`; }
+  else if (ls) repLabel = `Repeat ${shortW(ls.entries[0].weight)} × ${ls.entries[0].sets[0]}`;
+  const noteTxt = getExNote(day, ex);
+
+  return `<div class="xpanel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <span class="sub" style="font-size:13px">${noteTxt ? esc(noteTxt) : "&nbsp;"}</span>
+      <span style="display:flex;align-items:center;gap:14px"><button class="link" style="font-size:13px" data-act="open" data-a="${esc(ex)}">Full history</button><button class="ghost-ic" data-act="optsheet" data-a="${esc(ex)}" aria-label="Exercise options">${ic("dots", 20)}</button></span></div>
+    ${graph}
+    ${n ? `<ul class="list">${setRows}</ul>` : ""}
+    <section class="entry">
+      <div class="top"><p class="sub tn">${ls ? "Last time: " + esc(fmtSessionSets(ls.entries)) : "First time logging this"}</p><span class="lbl sm tn">Set ${n + 1}</span></div>
+      <div class="steppers">
+        <div class="stepper"><span class="lbl">Weight (lb)</span><div class="stbox"><button class="stb" data-act="wstep" data-a="-1" aria-label="Decrease weight">${ic("minus", 16)}</button><input id="w-in" type="text" inputmode="decimal" value="${esc(ui.entry.w)}" aria-label="Weight"><button class="stb" data-act="wstep" data-a="1" aria-label="Increase weight">${ic("plus", 16)}</button></div></div>
+        <div class="stepper"><span class="lbl">Reps</span><div class="stbox"><button class="stb" data-act="rstep" data-a="-1" aria-label="Decrease reps">${ic("minus", 16)}</button><input id="r-in" type="text" inputmode="numeric" value="${esc(ui.entry.r)}" aria-label="Reps"><button class="stb" data-act="rstep" data-a="1" aria-label="Increase reps">${ic("plus", 16)}</button></div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${repLabel ? `<button class="btn ghost" data-act="repeat">${ic("rotate", 16)}<span class="tn">${esc(repLabel)}</span></button>` : ""}
+        <button class="btn primary" id="log-btn" data-act="log"><span class="tn">Log set ${n + 1} · ${esc(ui.entry.w || "?")} × ${esc(ui.entry.r || "?")}</span></button>
+      </div>
+    </section></div>`;
+}
+
+/* ================= RANKS ================= */
+const ISO_STANDARDS = {
+  // rough bodyweight multipliers [bronze, silver, gold, platinum] for common isolation/machine lifts (approximate; edit freely)
+  "Barbell Curl":[.20,.40,.70,1.0], "EZ Bar Curl":[.20,.40,.70,1.0], "DB Curl":[.10,.20,.35,.55], "Hammer Curls":[.10,.20,.35,.55],
+  "Preacher Curls":[.17,.35,.60,.90], "Cable Curl":[.20,.40,.65,.95],
+  "Tricep Pushdown":[.25,.55,.95,1.4], "JM Press / Tricep Pushdown":[.25,.55,.95,1.4], "Skull Crushers":[.20,.40,.70,1.05], "JM Press":[.20,.40,.70,1.05],
+  "Lateral Raises":[.05,.12,.22,.32], "Cable Lateral Raise":[.05,.12,.22,.32],
+  "Rear Delt Fly":[.05,.12,.22,.32], "Face Pulls":[.15,.30,.50,.75], "Pec Dec":[.35,.65,1.0,1.4],
+  "Leg Extensions":[.40,.80,1.3,1.9], "Lying Hamstring Curls":[.30,.60,1.0,1.45], "Seated Hamstring Curl":[.30,.60,1.0,1.45],
+  "Calf Raises":[.60,1.1,1.8,2.6], "Seated Calf Raises":[.40,.80,1.3,1.9],
+  "Ab Cable Crunch":[.40,.80,1.3,1.9], "Lat Pulldowns":[.50,.80,1.2,1.6],
+};
+const RANK_DEFS = [
+  { n: "Iron", c: "#8E8A83" }, { n: "Bronze", c: "#B07A4A" }, { n: "Silver", c: "#8F959B" },
+  { n: "Gold", c: "#D2A024" }, { n: "Platinum", c: "#3FA7A0" }, { n: "Diamond", c: "#5B8DEF" },
+];
+const RANK_MUSCLES = ["Chest","Front Delts","Side Delts","Rear Delts","Biceps","Triceps","Back (Width)","Back (Thickness)","Abs / Core","Quads","Hamstrings","Glutes","Calves"];
+function stdFor(ex) { return ISO_STANDARDS[ex] || STRENGTH_STANDARDS[EX_ALIAS[ex] || ex] || null; }
+function rankValue(rm, std, bw) {
+  const s = std.map(x => x * bw); let b, f;
+  if (rm < s[0]) { b = 0; f = rm / s[0]; }
+  else if (rm < s[1]) { b = 1; f = (rm - s[0]) / (s[1] - s[0]); }
+  else if (rm < s[2]) { b = 2; f = (rm - s[1]) / (s[2] - s[1]); }
+  else if (rm < s[3]) { b = 3; f = (rm - s[2]) / (s[3] - s[2]); }
+  else { const x = Math.min(1, (rm - s[3]) / (s[3] * 0.25)); if (x >= 1) { b = 5; f = 0; } else { b = 4; f = x; } }
+  return b + f;
+}
+function rankLabel(v) {
+  const b = Math.min(5, Math.floor(v)), f = v - b;
+  const sub = b < 5 ? (f < 1 / 3 ? " III" : f < 2 / 3 ? " II" : " I") : "";
+  return { name: RANK_DEFS[b].n + sub, color: RANK_DEFS[b].c, b, frac: b < 5 ? f : 1 };
+}
+function rankMuscles(ex) {
+  let ms = musclesFor(ex); ms = ms ? ms.slice() : null;
+  const lib = EXERCISE_LIBRARY.find(e => e.name === ex);
+  if (lib && lib.muscle === "Glutes") ms = ["Glutes"];
+  if (/squat|deadlift|rdl|leg press|lunge|hip thrust/i.test(ex)) { ms = ms || []; if (!ms.includes("Glutes")) ms.push("Glutes"); }
+  return ms;
+}
+function computeRanks() {
+  const bwE = sortedEntries(Array.isArray(data.BODY) ? data.BODY : []);
+  const bwLatest = bwE.length ? parseFloat(bwE[bwE.length - 1].weight) : null;
+  const bw = bwLatest || 180;
+  const best = {}, seen = new Set();
+  for (const day of WORKOUT_DAYS) for (const ex of Object.keys(data[day] || {})) {
+    if (seen.has(ex)) continue; seen.add(ex);
+    const std = stdFor(ex); if (!std) continue;
+    const rm = getBest1RM(sortedEntries(getAllEntriesForEx(ex))); if (!rm) continue;
+    const v = rankValue(rm, std, bw), ms = rankMuscles(ex); if (!ms) continue;
+    ms.forEach((m, i) => {
+      const vv = Math.max(0, i === 0 ? v : v - 0.5);
+      if (!best[m] || vv > best[m].v) best[m] = { v: vv, lift: ex, rm, secondary: i > 0 };
+    });
+  }
+  const vals = Object.values(best).map(b => b.v);
+  return { best, bw, hasBW: !!bwLatest, overall: vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : null };
+}
+function rankFigure(best) {
+  const col = m => best[m] ? rankLabel(best[m].v).color : "var(--high)";
+  const dm = (best["Side Delts"] && (!best["Front Delts"] || best["Side Delts"].v >= best["Front Delts"].v)) ? "Side Delts" : (best["Front Delts"] ? "Front Delts" : "Side Delts");
+  const sel = ui.selMuscle;
+  const M = (m, d) => `<path class="mz" data-act="muscle" data-a="${m}" fill="${col(m)}" d="${d}"${sel && sel !== m ? ' opacity=".4"' : ""}/>`;
+  const B = d => `<path d="${d}" fill="var(--figure)"/>`;
+  const mirror = inner => `<g>${inner}</g><g transform="translate(200,0) scale(-1,1)">${inner}</g>`;
+  const head = `<ellipse cx="100" cy="27" rx="12" ry="15" fill="var(--figure)"/><path d="M93,40 L93,54 C96,57 104,57 107,54 L107,40 Z" fill="var(--figure)"/>`;
+  const base = [
+    "M100,53 C88,54 74,58 64,64 C62,72 62,84 64,98 C66,114 70,128 74,142 C75,154 73,168 72,182 C71,190 71,194 72,198 L100,202 Z",
+    "M62,66 C54,66 47,74 46,88 C44,102 43,114 42,127 L54,130 C56,118 58,106 62,96 C64,86 65,76 62,66 Z",
+    "M42,129 C40,141 36,154 32,168 L31,182 L40,185 C42,175 46,160 50,146 L54,131 Z",
+    "M31,182 C28,190 28,198 31,204 C34,208 39,206 40,198 L40,185 Z",
+    "M100,196 L72,196 C68,214 66,238 68,262 L70,278 C74,286 88,286 96,280 L98,262 C100,238 100,214 100,196 Z",
+    "M70,284 C66,300 66,322 70,344 L72,360 L86,360 L88,344 C92,322 92,300 90,284 Z",
+    "M72,358 L70,376 C69,384 74,388 84,388 L94,388 C96,382 90,372 86,358 Z",
+  ].map(B).join("");
+  const DELT = "M63,65 C54,65 47,74 46,88 C46,96 51,100 57,97 C61,88 65,78 63,65 Z";
+  const frontM =
+    M(dm, DELT) +
+    M("Chest", "M99,66 C90,62 76,62 66,70 C65,80 68,92 74,98 C84,102 94,100 99,96 Z") +
+    M("Abs / Core", "M99,104 L99,172 C92,174 86,172 84,166 C82,150 82,122 86,108 C90,105 95,104 99,104 Z") +
+    `<path d="M85,124 H99 M84,142 H99 M84,159 H99" stroke="var(--surface)" stroke-width="1.2" fill="none" pointer-events="none"/>` +
+    M("Biceps", "M47,98 C45,108 44,118 44,128 L54,130 C56,118 58,108 58,98 C54,100 50,100 47,98 Z") +
+    M("Quads", "M99,202 L73,200 C70,216 69,238 71,262 L73,274 C79,279 89,277 95,271 L97,252 C99,234 100,218 99,202 Z") +
+    M("Calves", "M72,288 C69,302 69,322 72,340 L74,352 L84,352 L86,340 C89,322 89,302 88,288 C83,291 77,291 72,288 Z");
+  const backM =
+    M("Back (Thickness)", "M99,50 C90,52 80,57 70,63 C74,74 86,88 99,102 Z") +
+    M("Back (Width)", "M98,104 L70,82 C64,96 66,114 73,130 C79,142 89,148 98,148 Z") +
+    M("Back (Thickness)", "M99,150 L99,188 C92,190 86,188 83,182 C81,170 82,160 86,152 Z") +
+    M("Triceps", "M47,84 C45,100 44,116 44,128 L54,130 C57,116 60,102 63,86 C57,86 51,86 47,84 Z") +
+    M("Rear Delts", DELT) +
+    M("Glutes", "M99,190 C90,186 80,186 73,192 C70,202 72,216 80,220 C90,222 97,218 99,212 Z") +
+    M("Hamstrings", "M98,222 C90,226 80,224 72,220 C69,236 69,254 72,272 C80,278 90,276 96,270 C98,254 99,238 98,222 Z") +
+    M("Calves", "M71,286 C67,300 67,322 71,340 L74,354 L84,354 L87,340 C91,322 91,300 89,286 C84,290 76,290 71,286 Z");
+  const svg = (label, inner) => `<svg viewBox="0 0 200 392" role="img" aria-label="${label}">${head}${mirror(base + inner)}</svg>`;
+  return `<div class="figs">${svg("Front muscle ranks", frontM)}${svg("Back muscle ranks", backM)}</div>`;
+}
+
+function renderRanks() {
+  const rk = computeRanks(), best = rk.best;
+  const ov = rk.overall !== null ? rankLabel(rk.overall) : null;
+  const sel = ui.selMuscle;
+  let cap = `<span class="sub">Tap a muscle to see its rank.</span>`;
+  if (sel) {
+    const b = best[sel];
+    cap = b ? `<span class="badge" style="color:${rankLabel(b.v).color}">${esc(sel)} · ${rankLabel(b.v).name}</span><br><span class="sub tn">${esc(b.lift)} · est. 1RM ${b.rm} lb${b.secondary ? " (assist)" : ""}</span>`
+            : `<span class="badge">${esc(sel)}</span><br><span class="sub">No ranked lift logged yet.</span>`;
+  }
+  const rows = RANK_MUSCLES.map(m => ({ m, b: best[m] })).sort((a, b) => (b.b ? b.b.v : -1) - (a.b ? a.b.v : -1)).map(({ m, b }) => {
+    if (!b) return `<li class="row" style="padding:12px 0"><span class="sub">${esc(m)}</span><span class="sub">Unranked</span></li>`;
+    const L = rankLabel(b.v);
+    return `<li style="padding:12px 0"><div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px"><span class="body-lg">${esc(m)}</span><span class="badge" style="color:${L.color}">${L.name}</span></div>
+      <div class="sub tn" style="font-size:13px">${esc(b.lift)} · est. 1RM ${b.rm} lb${b.secondary ? " (assist)" : ""}</div><div class="rbar"><i style="width:${Math.round(L.frac * 100)}%;background:${L.color}"></i></div></li>`;
+  }).join("");
+  return `<section class="sec"><div class="sec-h"><h2 class="title">Ranked body</h2>${ov ? `<span class="badge" style="color:${ov.color}">Overall ${ov.name}</span>` : ""}</div>
+    ${rankFigure(best)}<div class="cap">${cap}</div>
+    <ul class="list plain" style="margin-top:8px">${rows}</ul>
+    <p class="sub" style="font-size:12px;margin-top:10px">Ranks compare your best estimated 1RM per lift to bodyweight-relative standards${rk.hasBW ? "" : ", using 180 lb since no weigh-in is logged yet"}. Isolation lift standards are approximate.</p></section>`;
+}
+
+/* ================= PROGRESS ================= */
+function keyLifts() {
+  const seen = new Set(), out = [];
+  for (const day of WORKOUT_DAYS) for (const ex of getExOrder(day)) {
+    if (seen.has(ex)) continue; seen.add(ex);
+    const ent = sortedEntries(getAllEntriesForEx(ex)); if (!ent.length) continue;
+    const lastKey = dateKey(ent[ent.length - 1].date);
+    let top = null, topv = -1;
+    for (const e of ent.filter(x => dateKey(x.date) === lastKey)) {
+      const w = resolveWeight(e);
+      for (const r of e.sets) { const v = w ? est1RM(w, r) : r; if (v > topv) { topv = v; top = { e, r }; } }
+    }
+    const da = daysAgo(ent[ent.length - 1].date);
+    out.push({ ex, lastKey, top, date: ent[ent.length - 1].date, pr: isPR(ent) && da !== null && da <= 14 });
+  }
+  return out.sort((a, b) => b.lastKey - a.lastKey);
+}
+function recentSessions(n) {
+  const map = new Map();
+  for (const day of WORKOUT_DAYS) for (const [ex, arr] of Object.entries(data[day] || {})) for (const e of arr) {
+    const k = dateKey(e.date); if (!k) continue;
+    let s = map.get(k); if (!s) { s = { k, date: e.date, sets: 0, votes: {} }; map.set(k, s); }
+    s.sets += e.sets.length;
+    for (const d2 of WORKOUT_DAYS) if (data[d2] && ex in data[d2]) s.votes[d2] = (s.votes[d2] || 0) + 1;
+  }
+  const all = [...map.values()].sort((a, b) => b.k - a.k);
+  const cutoff = Date.now() - 30 * 864e5;
+  return { last30: all.filter(s => s.k >= cutoff).length, list: all.slice(0, n).map(s => {
+    let best = null, bv = 0; for (const d of WORKOUT_DAYS) if ((s.votes[d] || 0) > bv) { bv = s.votes[d]; best = d; }
+    return { ...s, name: best ? dayName(best) : "Workout" };
+  }) };
+}
+function renderProgress() {
+  const lifts = keyLifts(), rs = recentSessions(5);
+  const shown = ui.showAllLifts ? lifts : lifts.slice(0, 6);
+  const liftRows = shown.map(l => `<li><button class="row" data-act="open" data-a="${esc(l.ex)}"><div class="l"><div style="display:flex;align-items:center;gap:8px"><span class="body-lg">${esc(l.ex)}</span>${l.pr ? `<span class="pr"><i></i>PR</span>` : ""}</div>
+    <span class="sub tn">${l.top ? l.top.r + " reps · " : ""}${esc(fmtDay(l.date))}</span></div><div class="r"><span class="h2 tn">${l.top ? esc(fmtWt(l.top.e.weight)) : ""}</span>${ic("chev", 16, "ghost-ic")}</div></button></li>`).join("");
+  const sessRows = rs.list.map(s => `<li class="row" style="padding:14px 0"><span>${esc(s.name)}</span><span class="sub tn">${esc(fmtDay(s.date))} · ${s.sets} sets</span></li>`).join("");
+  const { totals } = computeWeeklyVolume(volWeekOffset);
+  const volRows = Object.entries(MUSCLE_TARGETS).map(([m, t]) => { const a = totals[m] ? totals[m].sets : 0; const pct = Math.min(100, Math.round(a / t.max * 100));
+    return `<li style="padding:12px 0"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(m)}</span><span class="sub tn">${a} <span style="opacity:.7">/ ${t.min}–${t.max}</span></span></div><div class="vbar"><i style="width:${pct}%;${a < t.min ? "opacity:.55" : ""}"></i></div></li>`; }).join("");
+  return `<header class="hdr" style="flex-direction:column;gap:2px"><h1>Progress</h1><p class="sub tn">${rs.last30} ${rs.last30 === 1 ? "session" : "sessions"} in the last 30 days</p></header>
+    ${renderRanks()}
+    <section class="sec"><div class="sec-h"><h2 class="title">Key lifts</h2><span class="lbl">Latest session</span></div>
+      ${lifts.length ? `<ul class="list">${liftRows}</ul>${lifts.length > 6 ? `<button class="link" style="margin-top:12px" data-act="alllifts">${ui.showAllLifts ? "Show fewer" : "Show all " + lifts.length}</button>` : ""}` : `<p class="sub" style="padding:20px 0">Log a workout to see your lifts here.</p>`}</section>
+    <section class="sec"><div class="sec-h"><h2 class="title">Recent sessions</h2></div>${rs.list.length ? `<ul class="list">${sessRows}</ul>` : `<p class="sub">Nothing logged yet.</p>`}</section>
+    <section class="sec"><div class="sec-h"><h2 class="title">Weekly sets</h2>
+      <span style="display:flex;align-items:center;gap:6px"><button class="ghost-ic" data-act="volprev" aria-label="Previous week">${ic("back", 16)}</button><span class="lbl tn" style="font-size:12px">${esc(weekWindowLabel(volWeekOffset))}</span><button class="ghost-ic" style="${volWeekOffset ? "" : "opacity:.3"}" data-act="volnext" aria-label="Next week">${ic("chev", 16)}</button></span></div>
+      <ul class="list">${volRows}</ul></section>`;
+}
+
+/* ================= DETAIL ================= */
+function renderDetail() {
+  const ex = ui.detailEx;
+  const all = sortedEntries(getAllEntriesForEx(ex));
+  const back = `<header class="hdr" style="align-items:center"><button class="link" style="margin:0" data-act="back">${ic("back", 20)}<span style="color:var(--on)">Progress</span></button></header>`;
+  if (!all.length) return `${back}<div class="pad"><h1>${esc(ex)}</h1><p class="sub" style="margin-top:12px">No sessions logged yet.</p></div>`;
+  const sess = groupSessionsByDate(all);
+  const days = ui.tf === "1M" ? 30 : ui.tf === "3M" ? 90 : ui.tf === "1Y" ? 365 : 1e9;
+  const now = Date.now();
+  const vis = sess.filter(s => { const d = parseEntryDate(s.date); return d && (now - d.getTime()) / 864e5 <= days; });
+  const useRM = sess.some(s => s.top1RM !== null);
+  const val = s => useRM ? s.top1RM : s.sessionAvgReps;
+  const last = sess[sess.length - 1];
+  const te = last.topEntry, topReps = Math.max(...te.sets);
+  const series = vis.filter(s => val(s) !== null).map(s => ({ t: parseEntryDate(s.date).getTime(), v: val(s) }));
+  let subline;
+  if (useRM) {
+    subline = `Est. 1RM ${last.top1RM} lb`;
+    if (series.length >= 2) {
+      const dlt = Math.round(series[series.length - 1].v - series[0].v), wk = Math.max(1, Math.round((series[series.length - 1].t - series[0].t) / 6048e5));
+      subline += ` · ${dlt >= 0 ? "+" : ""}${dlt} lb in ${wk} wk${wk === 1 ? "" : "s"}`;
+    }
+  } else subline = `Avg ${last.sessionAvgReps.toFixed(1)} reps per set`;
+  let hw = null, hr = 0;
+  for (const e of all) { const w = resolveWeight(e); if (w === null) continue; const r = Math.max(...e.sets); if (hw === null || w > hw || (w === hw && r > hr)) { hw = w; hr = r; } }
+  let run = -1; const prKeys = new Set();
+  for (const s of sess) { if (s.top1RM !== null && s.top1RM > run) { run = s.top1RM; if (sess.indexOf(s) > 0) prKeys.add(dateKey(s.date)); } }
+  const hist = sess.slice().reverse().map(s => { const k = dateKey(s.date); const od = ownerDay(s.raws[0], ex);
+    return `<li class="row" style="padding:14px 0"><div class="l"><span class="body-lg tn">${esc(fmtSessionSets(s.raws))}</span><span class="sub">${esc(fmtDay(s.date))}${od ? " · " + esc(dayName(od)) : ""}</span></div>
+      <div class="r">${prKeys.has(k) ? `<span class="pr"><i></i>PR</span>` : ""}<button class="ghost-ic" data-act="delsess" data-a="${k}" aria-label="Delete session">${ic("trash", 16)}</button></div></li>`; }).join("");
+  return `${back}<div class="pad" style="display:flex;flex-direction:column;gap:24px">
+    <section style="display:flex;flex-direction:column;gap:14px"><h1>${esc(ex)}</h1>
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="display:flex;flex-direction:column;gap:4px"><span class="disp tn">${esc(fmtWt(te.weight))} × ${topReps}</span><span class="sub tn">${esc(subline)}</span></div>
+        <div class="seg">${["1M","3M","1Y","ALL"].map(t => `<button class="${ui.tf === t ? "on" : ""}" data-act="tf" data-a="${t}">${t}</button>`).join("")}</div></div>
+      ${chartSvg(series, [], useRM ? "lb" : "reps", useRM ? 0 : 1)}</section>
+    <section class="split"><div><span class="lbl">Heaviest set</span><span class="h2 tn">${hw !== null ? fmtNum(hw) + " lb × " + hr : "—"}</span></div>
+      <div><span class="lbl">Last session volume</span><span class="h2 tn">${Math.round(last.sessionVolume).toLocaleString()}${useRM ? " lb" : " reps"}</span></div></section>
+    <section><h2 class="title" style="margin-bottom:6px">Session history</h2><ul class="list plain">${hist}</ul></section></div>`;
+}
+
+/* ================= BODY ================= */
+function renderBody() {
+  const ent = sortedEntries(Array.isArray(data.BODY) ? data.BODY : []);
+  const head = `<header class="hdr" style="align-items:center"><h1>Body</h1><button class="link" data-act="weighsheet">${ic("plus", 16)}<span>Weigh in</span></button></header>`;
+  if (!ent.length) return `${head}<div class="empty"><p class="sub">No weigh-ins yet.</p><button class="btn ghost" style="max-width:240px" data-act="weighsheet">Log your first weigh-in</button></div>${bodyImport()}`;
+  const now = Date.now(), latest = ent[ent.length - 1];
+  const wk = ent.filter(e => { const d = parseEntryDate(e.date); return d && now - d.getTime() <= 7 * 864e5; });
+  const avg7 = wk.length ? wk.reduce((a, e) => a + parseFloat(e.weight), 0) / wk.length : null;
+  const fats = ent.filter(e => e.fat);
+  const lastFat = fats.length ? fats[fats.length - 1] : null;
+  const mFats = fats.filter(e => { const d = parseEntryDate(e.date); return d && now - d.getTime() <= 30 * 864e5; });
+  const fatChg = mFats.length >= 2 ? (parseFloat(mFats[mFats.length - 1].fat) - parseFloat(mFats[0].fat)) : null;
+  const metric = ui.bodyMetric;
+  const win = ent.filter(e => { const d = parseEntryDate(e.date); return d && now - d.getTime() <= 30 * 864e5; });
+  const rows = (win.length >= 2 ? win : ent.slice(-30)).filter(e => metric === "fat" ? e.fat : true);
+  const dots = rows.map(e => ({ t: parseEntryDate(e.date).getTime(), v: parseFloat(metric === "fat" ? e.fat : e.weight) }));
+  const series = dots.map((p, i) => { const sl = dots.slice(Math.max(0, i - 6), i + 1); return { t: p.t, v: sl.reduce((a, q) => a + q.v, 0) / sl.length }; });
+  const h = settings.height ? calcBMI(latest.weight, settings.height) : null;
+  const lean = latest.fat ? calcLean(latest.weight, latest.fat) : null;
+  const list = ent.slice().reverse().slice(0, 8).map((e, i) => { const si = ent.length - 1 - i;
+    return `<li class="row" style="padding:14px 0"><span class="sub tn">${esc(fmtDay(e.date))}${e.note ? " · " + esc(e.note) : ""}</span><div class="r"><span class="body-lg tn">${esc(fmtNum(parseFloat(e.weight)))} lb${e.fat ? " · " + e.fat + "%" : ""}</span><button class="ghost-ic" data-act="delbw" data-a="${si}" aria-label="Delete entry">${ic("trash", 16)}</button></div></li>`; }).join("");
+  return `${head}<div class="pad" style="display:flex;flex-direction:column;gap:24px">
+    <section class="split"><div><span class="lbl">Weight</span><span class="disp tn">${esc(fmtNum(parseFloat(latest.weight)))} lb</span><span class="sub tn">${avg7 !== null ? "7d avg " + fmtNum(avg7) + " lb" : esc(fmtDay(latest.date))}</span></div>
+      <div><span class="lbl">Body fat</span><span class="disp tn">${lastFat ? esc(String(lastFat.fat)) + "%" : "—"}</span><span class="sub tn">${fatChg !== null ? (fatChg > 0 ? "+" : "") + fatChg.toFixed(1) + "% this month" : (lastFat ? esc(fmtDay(lastFat.date)) : "Add body fat when you weigh in")}</span></div></section>
+    ${h || lean ? `<p class="sub tn" style="margin-top:-12px">${h ? "BMI " + h : ""}${h && lean ? " · " : ""}${lean ? "Lean mass " + lean + " lb" : ""}</p>` : ""}
+    <section style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;justify-content:space-between;align-items:center"><div class="seg md"><button class="${metric === "weight" ? "on" : ""}" data-act="bmetric" data-a="weight">Weight</button><button class="${metric === "fat" ? "on" : ""}" data-act="bmetric" data-a="fat">Body fat</button></div><span class="lbl">Last 30 days</span></div>
+      ${chartSvg(series, dots, metric === "fat" ? "%" : "lb", 1)}</section>
+    <section><h2 class="title" style="margin-bottom:6px">Recent entries</h2><ul class="list plain">${list}</ul></section></div>${bodyImport()}`;
+}
+function bodyImport() {
+  return `<section class="sec"><h2 class="lbl" style="padding-bottom:6px">Import</h2><ul class="list" style="border-bottom:1px solid var(--ov)"><li><button class="row" data-act="bwclip"><div class="r" style="gap:12px">${ic("clip", 20, "ghost-ic")}<div class="l"><span class="body-lg">Paste from clipboard</span><span class="sub" style="font-size:13px">JSON from OKOK or Apple Health exports</span></div></div></button></li></ul><div id="bw-paste-status" class="bw-paste-status"></div></section>`;
+}
+
+/* ================= MORE ================= */
+function trtMoreSub() { const n = TRT.nextInjection(); return n ? "Next: " + esc(trtWd(n.ts) + ", " + trtTime(n.ts)) : "Calculator, injection log, levels"; }
+function renderMore() {
+  const dark = activeTheme === "dark", taken = !!(data.vitamins && data.vitamins[vitKey()]), st = vitStreak();
+  const inc = String(settings.increment || "2.5"), rest = String(settings.rest || "90");
+  const opts = (list, cur, fmt) => list.map(v => `<option value="${v}" ${String(v) === cur ? "selected" : ""}>${fmt(v)}</option>`).join("");
+  const rowI = (icon, label, right) => `<li class="row" style="padding:14px 0"><div class="r" style="gap:16px">${ic(icon, 20, "ghost-ic")}<span class="body-lg">${label}</span></div><div class="r">${right}</div></li>`;
+  const btnRow = (icon, label, act, right, danger) => `<li><button class="row" data-act="${act}"><div class="r" style="gap:16px"><span class="ghost-ic" style="${danger ? "color:var(--primary)" : ""}">${ic(icon, 20)}</span><span class="body-lg" style="${danger ? "color:var(--primary)" : ""}">${label}</span></div><div class="r sub">${right || ic("chev", 16)}</div></button></li>`;
+  return `<header class="hdr"><h1>More</h1></header>
+    <section class="sec" style="margin-top:8px"><h2 class="lbl" style="padding-bottom:6px">Appearance</h2><ul class="list" style="border-bottom:1px solid var(--ov)">
+      ${rowI("sun", "Theme", `<div class="seg"><button class="${!dark ? "on" : ""}" data-act="theme" data-a="light">Paper</button><button class="${dark ? "on" : ""}" data-act="theme" data-a="dark">Charcoal</button></div>`)}</ul></section>
+    <section class="sec"><h2 class="lbl" style="padding-bottom:6px">Daily</h2><ul class="list" style="border-bottom:1px solid var(--ov)">
+      <li><button class="row" data-act="vit"><div class="r" style="gap:16px"><span class="ghost-ic">${ic("pill", 20)}</span><div class="l"><span class="body-lg">Vitamins</span><span class="sub" style="font-size:13px">${st ? st + " day streak" : "No streak yet"}</span></div></div><div class="r"><span class="${taken ? "pr" : "sub"}" style="font-size:13px">${taken ? ic("check", 16) + " Taken today" : "Not taken yet"}</span></div></button></li></ul></section>
+    <section class="sec"><h2 class="lbl" style="padding-bottom:6px">Health</h2><ul class="list" style="border-bottom:1px solid var(--ov)">
+      <li><button class="row" data-act="trt"><div class="r" style="gap:16px"><span class="ghost-ic">${ic("syringe", 20)}</span><div class="l"><span class="body-lg">TRT</span><span class="sub" style="font-size:13px">${trtMoreSub()}</span></div></div><div class="r sub">${ic("chev", 16)}</div></button></li></ul></section>
+    <section class="sec"><h2 class="lbl" style="padding-bottom:6px">Training</h2><ul class="list" style="border-bottom:1px solid var(--ov)">
+      ${rowI("scale", "Weight unit", `<span class="sub">Pounds (lb)</span>`)}
+      ${rowI("plus", "Stepper increment", `<select class="sel" data-chg="inc">${opts(["1", "2.5", "5", "10"], inc, v => v + " lb")}</select>`)}
+      ${rowI("timer", "Default rest timer", `<select class="sel" data-chg="rest">${opts(["45", "60", "90", "120", "180", "240"], rest, v => mmss(+v))}</select>`)}
+      ${rowI("ruler", "Height", `<input class="rowinp" data-chg="height" value="${esc(settings.height || "")}" placeholder="5'11&quot;" autocomplete="off">`)}</ul></section>
+    <section class="sec"><h2 class="lbl" style="padding-bottom:6px">Data</h2><ul class="list" style="border-bottom:1px solid var(--ov)">
+      ${btnRow("download", "Export training log", "doexport")}${btnRow("upload", "Import from file", "doimport")}${btnRow("trash", "Reset all data", "doreset", "", true)}</ul>
+      <input type="file" id="import-file-input" accept=".json" data-chg="import" hidden><div id="import-status" class="import-status"></div></section>
+    <p class="colophon sm">Strength Log · stored on this device only</p>`;
+}
+
+/* ================= SHEETS ================= */
+function pickList() {
+  const q = (ui.q || "").trim().toLowerCase(), have = new Set(Object.keys(data[ui.logDay] || {})), seen = new Set(), out = [];
+  for (const e of EXERCISE_LIBRARY) {
+    if (seen.has(e.name)) continue; seen.add(e.name);
+    if (have.has(e.name)) continue;
+    if (q && !(e.name.toLowerCase().includes(q) || e.muscle.toLowerCase().includes(q))) continue;
+    out.push(e);
+  }
+  return out.slice(0, 80);
+}
+function pickListHtml() {
+  const q = (ui.q || "").trim();
+  const exact = q && EXERCISE_LIBRARY.some(e => e.name.toLowerCase() === q.toLowerCase());
+  const custom = q && !exact ? `<li><button class="row" data-act="custom"><span class="body-lg">Add "${esc(q)}" as custom</span>${ic("plus", 18, "accent")}</button></li>` : "";
+  return custom + pickList().map(e => `<li><button class="row" style="padding:13px 0" data-act="pick" data-a="${esc(e.name)}"><span class="body-lg">${esc(e.name)}</span><span class="sub" style="font-size:13px">${esc(e.muscle)}</span></button></li>`).join("");
+}
+function refreshPickList() { const el = document.getElementById("pick-list"); if (el) el.innerHTML = pickListHtml(); }
+function renderSheet() {
+  let inner = "";
+  if (ui.sheet === "add") inner = `<h2 class="title" style="margin-bottom:12px">Add to ${esc(dayName(ui.logDay))}</h2>
+    <input id="sheet-search" class="inp" placeholder="Search or type a new exercise" value="${esc(ui.q)}" autocomplete="off" autocorrect="off" spellcheck="false"><ul class="list plain" id="pick-list" style="margin-top:6px">${pickListHtml()}</ul>`;
+  else if (ui.sheet === "opts") {
+    const ex = selectedEx(), day = ui.logDay;
+    inner = `<h2 class="title" style="margin-bottom:12px">${esc(ex)}</h2>
+      <div class="field"><label class="lbl" for="note-in">Note</label><input id="note-in" value="${esc(getExNote(day, ex))}" placeholder="Cue, setup, seat height…" autocomplete="off"></div>
+      <button class="btn primary" style="min-height:48px;margin-bottom:10px" data-act="savenote">Save note</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"><button class="btn ghost" data-act="move" data-a="-1">Move earlier</button><button class="btn ghost" data-act="move" data-a="1">Move later</button></div>
+      <button class="btn danger" data-act="delex">${ic("trash", 16)} Delete exercise and its logs</button>`;
+  } else if (ui.sheet === "weigh") inner = `<h2 class="title" style="margin-bottom:12px">Weigh in</h2>
+    <div class="field"><label class="lbl" for="wg-date">Date</label><input id="wg-date" value="${esc(today())}"></div>
+    <div class="field"><label class="lbl" for="wg-w">Weight (lb)</label><input id="wg-w" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 174.2"></div>
+    <div class="field"><label class="lbl" for="wg-f">Body fat % (optional)</label><input id="wg-f" type="number" inputmode="decimal" step="0.1" placeholder="e.g. 14.8"></div>
+    <div class="field"><label class="lbl" for="wg-n">Note (optional)</label><input id="wg-n" placeholder="morning, fasted…"></div>
+    <button class="btn primary" data-act="saveweigh">Save</button>`;
+  if (typeof ui.sheet === "string" && ui.sheet.indexOf("t_") === 0) inner = trtSheet();
+  return `<div class="overlay" data-act="closesheet"><div class="sheet"><div class="grab"></div>${inner}</div></div>`;
+}
+
+/* ================= SHELL ================= */
+function renderNav() {
+  if (ui.tab === "TRT") return trtNav();
+  const on = ui.detailEx ? "PROGRESS" : ui.tab;
+  const item = (t, icon, label) => `<button class="${on === t ? "on" : ""}" data-act="nav" data-a="${t}" ${on === t ? 'aria-current="page"' : ""}>${ic(icon, 20)}<span>${label}</span></button>`;
+  return `<nav class="bar" aria-label="Primary">${item("LOG", "pen-line", "Log")}${item("PROGRESS", "trending-up", "Progress")}${item("BODY", "scale", "Body")}${item("MORE", "sliders", "More")}</nav>`;
+}
+function render() {
+  const app = document.getElementById("app"), y = window.scrollY;
+  const sh = document.querySelector(".sheet"), sy = sh ? sh.scrollTop : 0;
+  const page = ui.tab === "TRT" ? renderTrt() : ui.detailEx ? renderDetail() : ui.tab === "LOG" ? renderLog() : ui.tab === "PROGRESS" ? renderProgress() : ui.tab === "BODY" ? renderBody() : renderMore();
+  app.innerHTML = page + (ui.sheet ? renderSheet() : "") + renderNav();
+  window.scrollTo(0, y);
+  const sh2 = document.querySelector(".sheet"); if (sh2 && sy) sh2.scrollTop = sy;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = activeTheme === "dark" ? "#1B1917" : "#F4F1EA";
+}
+
+/* ================= TRT (UI for trt-logic.js) ================= */
+ui.trt = { tab: "TODAY", site: null, filter: "all", labOpen: null, weeks: 8, injId: null, schedDays: [], schedTime: "08:00" };
+const trtP2 = n => String(n).padStart(2, "0");
+const trtDT = ms => { const d = new Date(ms); return d.getFullYear() + "-" + trtP2(d.getMonth() + 1) + "-" + trtP2(d.getDate()) + "T" + trtP2(d.getHours()) + ":" + trtP2(d.getMinutes()); };
+const trtD = ms => { const d = new Date(ms); return d.getFullYear() + "-" + trtP2(d.getMonth() + 1) + "-" + trtP2(d.getDate()); };
+const trtTime = ms => new Date(ms).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+const trtMD = ms => new Date(ms).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const trtWd = (ms, w) => new Date(ms).toLocaleDateString("en-US", { weekday: w || "short" });
+const trtDateTime = ms => trtMD(ms) + ", " + trtTime(ms);
+function trtHM(hm) { const m = /^(\d{1,2}):(\d{2})$/.exec(hm) || [0, 8, 0]; return trtTime(new Date(2000, 0, 1, +m[1], +m[2]).getTime()); }
+function trtDayDiff(ms, now) { const a = new Date(ms), b = new Date(now); a.setHours(0, 0, 0, 0); b.setHours(0, 0, 0, 0); return Math.round((a - b) / 86400000); }
+function trtAgo(ms, now) { if (ms === null || ms === undefined) return "never"; const n = trtDayDiff(now || Date.now(), ms); return n <= 0 ? "today" : n === 1 ? "yesterday" : n + "d ago"; }
+function trtCat(site) { const s = String(site).toLowerCase(); return s.includes("glute") ? "glute" : s.includes("quad") ? "quad" : s.includes("delt") ? "delt" : "abdomen"; }
+const TRT_DOW = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+function trtHL() { return TRT.estimatedLevels({ includePlanned: false, fromDays: 0, toDays: 0 }).params.halfLifeDays; }
+function trtDaysLabel(reg) { return reg.days.map(d => TRT_DOW[d]).join(" / ") + " · " + trtHM(reg.time); }
+
+Object.assign(ICONS, {
+  "syringe": '<path d="m18 2 4 4"/><path d="m17 7 3-3"/><path d="M19 9 8.7 19.3c-1 1-2.5 1-3.4 0l-.6-.6c-1-1-1-2.5 0-3.4L15 5"/><path d="m9 11 4 4"/><path d="m5 19-3 3"/><path d="m14 4 6 6"/>',
+  "calendar-clock": '<path d="M21 7.5V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3.5"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h5"/><path d="M17.5 17.5 16 16.3V14"/><circle cx="16" cy="16" r="6"/>',
+  "calculator": '<rect width="16" height="20" x="4" y="2" rx="2"/><line x1="8" x2="16" y1="6" y2="6"/><line x1="16" x2="16" y1="14" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/>',
+  "activity": '<path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2"/>',
+  "clipboard-list": '<rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/>',
+  "map-pin": '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+});
+
+/* ---------- shell ---------- */
+function renderTrt() {
+  const t = ui.trt;
+  const hd = `<header class="hdr2"><button class="back" data-act="nav" data-a="MORE">${ic("back", 20)}<span>More</span></button><span class="lbl">TRT</span></header>`;
+  const body = t.tab === "TODAY" ? trtToday() : t.tab === "CALC" ? trtCalc() : t.tab === "LEVELS" ? trtLevels() : trtLog();
+  return hd + body;
+}
+function trtNav() {
+  const on = ui.trt.tab;
+  const item = (t, icon, label) => `<button class="${on === t ? "on" : ""}" data-act="ttab" data-a="${t}" ${on === t ? 'aria-current="page"' : ""}>${ic(icon, 20)}<span>${label}</span></button>`;
+  return `<nav class="bar" aria-label="TRT navigation">${item("TODAY", "calendar-clock", "Today")}${item("CALC", "calculator", "Calculator")}${item("LEVELS", "activity", "Levels")}${item("LOG", "clipboard-list", "Log")}</nav>`;
+}
+const trtNote = txt => `<p class="sub" style="padding:4px 0 0">${txt}</p>`;
+
+/* ---------- TODAY ---------- */
+function trtToday() {
+  const now = Date.now(), nx = TRT.nextInjection(now), reg = TRT.getRegimen(), last = TRT.lastInjection();
+  const ad = TRT.adherence(60, now, 6), cal = ad.days.slice(-14);
+  let hero;
+  if (nx) {
+    const diff = trtDayDiff(nx.ts, now);
+    const when = nx.overdue ? (diff === 0 ? "Due now" : "Overdue") : diff === 0 ? "today" : diff === 1 ? "tomorrow" : "in " + diff + " days";
+    hero = `<div style="display:flex;flex-direction:column;gap:4px"><span class="lbl">Next injection</span>
+      <div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><h1>${esc(trtWd(nx.ts, "long"))}, ${esc(trtTime(nx.ts))}</h1><span class="lbl accent tn" style="flex-shrink:0">${when}</span></div></div>
+      <div style="display:flex;flex-direction:column;gap:4px;padding-top:8px;border-top:1px solid var(--ov)">
+        <span class="disp tn">${nx.mg !== null ? fmtNum(nx.mg) + " mg · " + nx.ml.toFixed(2) + " mL" : "Set your dose"}</span>
+        <span class="sub" style="display:flex;align-items:center;gap:8px">${ic("map-pin", 16)}<span>Suggested site: ${esc(nx.site || "—")}</span></span></div>`;
+  } else hero = `<h1>No schedule</h1><p class="sub">Pick injection days to see your next dose.</p>`;
+  const cells = cal.map(d => {
+    const today = new Date(d.ts).toDateString() === new Date(now).toDateString();
+    const up = d.status === "upcoming" || d.status === "due";
+    const dot = d.status === "taken" ? `<i class="dt full"></i>` : up ? `<i class="dt ring"></i>` : d.status === "missed" ? `<i class="dt dash"></i>` : d.status === "extra" ? `<i class="dt full s"></i>` : `<i class="dt tiny"></i>`;
+    return `<div class="cc"><span class="sm ${up ? "accent" : ""}" style="${today && !up ? "color:var(--on)" : up ? "" : "color:var(--onv)"}">${esc(trtWd(d.ts, "narrow"))}</span>${dot}</div>`;
+  }).join("");
+  const lastTxt = last ? `<span class="title tn">${esc(trtWd(last.ts))}, ${esc(trtTime(last.ts))}</span><span class="sub">${esc(last.site || "No site")} · ${trtAgo(last.ts, now)}</span>` : `<span class="title">None yet</span><span class="sub">Log your first injection</span>`;
+  return `<div class="pad" style="padding-top:20px;display:flex;flex-direction:column;gap:28px">
+    <section style="display:flex;flex-direction:column;gap:20px">${hero}
+      <button class="btn primary" data-act="tlog">Log injection</button></section>
+    <section style="display:flex;flex-direction:column;gap:14px">
+      <div style="display:flex;align-items:center;justify-content:space-between"><h2 class="title">14-day schedule</h2><button class="link sm" data-act="schedsheet">${esc(trtDaysLabel(reg))}</button></div>
+      <div class="cal">${cells}</div>
+      <div class="legend sm"><span><i class="dt full" style="width:8px;height:8px"></i>Taken</span><span><i class="dt ring" style="width:8px;height:8px;border-width:1px"></i>Upcoming</span><span><i class="dt dash" style="width:8px;height:8px;border-width:1px"></i>Missed</span></div></section>
+    <section class="split"><div><span class="lbl">Last injection</span>${lastTxt}</div>
+      <div><span class="lbl">Streak on schedule</span><span class="title tn">${ad.streak} ${ad.streak === 1 ? "dose" : "doses"}</span><span class="sub tn">${ad.onSchedulePct !== null ? ad.onSchedulePct + "% on time" : "Log to start"}</span></div></section></div>`;
+}
+
+/* ---------- CALCULATOR ---------- */
+function trtStep(label, sub, key, val, step, mn, mx) {
+  const a = s => `${key}:${s}:${mn}:${mx}`;
+  return `<div class="srow"><div class="l" style="display:flex;flex-direction:column"><span class="body-lg">${label}</span>${sub ? `<span class="sub">${sub}</span>` : ""}</div>
+    <div class="stbox"><button class="stb" data-act="tstep" data-a="${a(-step)}" aria-label="Decrease ${esc(label)}">${ic("minus", 16)}</button>
+    <input type="text" inputmode="decimal" value="${esc(String(val))}" data-chg="tcfg" data-k="${key}" data-min="${mn}" data-max="${mx}" aria-label="${esc(label)}">
+    <button class="stb" data-act="tstep" data-a="${a(step)}" aria-label="Increase ${esc(label)}">${ic("plus", 16)}</button></div></div>`;
+}
+function trtSyringe(c, reg) {
+  if (c.error) return "";
+  const insulin = reg.syringe === "insulin", syr = TRT.SYRINGES[reg.syringe] || TRT.SYRINGES["3ml"];
+  const capLbl = insulin ? "1.0 mL insulin syringe" : syr.label + " syringe";
+  const fillW = Math.max(4, Math.round(c.fillFraction * 242)), endX = 47 + fillW;
+  const marker = !c.fits ? "over capacity" : insulin ? c.units + " u" : c.ml.toFixed(2) + " mL";
+  const ticks = c.ticks.map(tk => { const x = 46 + Math.round(tk.value / c.capMl * 244); return `<line x1="${x}" y1="54" x2="${x}" y2="60" stroke="var(--outline)" stroke-width="1"/><text x="${x}" y="74" text-anchor="middle" class="tn">${esc(tk.label)}</text>`; }).join("");
+  return `<section style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;justify-content:space-between"><span class="lbl">Draw level</span><span class="sm sub tn">${esc(capLbl)}</span></div>
+    <svg viewBox="0 0 350 92" class="syr" role="img" aria-label="Syringe drawn to ${esc(marker)}">
+      <line x1="8" y1="38" x2="34" y2="38" stroke="var(--outline)" stroke-width="1.5"/><rect x="34" y="33" width="12" height="10" rx="2" fill="var(--high)"/>
+      <rect x="46" y="24" width="244" height="28" rx="4" fill="none" stroke="var(--outline)" stroke-width="1.5"/>
+      <rect x="47" y="25" width="${fillW}" height="26" rx="2" fill="var(--primary)"/>
+      <line x1="${endX}" y1="38" x2="328" y2="38" stroke="var(--onv)" stroke-width="2"/><line x1="328" y1="26" x2="328" y2="50" stroke="var(--on)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="${endX}" y1="16" x2="${endX}" y2="24" stroke="var(--primary)" stroke-width="1.5"/>
+      <text x="${Math.min(endX, 300)}" y="12" text-anchor="middle" class="mk tn">${esc(marker)}</text>${ticks}</svg>
+    ${c.warnings.map(w => `<p class="sm accent" style="font-weight:400">${esc(w)}</p>`).join("")}</section>`;
+}
+function trtCalc() {
+  const reg = TRT.getRegimen(), c = TRT.calcDose(reg);
+  const res = c.error ? ["—", "—", "—"] : [c.ml.toFixed(2) + " mL", c.units + " u", fmtNum(c.mgPerInjection) + " mg"];
+  const freqs = [1, 2, 3, 7]; if (!freqs.includes(reg.perWeek)) { freqs.push(reg.perWeek); freqs.sort((a, b) => a - b); }
+  const seg = (arr, cur, key, fmt) => `<div class="seg">${arr.map(v => `<button class="${String(v) === String(cur) ? "on" : ""} tn" data-act="tcfgv" data-a="${key}:${v}">${fmt ? fmt(v) : v}</button>`).join("")}</div>`;
+  const presets = [100, 200, 250].map(v => `<button class="pill tn ${reg.concentration === v ? "on" : ""}" data-act="tcfgv" data-a="concentration:${v}">${v}</button>`).join("");
+  return `<div class="pad" style="padding-top:20px;display:flex;flex-direction:column;gap:20px"><h1>Dose calculator</h1>
+    ${c.error ? `<p class="sm accent" style="font-weight:400">${esc(c.error)}</p>` : ""}
+    <section class="split3"><div><span class="sm lbl">Volume</span><span class="h2 tn accent">${res[0]}</span></div><div><span class="sm lbl">Insulin units</span><span class="h2 tn">${res[1]}</span></div><div><span class="sm lbl">Per dose</span><span class="h2 tn">${res[2]}</span></div></section>
+    ${trtSyringe(c, reg)}
+    <section style="display:flex;flex-direction:column">
+      ${trtStep("Weekly dose", "Total mg per week", "weeklyMg", reg.weeklyMg, 10, 10, 1000)}
+      <div class="srow"><span class="body-lg">Injections / week</span>${seg(freqs, reg.perWeek, "perWeek")}</div>
+      <div style="border-top:1px solid var(--ov)">${trtStep("Concentration", "mg per mL", "concentration", reg.concentration, 25, 25, 500).replace('class="srow"', 'class="srow" style="border-top:0"')}<div style="display:flex;justify-content:flex-end;gap:4px;padding-bottom:14px">${presets}</div></div>
+      <div class="srow"><span class="body-lg">Syringe</span>${seg(["3ml", "1ml", "insulin"], reg.syringe, "syringe", v => TRT.SYRINGES[v].label)}</div></section>
+    ${trtNote("Arithmetic only. Follow your prescriber's instructions. These settings also drive your schedule and levels.")}</div>`;
+}
+
+/* ---------- LEVELS ---------- */
+function trtSpark(vals) {
+  const v = vals.slice(-6);
+  if (v.length < 2) return `<svg class="spark" viewBox="0 0 48 20" aria-hidden="true"><circle cx="46" cy="10" r="2.5" fill="var(--primary)"/></svg>`;
+  const mn = Math.min(...v), mx = Math.max(...v), r = (mx - mn) || 1;
+  const d = v.map((x, i) => (i ? "L" : "M") + (2 + i * 44 / (v.length - 1)).toFixed(1) + " " + (17 - (x - mn) / r * 14).toFixed(1)).join(" ");
+  return `<svg class="spark" viewBox="0 0 48 20" aria-hidden="true"><path d="${d}" fill="none" stroke="var(--primary)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+}
+function trtLevelsChart() {
+  const now = Date.now(), w = ui.trt.weeks, hasLog = TRT.listInjections().length > 0;
+  const back = hasLog ? -Math.round(w * 7 * 0.4) : 0, fwd = hasLog ? Math.round(w * 7 * 0.6) : w * 7;
+  const lv = TRT.estimatedLevels({ now, fromDays: back, toDays: fwd, stepHours: w >= 12 ? 12 : 6 });
+  const pts = lv.points;
+  if (!pts.length || !lv.peakMg) return { svg: `<p class="sub" style="padding:24px 0">Set a dose in the calculator to see an estimate.</p>`, lv };
+  const t0 = pts[0].t, t1 = pts[pts.length - 1].t, X = t => 10 + (t - t0) / (t1 - t0) * 308, Y = p => 126 - p.rel * 88;
+  const f = p => X(p.t).toFixed(1) + " " + Y(p).toFixed(1);
+  const past = pts.filter(p => p.t <= now), fut = pts.filter(p => p.t >= now);
+  const full = pts.map((p, i) => (i ? "L" : "M") + f(p)).join(" "), lastP = pts[pts.length - 1];
+  const area = full + ` L ${X(lastP.t).toFixed(1)} 134 L ${X(pts[0].t).toFixed(1)} 134 Z`;
+  const line = a => a.length > 1 ? a.map((p, i) => (i ? "L" : "M") + f(p)).join(" ") : "";
+  const futD = line(hasLog ? fut : pts), pastD = hasLog ? line(past) : "";
+  const nowX = X(now).toFixed(1), endLbl = Math.round(lastP.mg) + " mg";
+  const svg = `<svg viewBox="0 0 350 156" class="chart" style="height:160px" role="img" aria-label="Estimated amount in body over ${w} weeks, peaking near ${Math.round(lv.peakMg)} mg">
+    <path d="${area}" fill="var(--primary-c)" opacity=".5"/>
+    ${pastD ? `<path d="${pastD}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` : ""}
+    <path d="${futD}" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${hasLog ? 'stroke-dasharray="4 3"' : ""}/>
+    ${hasLog ? `<line x1="${nowX}" y1="30" x2="${nowX}" y2="134" stroke="var(--outline)" stroke-dasharray="2 3"/><text class="t tn" x="${nowX}" y="24" text-anchor="middle">Now</text>` : ""}
+    <circle cx="${X(lastP.t).toFixed(1)}" cy="${Y(lastP).toFixed(1)}" r="4" fill="var(--primary)"/>
+    <text class="e tn" x="${Math.min(X(lastP.t), 318).toFixed(1)}" y="${Math.max(14, Y(lastP) - 12).toFixed(1)}" text-anchor="middle">${endLbl}</text>
+    <text class="t tn" x="10" y="150">${hasLog ? trtMD(t0) : "Today"}</text><text class="t tn" x="318" y="150" text-anchor="end">${hasLog ? trtMD(t1) : "Week " + w}</text></svg>`;
+  return { svg, lv };
+}
+function trtLevels() {
+  const reg = TRT.getRegimen(), ch = trtLevelsChart(), ss = TRT.steadyState();
+  const esters = Object.keys(TRT.ESTERS).map(k => `<button class="${reg.ester === k ? "on" : ""}" data-act="tester" data-a="${k}">${TRT.ESTERS[k].label}</button>`).join("");
+  const tf = [4, 8, 12].map(n => `<button class="${ui.trt.weeks === n ? "on" : ""}" data-act="tweeks" data-a="${n}">${n}W</button>`).join("");
+  const types = Object.keys(TRT.LAB_TYPES).filter(k => TRT.labSeries(k).length);
+  const labs = types.map(k => {
+    const s = TRT.labSeries(k), sm = TRT.labSummary(k), open = ui.trt.labOpen === k;
+    const hist = open ? `<ul class="list plain" style="padding-bottom:12px">${s.slice().reverse().map(l => `<li class="row" style="padding:8px 0"><span class="sub tn">${esc(trtMD(l.date))} · <b style="color:var(--on);font-weight:500">${esc(String(l.value))} ${esc(l.unit)}</b>${l.note ? " · " + esc(l.note) : ""}</span><button class="ghost-ic" data-act="tlabdel" data-a="${l.id}" aria-label="Delete result">${ic("x", 16)}</button></li>`).join("")}</ul>` : "";
+    return `<li><button class="xmain" data-act="tlabopen" data-a="${k}" aria-expanded="${open}"><div class="l"><span class="body-lg">${esc(sm.label)}</span><span class="sub tn" style="font-size:13px">${esc(trtMD(sm.latest.date))}${sm.delta !== null ? " · " + (sm.delta > 0 ? "+" : "") + sm.delta + " vs previous" : ""}</span></div>
+      <span class="r">${trtSpark(s.map(l => l.value))}<span class="title tn">${esc(String(sm.latest.value))} ${esc(sm.unit)}</span></span></button>${hist}</li>`;
+  }).join("");
+  return `<div class="pad" style="padding-top:20px;display:flex;flex-direction:column;gap:24px">
+    <section style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px"><h1>Estimated levels</h1><div class="seg">${tf}</div></div>
+      ${ch.svg}
+      <p class="sub">Estimated from a modeled half-life; individual response varies. Not a lab value.${ch.lv.peakMg ? ` Model peak ≈ ${Math.round(ch.lv.peakMg)} mg in system${ss.error ? "" : `; at steady state the trough sits near ${ss.troughPctOfPeak}% of peak after about ${ss.weeksToSteadyState} weeks`}.` : ""}</p></section>
+    <section style="border-top:1px solid var(--ov);border-bottom:1px solid var(--ov);display:flex;flex-direction:column">
+      <div class="srow" style="border-top:0"><span class="body-lg">Ester</span><div class="seg">${esters}</div></div>
+      ${trtStep("Half-life (days)", "", "halfLifeDays", trtHL(), 0.5, 0.5, 30).replace('class="srow"', 'class="srow" style="border-top:1px solid var(--ov)"')}</section>
+    <section><div style="display:flex;align-items:center;justify-content:space-between"><h2 class="title">Lab results</h2><button class="link" data-act="tlabsheet">${ic("plus", 16)}Add lab</button></div>
+      ${types.length ? `<ul class="list" style="margin-top:6px">${labs}</ul>` : `<p class="sub" style="padding:12px 0">No lab results yet. Add one to track trends.</p>`}</section></div>`;
+}
+
+/* ---------- LOG ---------- */
+const TRT_BODY = ["M100,53 C88,54 74,58 64,64 C62,72 62,84 64,98 C66,114 70,128 74,142 C75,154 73,168 72,182 C71,190 71,194 72,198 L100,202 Z",
+  "M62,66 C54,66 47,74 46,88 C44,102 43,114 42,127 L54,130 C56,118 58,106 62,96 C64,86 65,76 62,66 Z", "M42,129 C40,141 36,154 32,168 L31,182 L40,185 C42,175 46,160 50,146 L54,131 Z",
+  "M31,182 C28,190 28,198 31,204 C34,208 39,206 40,198 L40,185 Z", "M100,196 L72,196 C68,214 66,238 68,262 L70,278 C74,286 88,286 96,280 L98,262 C100,238 100,214 100,196 Z",
+  "M70,284 C66,300 66,322 70,344 L72,360 L86,360 L88,344 C92,322 92,300 90,284 Z", "M72,358 L70,376 C69,384 74,388 84,388 L94,388 C96,382 90,372 86,358 Z"];
+function trtFigure(stats, sugg) {
+  const by = {}; stats.forEach(s => by[s.site] = s);
+  const sel = ui.trt.site;
+  const body = `<ellipse cx="100" cy="27" rx="12" ry="15" fill="var(--high)"/><path d="M93,40 L93,54 C96,57 104,57 107,54 L107,40 Z" fill="var(--high)"/>` +
+    `<g>${TRT_BODY.map(d => `<path d="${d}" fill="var(--high)"/>`).join("")}</g><g transform="translate(200,0) scale(-1,1)">${TRT_BODY.map(d => `<path d="${d}" fill="var(--high)"/>`).join("")}</g>`;
+  const dot = (site, x, y) => {
+    const s = by[site], fill = site === sugg ? "var(--primary)" : s && s.count ? "var(--on)" : "var(--high)", on = sel === site;
+    return `<g data-act="tsite" data-a="${esc(site)}" style="cursor:pointer" role="button" aria-label="${esc(site)}, last used ${trtAgo(s ? s.lastTs : null)}"><circle cx="${x}" cy="${y}" r="22" fill="transparent"/><circle cx="${x}" cy="${y}" r="12" fill="${fill}" stroke="${on ? "var(--on)" : "var(--surface)"}" stroke-width="${on ? 4 : 2}"/></g>`;
+  };
+  const front = `<g>${body}${dot("Right delt", 52, 84)}${dot("Left delt", 148, 84)}${dot("Abdomen", 100, 140)}${dot("Right quad", 82, 238)}${dot("Left quad", 118, 238)}</g>`;
+  const back = `<g transform="translate(220,0)">${body}${dot("Left glute", 82, 206)}${dot("Right glute", 118, 206)}</g>`;
+  return `<svg viewBox="0 0 420 392" style="display:block;margin:0 auto;width:100%;height:auto;max-height:190px" role="group" aria-label="Injection site map, front and back">${front}${back}</svg>`;
+}
+function trtLog() {
+  const now = Date.now(), reg = TRT.getRegimen(), stats = TRT.siteStats(now), sugg = TRT.suggestSite(now), by = {};
+  stats.forEach(s => by[s.site] = s);
+  const sel = ui.trt.site || sugg, ss = by[sel];
+  const status = sel ? `${sel} · ${ss && ss.lastTs !== null ? trtAgo(ss.lastTs, now) : "never used"}${sel === sugg ? " (longest rested)" : ""}` : "";
+  const rows = reg.sites.map(s => { const st = by[s]; return `<button class="srr ${s === sugg ? "accent" : ""}" data-act="tsite" data-a="${esc(s)}"><span>${esc(s)}</span><span class="tn ${s === sugg ? "" : "sub"}">${st && st.lastTs !== null ? trtAgo(st.lastTs, now) : "never"}</span></button>`; }).join("");
+  const flt = [["all", "All"], ["glute", "Glutes"], ["quad", "Quads"], ["delt", "Delts"], ["abdomen", "Abdomen"]].map(([k, l]) => `<button class="pill ${ui.trt.filter === k ? "on" : ""}" data-act="tfilter" data-a="${k}">${l}</button>`).join("");
+  const list = TRT.listInjections().filter(i => ui.trt.filter === "all" || trtCat(i.site) === ui.trt.filter);
+  const items = list.map(i => `<li><button class="row" style="align-items:flex-start;padding:14px 0" data-act="tedit" data-a="${i.id}"><div class="l"><span class="title tn">${fmtNum(i.mg)} mg${i.ml !== null ? " · " + Number(i.ml).toFixed(2) + " mL" : ""}</span><span class="sub">${esc(i.site || "No site")}${i.note ? " · " + esc(i.note) : ""}</span></div><span class="sub tn" style="flex-shrink:0">${esc(trtDateTime(i.ts))}</span></button></li>`).join("");
+  return `<div style="display:flex;justify-content:flex-end;padding:0 20px"><button class="link" data-act="tlog">${ic("plus", 16)}Log injection</button></div>
+    <div class="pad" style="padding-top:8px;display:flex;flex-direction:column;gap:18px">
+      <section style="display:flex;flex-direction:column;gap:12px"><div style="display:flex;align-items:baseline;justify-content:space-between;gap:8px"><h1>Injection log</h1></div>
+        <p class="sm accent tn" style="min-height:16px">${esc(status)}</p>
+        <div class="figrow">${trtFigure(stats, sugg)}<div class="srl">${rows}</div></div></section>
+      <div class="pills">${flt}</div>
+      ${items ? `<ul class="list">${items}</ul>` : `<p class="sub" style="padding:16px 0">${TRT.listInjections().length ? "No injections at that site." : "No injections logged yet."}</p>`}
+      <section style="display:flex;flex-direction:column;gap:4px;padding-top:8px">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="trtexport">${ic("download", 16)}Export</button><button class="btn ghost" data-act="trtimport">${ic("upload", 16)}Import</button></div>
+        <button class="link" style="align-self:center;margin-top:8px" data-act="trtreset">Clear TRT data</button>
+        <input type="file" id="trt-import" accept=".json" data-chg="trtimport" hidden>
+        ${trtNote("Stored on this device only. A personal log, not medical advice.")}</section></div>`;
+}
+
+/* ---------- SHEETS ---------- */
+function trtSheet() {
+  const reg = TRT.getRegimen(), s = ui.sheet, t = ui.trt;
+  if (s === "t_inj") {
+    const ex = t.injId ? TRT.listInjections().find(i => i.id === t.injId) : null, d = TRT.currentDose();
+    const mg = ex ? ex.mg : d.error ? "" : d.mgPerInjection, site = ex ? ex.site : TRT.suggestSite(), ts = ex ? ex.ts : Date.now();
+    const sites = reg.sites.slice(); if (!sites.includes("Abdomen")) sites.push("Abdomen"); if (site && !sites.includes(site)) sites.push(site);
+    return `<h2 class="title" style="margin-bottom:12px">${ex ? "Edit injection" : "Log injection"}</h2>
+      <div class="field"><label class="lbl" for="tj-mg">Dose (mg)</label><input id="tj-mg" type="number" inputmode="decimal" step="any" value="${esc(String(mg))}"></div>
+      <div class="field"><label class="lbl" for="tj-site">Site</label><select id="tj-site">${sites.map(x => `<option ${x === site ? "selected" : ""}>${esc(x)}</option>`).join("")}</select></div>
+      <div class="field"><label class="lbl" for="tj-ts">Date and time</label><input id="tj-ts" type="datetime-local" value="${trtDT(ts)}"></div>
+      <div class="field"><label class="lbl" for="tj-note">Note (optional)</label><input id="tj-note" value="${esc(ex ? ex.note : "")}" placeholder="Needle gauge, soreness…" autocomplete="off"></div>
+      <button class="btn primary" style="margin-bottom:10px" data-act="tsaveinj">${ex ? "Save changes" : "Save injection"}</button>
+      ${ex ? `<button class="btn danger" data-act="tdelinj">${ic("trash", 16)} Delete injection</button>` : ""}`;
+  }
+  if (s === "t_sched") {
+    const chips = TRT_DOW.map((n, i) => `<button class="pill ${t.schedDays.includes(i) ? "on" : ""}" data-act="tschedday" data-a="${i}">${n}</button>`).join("");
+    return `<h2 class="title" style="margin-bottom:12px">Injection schedule</h2>
+      <div class="field"><span class="lbl">Days</span><div class="pills" style="flex-wrap:wrap">${chips}</div></div>
+      <div class="field"><label class="lbl" for="ts-time">Time</label><input id="ts-time" type="time" value="${esc(t.schedTime)}"></div>
+      <button class="btn primary" data-act="tsavesched">Save schedule</button>`;
+  }
+  return `<h2 class="title" style="margin-bottom:12px">Add lab result</h2>
+    <div class="field"><label class="lbl" for="tl-type">Test</label><select id="tl-type">${Object.keys(TRT.LAB_TYPES).map(k => `<option value="${k}">${esc(TRT.LAB_TYPES[k].label)} (${esc(TRT.LAB_TYPES[k].unit)})</option>`).join("")}</select></div>
+    <div class="field"><label class="lbl" for="tl-val">Value</label><input id="tl-val" type="number" inputmode="decimal" step="any"></div>
+    <div class="field"><label class="lbl" for="tl-date">Date</label><input id="tl-date" type="date" value="${trtD(Date.now())}"></div>
+    <div class="field"><label class="lbl" for="tl-note">Note (optional)</label><input id="tl-note" placeholder="Trough, fasted…" autocomplete="off"></div>
+    <button class="btn primary" data-act="tsavelab">Save</button>`;
+}
+function trtFlash(id) { const b = document.getElementById(id); if (b) { b.style.opacity = ".5"; setTimeout(() => b.style.opacity = "", 400); } }
+
+/* ---------- handlers ---------- */
+Object.assign(ACT, {
+  trt() { ui.tab = "TRT"; ui.detailEx = null; ui.sheet = null; render(); window.scrollTo(0, 0); },
+  ttab(t) { ui.trt.tab = t; ui.sheet = null; render(); window.scrollTo(0, 0); },
+  tstep(a) {
+    const [k, s, mn, mx] = a.split(":"), reg = TRT.getRegimen();
+    const cur = k === "halfLifeDays" ? trtHL() : +reg[k];
+    TRT.setRegimen({ [k]: Math.min(+mx, Math.max(+mn, Math.round((cur + +s) * 100) / 100)) }); render();
+  },
+  tcfgv(a) { const i = a.indexOf(":"), k = a.slice(0, i), v = a.slice(i + 1); TRT.setRegimen({ [k]: k === "syringe" ? v : parseFloat(v) }); render(); },
+  tester(k) { TRT.setRegimen({ ester: k, halfLifeDays: null, absorptionHalfLifeDays: null }); render(); },
+  tweeks(n) { ui.trt.weeks = +n; render(); },
+  tsite(name) { ui.trt.site = name; render(); },
+  tfilter(k) { ui.trt.filter = k; render(); },
+  tlog() { ui.trt.injId = null; ui.sheet = "t_inj"; render(); },
+  tedit(id) { ui.trt.injId = id; ui.sheet = "t_inj"; render(); },
+  tsaveinj() {
+    const mg = parseFloat(document.getElementById("tj-mg").value), ts = Date.parse(document.getElementById("tj-ts").value);
+    if (!(mg > 0) || !isFinite(ts)) { trtFlash("tj-mg"); return; }
+    const site = document.getElementById("tj-site").value, note = document.getElementById("tj-note").value.trim();
+    const ml = Math.round(mg / TRT.getRegimen().concentration * 100) / 100;
+    if (ui.trt.injId) TRT.updateInjection(ui.trt.injId, { mg, ml, ts, site, note }); else TRT.logInjection({ mg, ml, ts, site, note });
+    ui.trt.site = null; ui.sheet = null; render();
+  },
+  tdelinj() { if (!confirm("Delete this injection?")) return; TRT.deleteInjection(ui.trt.injId); ui.sheet = null; render(); },
+  schedsheet() { const r = TRT.getRegimen(); ui.trt.schedDays = r.days.slice(); ui.trt.schedTime = r.time; ui.sheet = "t_sched"; render(); },
+  tschedday(i) { const a = ui.trt.schedDays, n = +i, k = a.indexOf(n); if (k >= 0) a.splice(k, 1); else a.push(n); a.sort(); render(); },
+  tsavesched() { if (!ui.trt.schedDays.length || !/^\d{1,2}:\d{2}$/.test(ui.trt.schedTime)) return; TRT.setRegimen({ days: ui.trt.schedDays.slice(), time: ui.trt.schedTime }); ui.sheet = null; render(); },
+  tlabsheet() { ui.sheet = "t_lab"; render(); },
+  tsavelab() {
+    const v = parseFloat(document.getElementById("tl-val").value), m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(document.getElementById("tl-date").value);
+    if (!isFinite(v) || !m) { trtFlash("tl-val"); return; }
+    const type = document.getElementById("tl-type").value;
+    TRT.addLab({ type, value: v, date: new Date(+m[1], +m[2] - 1, +m[3], 12).getTime(), note: document.getElementById("tl-note").value.trim() });
+    ui.trt.labOpen = type; ui.sheet = null; render();
+  },
+  tlabopen(k) { ui.trt.labOpen = ui.trt.labOpen === k ? null : k; render(); },
+  tlabdel(id) { if (confirm("Delete this lab result?")) { TRT.deleteLab(id); render(); } },
+  trtexport() {
+    const blob = new Blob([JSON.stringify(TRT.exportState(), null, 1)], { type: "application/json" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "trt-data-" + trtD(Date.now()) + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  },
+  trtimport() { document.getElementById("trt-import").click(); },
+  trtreset() { if (confirm("Delete all TRT data on this device (regimen, injections and labs)? This cannot be undone.")) { TRT.reset(); ui.trt.site = null; render(); } },
+});
+Object.assign(CHG, {
+  tcfg(v, el) {
+    const n = parseFloat(v);
+    if (isFinite(n)) TRT.setRegimen({ [el.dataset.k]: Math.min(+el.dataset.max, Math.max(+el.dataset.min, n)) });
+    render();
+  },
+  trtimport(v, el) {
+    const f = el.files && el.files[0]; if (!f) return;
+    const rd = new FileReader();
+    rd.onload = () => { try { const r = TRT.importState(JSON.parse(rd.result), { merge: true }); alert("Imported. You now have " + r.injections + " injections and " + r.labs + " lab results."); } catch (e) { alert("That file could not be read as TRT data."); } el.value = ""; render(); };
+    rd.readAsText(f);
+  },
+});
+document.addEventListener("input", e => { if (e.target.id === "ts-time") ui.trt.schedTime = e.target.value; });
+
+
+load();
+if (!settings.increment) settings.increment = "2.5";
+if (!settings.rest) settings.rest = "90";
+render();
+if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
+
+</script>
+</body>
+</html>

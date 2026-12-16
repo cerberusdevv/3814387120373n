@@ -1,0 +1,384 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Log — Setbook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#B8371D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4E2DD',
+        'light-on-primary-container': '#7A1E0C',
+        'light-secondary': '#5C564E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7E2D8',
+        'light-on-secondary-container': '#2B2723',
+        'light-surface': '#F4F1EA',
+        'light-surface-dim': '#E8E3D9',
+        'light-surface-bright': '#FAF8F4',
+        'light-surface-container-lowest': '#FAF8F4',
+        'light-surface-container-low': '#EDE9E0',
+        'light-surface-container': '#E5E0D5',
+        'light-surface-container-high': '#DDD7CC',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#666158',
+        'light-outline': '#8B857B',
+        'light-outline-variant': '#DDD7CC',
+        'light-error': '#B3261E',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#265C3B',
+        'light-on-success': '#FFFFFF',
+        'dark-primary': '#E05A3F',
+        'dark-on-primary': '#2B0802',
+        'dark-primary-container': '#541A0E',
+        'dark-on-primary-container': '#FFDAD2',
+        'dark-secondary': '#C4BEB4',
+        'dark-on-secondary': '#2B2723',
+        'dark-secondary-container': '#34302B',
+        'dark-on-secondary-container': '#EAE5DC',
+        'dark-surface': '#1B1917',
+        'dark-surface-dim': '#151311',
+        'dark-surface-bright': '#2E2B27',
+        'dark-surface-container-lowest': '#151311',
+        'dark-surface-container-low': '#22201D',
+        'dark-surface-container': '#2A2724',
+        'dark-surface-container-high': '#332F2B',
+        'dark-on-surface': '#F2EFE9',
+        'dark-on-surface-variant': '#A8A298',
+        'dark-outline': '#7D776E',
+        'dark-outline-variant': '#34302C',
+        'dark-error': '#F2B8B5',
+        'dark-on-error': '#601410',
+        'dark-success': '#7BC496',
+        'dark-on-success': '#0B2917',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-surface-dim dark:bg-dark-surface-dim font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Session Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex flex-col gap-gutter-xs">
+        <div class="flex items-center gap-gutter-sm">
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Push A</h1>
+          <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">24:10</span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" id="toggle-rest-day" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface underline decoration-light-outline-variant dark:decoration-dark-outline-variant underline-offset-4" data-design-text-token="label-sm">
+            Preview rest day
+          </button>
+          <span class="text-light-outline-variant dark:text-dark-outline-variant" aria-hidden="true">·</span>
+          <span id="rest-timer-pill" class="inline-flex items-center gap-gutter-xs font-label text-label-sm tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">
+            <i data-lucide="clock" class="w-3.5 h-3.5" stroke-width="1.5" aria-hidden="true"></i>
+            <span id="rest-timer-text">Rest 1:15</span>
+          </span>
+        </div>
+      </div>
+
+      <button type="button" id="finish-btn" class="font-label text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 py-gutter-xs px-gutter-sm" data-design-text-token="label-lg">
+        Finish
+      </button>
+    </header>
+
+    <!-- Active Workout View -->
+    <main id="active-workout-view" class="flex-1 flex flex-col justify-between px-page-margin pt-gutter-lg gap-gutter-xl">
+
+      <!-- Exercise Selector & Logged Sets -->
+      <section class="flex flex-col gap-gutter-md">
+        <!-- Exercise Switcher Strip -->
+        <div class="flex items-center gap-gutter-sm overflow-x-auto pb-gutter-xs" role="tablist" aria-label="Today&#39;s exercises">
+          <button type="button" role="tab" aria-selected="true" class="shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md" data-design-text-token="label-md">
+            Bench Press
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="shrink-0 px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md" data-design-text-token="label-md">
+            Overhead Press
+          </button>
+          <button type="button" role="tab" aria-selected="false" class="shrink-0 px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md" data-design-text-token="label-md">
+            Weighted Dip
+          </button>
+        </div>
+
+        <!-- Current Exercise Title & Note -->
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Barbell Bench Press</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Paused on chest, elbows 45° · 2 of 4 sets
+          </p>
+        </div>
+
+        <!-- Today's Logged Sets (Editorial hairline list) -->
+        <ul id="logged-sets-list" data-component-id="list-single" data-component-type="list" data-component-variant="single-line" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant border-y border-light-outline-variant dark:border-dark-outline-variant">
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex items-baseline gap-gutter-md">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">Set 1</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">185 lb × 8</span>
+            </div>
+            <i data-lucide="check" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+          </li>
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex items-baseline gap-gutter-md">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">Set 2</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">185 lb × 8</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+              PR
+            </span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Thumb-Zone Set Entry -->
+      <section class="flex flex-col gap-gutter-md pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <!-- Previous session reference right above entry -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <p class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Last time: 185 × 8, 8, 7
+          </p>
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">Set 3</span>
+        </div>
+
+        <!-- Weight & Reps Steppers Side-by-Side -->
+        <div class="grid grid-cols-2 gap-gutter-md">
+          <!-- Weight Stepper -->
+          <div role="group" aria-labelledby="weight-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="flex flex-col gap-gutter-xs">
+            <span id="weight-label" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Weight (lb)</span>
+            <div class="flex items-center justify-between gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <button type="button" id="weight-dec" aria-label="Decrease weight" class="inline-flex items-center justify-center w-10 h-11 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-bright active:scale-[0.96] transition-colors duration-state-change ease-state-change">
+                <i data-lucide="minus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+              </button>
+              <input id="weight-input" type="number" inputmode="decimal" min="0" max="1000" step="2.5" value="185" aria-label="Weight (lb)" class="w-16 text-center bg-transparent border-0 p-0 font-display text-display-lg-mobile tabular-nums text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+              <button type="button" id="weight-inc" aria-label="Increase weight" class="inline-flex items-center justify-center w-10 h-11 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-bright active:scale-[0.96] transition-colors duration-state-change ease-state-change">
+                <i data-lucide="plus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Reps Stepper -->
+          <div role="group" aria-labelledby="reps-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="flex flex-col gap-gutter-xs">
+            <span id="reps-label" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Reps</span>
+            <div class="flex items-center justify-between gap-gutter-xs p-gutter-xs rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <button type="button" id="reps-dec" aria-label="Decrease reps" class="inline-flex items-center justify-center w-10 h-11 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-bright active:scale-[0.96] transition-colors duration-state-change ease-state-change">
+                <i data-lucide="minus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+              </button>
+              <input id="reps-input" type="number" inputmode="numeric" min="1" max="100" step="1" value="8" aria-label="Reps" class="w-14 text-center bg-transparent border-0 p-0 font-display text-display-lg-mobile tabular-nums text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+              <button type="button" id="reps-inc" aria-label="Increase reps" class="inline-flex items-center justify-center w-10 h-11 rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-bright active:scale-[0.96] transition-colors duration-state-change ease-state-change">
+                <i data-lucide="plus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- One-Tap Repeat & Primary Log Set -->
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-with-icon -->
+          <button id="repeat-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-md py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+            <i data-lucide="rotate-ccw" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Repeat 185 × 8</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button id="log-set-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center min-h-[52px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90 active:scale-[0.98] transition-colors duration-state-change ease-state-change">
+            <span id="log-set-label" class="font-label text-label-lg tabular-nums" data-design-text-token="label-lg">Log set 3 · 185 × 8</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Pleasant Rest-Day State (toggled via Preview rest day) -->
+    <main id="rest-day-view" hidden class="flex-1 flex flex-col justify-between px-page-margin pt-gutter-xl pb-gutter-lg">
+      <div class="flex flex-col gap-gutter-md pt-gutter-xl">
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sunday, Dec 14</span>
+        <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Rest day</h2>
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+          Nothing scheduled today. Muscles rebuild between sessions—take a walk, eat well, and come back fresh tomorrow.
+        </p>
+      </div>
+
+      <div class="flex flex-col gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant pt-gutter-lg">
+        <div class="flex items-baseline justify-between">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Next up</span>
+          <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Pull B · Mon</span>
+        </div>
+        <button type="button" id="start-anyway-btn" class="w-full inline-flex items-center justify-center min-h-[48px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Back to Push A</span>
+        </button>
+      </div>
+    </main>
+
+    <!-- Bottom Tab Bar (4 items in thumb zone) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-bright dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="WorkoutLog.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+            <i data-lucide="pen-line" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+          </a>
+        </li>
+        <li>
+          <a href="../progress/Progress.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="trending-up" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+          </a>
+        </li>
+        <li>
+          <a href="../body/Body.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="scale" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Body</span>
+          </a>
+        </li>
+        <li>
+          <a href="../more/More.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const weightInput = document.getElementById('weight-input');
+      const repsInput = document.getElementById('reps-input');
+      const logSetLabel = document.getElementById('log-set-label');
+      const setsList = document.getElementById('logged-sets-list');
+      let setCount = 2;
+
+      function syncButtonLabel() {
+        logSetLabel.textContent = `Log set ${setCount + 1} · ${weightInput.value} × ${repsInput.value}`;
+      }
+
+      document.getElementById('weight-dec').addEventListener('click', () => {
+        weightInput.value = Math.max(0, parseFloat(weightInput.value || 0) - 2.5);
+        syncButtonLabel();
+      });
+      document.getElementById('weight-inc').addEventListener('click', () => {
+        weightInput.value = parseFloat(weightInput.value || 0) + 2.5;
+        syncButtonLabel();
+      });
+      document.getElementById('reps-dec').addEventListener('click', () => {
+        repsInput.value = Math.max(1, parseInt(repsInput.value || 1, 10) - 1);
+        syncButtonLabel();
+      });
+      document.getElementById('reps-inc').addEventListener('click', () => {
+        repsInput.value = parseInt(repsInput.value || 1, 10) + 1;
+        syncButtonLabel();
+      });
+
+      function appendSet(w, r) {
+        setCount += 1;
+        const li = document.createElement('li');
+        li.className = 'flex items-center justify-between py-gutter-md';
+        li.innerHTML = `
+          <div class="flex items-baseline gap-gutter-md">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-md">Set ${setCount}</span>
+            <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface tabular-nums" data-design-text-token="title-md">${w} lb × ${r}</span>
+          </div>
+          <i data-lucide="check" class="w-4 h-4 text-light-on-surface-variant dark:text-dark-on-surface-variant" stroke-width="1.5" aria-hidden="true"></i>
+        `;
+        setsList.appendChild(li);
+        lucide.createIcons();
+        syncButtonLabel();
+        document.getElementById('rest-timer-text').textContent = 'Rest 1:30';
+      }
+
+      document.getElementById('log-set-btn').addEventListener('click', () => {
+        appendSet(weightInput.value, repsInput.value);
+      });
+
+      document.getElementById('repeat-btn').addEventListener('click', () => {
+        appendSet(185, 8);
+      });
+
+      const activeView = document.getElementById('active-workout-view');
+      const restView = document.getElementById('rest-day-view');
+      const toggleBtn = document.getElementById('toggle-rest-day');
+      const backBtn = document.getElementById('start-anyway-btn');
+
+      toggleBtn.addEventListener('click', () => {
+        const isRest = !restView.hidden;
+        restView.hidden = isRest;
+        activeView.hidden = !isRest;
+        toggleBtn.textContent = isRest ? 'Preview rest day' : 'Back to session';
+      });
+
+      backBtn.addEventListener('click', () => {
+        restView.hidden = true;
+        activeView.hidden = false;
+        toggleBtn.textContent = 'Preview rest day';
+      });
+    });
+  </script>
+
+
+</body></html>

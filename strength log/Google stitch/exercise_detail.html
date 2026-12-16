@@ -1,0 +1,266 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Exercise Detail — Setbook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#B8371D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4E2DD',
+        'light-on-primary-container': '#7A1E0C',
+        'light-secondary': '#5C564E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7E2D8',
+        'light-on-secondary-container': '#2B2723',
+        'light-surface': '#F4F1EA',
+        'light-surface-dim': '#E8E3D9',
+        'light-surface-bright': '#FAF8F4',
+        'light-surface-container-lowest': '#FAF8F4',
+        'light-surface-container-low': '#EDE9E0',
+        'light-surface-container': '#E5E0D5',
+        'light-surface-container-high': '#DDD7CC',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#666158',
+        'light-outline': '#8B857B',
+        'light-outline-variant': '#DDD7CC',
+        'light-error': '#B3261E',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#265C3B',
+        'light-on-success': '#FFFFFF',
+        'dark-primary': '#E05A3F',
+        'dark-on-primary': '#2B0802',
+        'dark-primary-container': '#541A0E',
+        'dark-on-primary-container': '#FFDAD2',
+        'dark-secondary': '#C4BEB4',
+        'dark-on-secondary': '#2B2723',
+        'dark-secondary-container': '#34302B',
+        'dark-on-secondary-container': '#EAE5DC',
+        'dark-surface': '#1B1917',
+        'dark-surface-dim': '#151311',
+        'dark-surface-bright': '#2E2B27',
+        'dark-surface-container-lowest': '#151311',
+        'dark-surface-container-low': '#22201D',
+        'dark-surface-container': '#2A2724',
+        'dark-surface-container-high': '#332F2B',
+        'dark-on-surface': '#F2EFE9',
+        'dark-on-surface-variant': '#A8A298',
+        'dark-outline': '#7D776E',
+        'dark-outline-variant': '#34302C',
+        'dark-error': '#F2B8B5',
+        'dark-on-error': '#601410',
+        'dark-success': '#7BC496',
+        'dark-on-success': '#0B2917',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-surface-dim dark:bg-dark-surface-dim font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Detail Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <a href="../progress/Progress.html" aria-label="Back to Progress" class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:opacity-80 py-gutter-xs">
+        <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">Progress</span>
+      </a>
+      <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Barbell · Push</span>
+    </header>
+
+    <main class="flex-1 flex flex-col px-page-margin pt-gutter-lg gap-gutter-xl">
+
+      <!-- Exercise Title & Hero Metric -->
+      <section class="flex flex-col gap-gutter-md">
+        <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Barbell Bench Press</h1>
+
+        <div class="flex items-center justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-display text-display-lg-mobile tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="display-lg-mobile">185 lb × 8</span>
+            <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Est. 1RM 234 lb · +10 lb in 12 wks</span>
+          </div>
+
+          <!-- Segmented Timeframe Tabs -->
+          <div data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+            <div role="tablist" aria-label="Timeframe" class="inline-flex items-center gap-gutter-xs p-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low">
+              <button role="tab" aria-selected="false" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">1M</button>
+              <button role="tab" aria-selected="true" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-label text-label-sm" data-design-text-token="label-sm">3M</button>
+              <button role="tab" aria-selected="false" class="px-gutter-sm py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">1Y</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Minimal Direct-Labeled SVG Progress Graph (no gridlines, no legend) -->
+        <div class="pt-gutter-sm">
+          <svg viewBox="0 0 350 150" class="w-full h-36 overflow-visible" role="img" aria-label="Estimated 1RM trend from 218 lb to 234 lb over 3 months">
+            <!-- Subtle area fill -->
+            <path d="M 10 112 L 58 106 L 106 98 L 154 102 L 202 82 L 250 74 L 298 54 L 320 44 L 320 132 L 10 132 Z" class="fill-light-primary-container/50 dark:fill-dark-primary-container/30"></path>
+            <!-- Trend line -->
+            <path d="M 10 112 L 58 106 L 106 98 L 154 102 L 202 82 L 250 74 L 298 54 L 320 44" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="stroke-light-primary dark:stroke-dark-primary"></path>
+            <!-- Direct-labeled start & end values -->
+            <circle cx="10" cy="112" r="3" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant"></circle>
+            <text x="10" y="100" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[12px] font-medium tabular-nums">218</text>
+
+            <circle cx="320" cy="44" r="4" class="fill-light-primary dark:fill-dark-primary"></circle>
+            <text x="320" y="30" text-anchor="middle" class="fill-light-primary dark:fill-dark-primary text-[13px] font-semibold tabular-nums">234 lb</text>
+
+            <!-- Quiet baseline dates -->
+            <text x="10" y="146" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[11px] tabular-nums">Sep 15</text>
+            <text x="320" y="146" text-anchor="end" class="fill-light-on-surface-variant dark:fill-dark-on-surface-variant text-[11px] tabular-nums">Today</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Asymmetric 2-Column Summary Strip -->
+      <section class="grid grid-cols-2 border-y border-light-outline-variant dark:border-dark-outline-variant py-gutter-md">
+        <div class="flex flex-col gap-gutter-xs pr-gutter-md border-r border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Heaviest set</span>
+          <span class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">205 lb × 4</span>
+        </div>
+        <div class="flex flex-col gap-gutter-xs pl-gutter-md">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Last session volume</span>
+          <span class="font-headline text-headline-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">4,440 lb</span>
+        </div>
+      </section>
+
+      <!-- Session History List -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Session history</h2>
+
+        <ul data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">185 × 8, 8, 8</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Dec 14 · Push A</span>
+            </div>
+            <span class="inline-flex items-center gap-gutter-xs font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">
+              <span class="w-1.5 h-1.5 rounded-full bg-light-primary dark:bg-dark-primary" aria-hidden="true"></span>
+              PR
+            </span>
+          </li>
+
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">185 × 8, 8, 7</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Dec 10 · Push A</span>
+            </div>
+          </li>
+
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">180 × 8, 8, 8</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Dec 6 · Push A</span>
+            </div>
+          </li>
+
+          <li class="flex items-center justify-between py-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-body text-body-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">180 × 7, 7, 6</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Dec 2 · Push A</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar (4 items in thumb zone) -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-bright dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../workout-log/WorkoutLog.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="pen-line" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+          </a>
+        </li>
+        <li>
+          <a href="../progress/Progress.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+            <i data-lucide="trending-up" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Progress</span>
+          </a>
+        </li>
+        <li>
+          <a href="../body/Body.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="scale" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Body</span>
+          </a>
+        </li>
+        <li>
+          <a href="../more/More.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="sliders-horizontal" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => lucide.createIcons());
+  </script>
+
+
+</body></html>

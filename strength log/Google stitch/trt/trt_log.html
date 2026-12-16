@@ -1,0 +1,360 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TRT — Log — Setbook</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#B8371D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#F4E2DD',
+        'light-on-primary-container': '#7A1E0C',
+        'light-secondary': '#5C564E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E7E2D8',
+        'light-on-secondary-container': '#2B2723',
+        'light-surface': '#F4F1EA',
+        'light-surface-dim': '#E8E3D9',
+        'light-surface-bright': '#FAF8F4',
+        'light-surface-container-lowest': '#FAF8F4',
+        'light-surface-container-low': '#EDE9E0',
+        'light-surface-container': '#E5E0D5',
+        'light-surface-container-high': '#DDD7CC',
+        'light-on-surface': '#1C1A17',
+        'light-on-surface-variant': '#666158',
+        'light-outline': '#8B857B',
+        'light-outline-variant': '#DDD7CC',
+        'light-error': '#B3261E',
+        'light-on-error': '#FFFFFF',
+        'light-success': '#265C3B',
+        'light-on-success': '#FFFFFF',
+        'dark-primary': '#E05A3F',
+        'dark-on-primary': '#2B0802',
+        'dark-primary-container': '#541A0E',
+        'dark-on-primary-container': '#FFDAD2',
+        'dark-secondary': '#C4BEB4',
+        'dark-on-secondary': '#2B2723',
+        'dark-secondary-container': '#34302B',
+        'dark-on-secondary-container': '#EAE5DC',
+        'dark-surface': '#1B1917',
+        'dark-surface-dim': '#151311',
+        'dark-surface-bright': '#2E2B27',
+        'dark-surface-container-lowest': '#151311',
+        'dark-surface-container-low': '#22201D',
+        'dark-surface-container': '#2A2724',
+        'dark-surface-container-high': '#332F2B',
+        'dark-on-surface': '#F2EFE9',
+        'dark-on-surface-variant': '#A8A298',
+        'dark-outline': '#7D776E',
+        'dark-outline-variant': '#34302C',
+        'dark-error': '#F2B8B5',
+        'dark-on-error': '#601410',
+        'dark-success': '#7BC496',
+        'dark-on-success': '#0B2917',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '32px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Instrument Sans"', 'sans-serif'],
+        'headline': ['"Instrument Sans"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '48px', letterSpacing: '-1.2px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.8px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    [hidden] { display: none !important; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="bg-light-surface-dim dark:bg-dark-surface-dim font-body antialiased">
+  <div class="min-h-[884px] max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface flex flex-col pb-24 relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Contextual Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <a href="../more/More.html" aria-label="Back to More" class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface hover:opacity-80 py-gutter-xs">
+        <i data-lucide="arrow-left" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+        <span class="font-label text-label-lg" data-design-text-token="label-lg">More</span>
+      </a>
+      <button type="button" id="open-sheet-btn" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-light-primary dark:text-dark-primary hover:opacity-80 py-gutter-xs" data-design-text-token="label-lg">
+        <i data-lucide="plus" class="w-4 h-4" stroke-width="1.5" aria-hidden="true"></i>
+        <span>Log injection</span>
+      </button>
+    </header>
+
+    <main class="flex-1 flex flex-col px-page-margin pt-gutter-lg gap-gutter-lg">
+
+      <!-- Body-Site Picker (Front / Back Silhouette + Rested Longest) -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-baseline justify-between">
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Injection log</h1>
+          <span id="site-status" class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Left glute · 7d (longest)</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-md items-center py-gutter-sm border-y border-light-outline-variant dark:border-dark-outline-variant">
+          <!-- Clean Front & Back Silhouette SVG -->
+          <svg viewBox="0 0 180 136" class="w-full h-32" role="img" aria-label="Injection site rotation map">
+            <!-- Front figure (left) -->
+            <circle cx="46" cy="14" r="9" fill="none" stroke-width="1.5" class="stroke-light-outline dark:stroke-dark-outline"></circle>
+            <path d="M 32 28 Q 46 25 60 28 L 62 72 L 56 72 L 54 126 L 48 126 L 46 84 L 44 126 L 38 126 L 36 72 L 30 72 Z" fill="none" stroke-width="1.5" stroke-linejoin="round" class="stroke-light-outline dark:stroke-dark-outline"></path>
+            <!-- Tappable Front Zones: Delts, Abdomen, Quads -->
+            <circle cx="30" cy="36" r="5" data-site="Left delt (11d)" class="site-dot cursor-pointer fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></circle>
+            <circle cx="62" cy="36" r="5" data-site="Right delt (14d)" class="site-dot cursor-pointer fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></circle>
+            <circle cx="46" cy="56" r="5" data-site="Abdomen (18d)" class="site-dot cursor-pointer fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></circle>
+            <circle cx="38" cy="92" r="5" data-site="Left quad (9d)" class="site-dot cursor-pointer fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></circle>
+            <circle cx="54" cy="92" r="5" data-site="Right quad (10d)" class="site-dot cursor-pointer fill-light-surface-container-high dark:fill-dark-surface-container-high stroke-light-outline dark:stroke-dark-outline" stroke-width="1"></circle>
+
+            <!-- Back figure (right) -->
+            <circle cx="130" cy="14" r="9" fill="none" stroke-width="1.5" class="stroke-light-outline dark:stroke-dark-outline"></circle>
+            <path d="M 116 28 Q 130 25 144 28 L 146 72 L 140 72 L 138 126 L 132 126 L 130 84 L 128 126 L 122 126 L 120 72 L 114 72 Z" fill="none" stroke-width="1.5" stroke-linejoin="round" class="stroke-light-outline dark:stroke-dark-outline"></path>
+            <!-- Tappable Back Zones: Glutes (Left glute highlighted as rested longest) -->
+            <circle cx="122" cy="70" r="6" data-site="Left glute (7d · longest)" class="site-dot cursor-pointer fill-light-primary dark:fill-dark-primary"></circle>
+            <circle cx="138" cy="70" r="5" data-site="Right glute (4d)" class="site-dot cursor-pointer fill-light-on-surface dark:fill-dark-on-surface"></circle>
+          </svg>
+
+          <!-- Site Rest Summary List -->
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Left glute</span>
+              <span class="font-body text-body-md tabular-nums text-light-primary dark:text-dark-primary" data-design-text-token="body-md">7d ago</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Right glute</span>
+              <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">4d ago</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Quads</span>
+              <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">9d ago</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">Delts</span>
+              <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">11d ago</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Site Filter Pills -->
+      <section class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs" role="tablist" aria-label="Filter by site">
+        <button type="button" data-filter="all" role="tab" aria-selected="true" class="filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm" data-design-text-token="label-sm">All</button>
+        <button type="button" data-filter="glute" role="tab" aria-selected="false" class="filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Glutes</button>
+        <button type="button" data-filter="quad" role="tab" aria-selected="false" class="filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Quads</button>
+        <button type="button" data-filter="delt" role="tab" aria-selected="false" class="filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Delts</button>
+        <button type="button" data-filter="abdomen" role="tab" aria-selected="false" class="filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Abdomen</button>
+      </section>
+
+      <!-- Hairline Injection List -->
+      <section class="flex flex-col">
+        <ul id="injection-list" data-component-id="list-two-line" data-component-type="list" data-component-variant="two-line" class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <li data-site-cat="glute" class="flex items-start justify-between py-gutter-md gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">75 mg · 0.38 mL</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Right glute · Smooth, 27G 1/2&#34;</span>
+            </div>
+            <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="body-md">Dec 9, 8:05 AM</span>
+          </li>
+
+          <li data-site-cat="glute" class="flex items-start justify-between py-gutter-md gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">75 mg · 0.38 mL</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Left glute</span>
+            </div>
+            <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="body-md">Dec 6, 8:00 AM</span>
+          </li>
+
+          <li data-site-cat="quad" class="flex items-start justify-between py-gutter-md gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">75 mg · 0.38 mL</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Left quad · Slight PIP</span>
+            </div>
+            <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="body-md">Dec 2, 7:55 AM</span>
+          </li>
+
+          <li data-site-cat="delt" class="flex items-start justify-between py-gutter-md gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-title text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">75 mg · 0.38 mL</span>
+              <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Left delt</span>
+            </div>
+            <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="body-md">Nov 29, 8:10 AM</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- Bottom Sheet Overlay for Logging Injection -->
+    <div id="log-sheet-backdrop" hidden class="fixed inset-0 z-40 bg-light-on-surface/40 dark:bg-dark-surface-dim/70 flex items-end justify-center">
+      <div role="dialog" aria-modal="true" aria-labelledby="sheet-title" class="w-full max-w-[390px] bg-light-surface dark:bg-dark-surface-container-low rounded-t-xl border-t border-light-outline-variant dark:border-dark-outline-variant p-page-margin flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 id="sheet-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Log injection</h2>
+          <button type="button" id="close-sheet-btn" aria-label="Close" class="p-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="x" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-md border-y border-light-outline-variant dark:border-dark-outline-variant py-gutter-md">
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Dose</span>
+            <span class="font-title text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">75 mg · 0.38 mL</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Site</span>
+            <select id="sheet-site" aria-label="Injection site" class="bg-transparent border-0 p-0 text-right font-title text-title-md text-light-on-surface dark:text-dark-on-surface focus:ring-0">
+              <option value="Left glute">Left glute</option>
+              <option value="Right glute">Right glute</option>
+              <option value="Left quad">Left quad</option>
+              <option value="Right quad">Right quad</option>
+              <option value="Left delt">Left delt</option>
+              <option value="Right delt">Right delt</option>
+              <option value="Abdomen">Abdomen</option>
+            </select>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Time</span>
+            <span class="font-body text-body-lg tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-lg">Today, 8:00 AM</span>
+          </div>
+          <input id="sheet-note" type="text" placeholder="Optional note (e.g. needle gauge, PIP)" class="w-full rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant">
+        </div>
+
+        <button type="button" id="save-inj-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center min-h-[52px] px-gutter-lg py-gutter-sm rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:opacity-90">
+          <span class="font-label text-label-lg" data-design-text-token="label-lg">Save injection</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- TRT Bottom Tab Bar (4 items in thumb zone) -->
+    <nav aria-label="TRT navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-bright dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-sm">
+      <ul class="grid grid-cols-4 items-center">
+        <li>
+          <a href="../trt-today/TrtToday.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="calendar-clock" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Today</span>
+          </a>
+        </li>
+        <li>
+          <a href="../trt-calculator/TrtCalculator.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="calculator" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Calculator</span>
+          </a>
+        </li>
+        <li>
+          <a href="../trt-levels/TrtLevels.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface">
+            <i data-lucide="activity" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Levels</span>
+          </a>
+        </li>
+        <li>
+          <a href="TrtLog.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs text-light-primary dark:text-dark-primary">
+            <i data-lucide="clipboard-list" class="w-5 h-5" stroke-width="1.5" aria-hidden="true"></i>
+            <span class="font-label text-label-sm" data-design-text-token="label-sm">Log</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      lucide.createIcons();
+
+      const backdrop = document.getElementById('log-sheet-backdrop');
+      document.getElementById('open-sheet-btn').addEventListener('click', () => { backdrop.hidden = false; });
+      document.getElementById('close-sheet-btn').addEventListener('click', () => { backdrop.hidden = true; });
+
+      document.getElementById('save-inj-btn').addEventListener('click', () => {
+        const site = document.getElementById('sheet-site').value;
+        const note = document.getElementById('sheet-note').value.trim();
+        const cat = site.toLowerCase().includes('glute') ? 'glute' :
+                    site.toLowerCase().includes('quad') ? 'quad' :
+                    site.toLowerCase().includes('delt') ? 'delt' : 'abdomen';
+        const li = document.createElement('li');
+        li.dataset.siteCat = cat;
+        li.className = 'flex items-start justify-between py-gutter-md gap-gutter-md';
+        li.innerHTML = `
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-title text-title-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">75 mg · 0.38 mL</span>
+            <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">${site}${note ? ' · ' + note : ''}</span>
+          </div>
+          <span class="font-body text-body-md tabular-nums text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0" data-design-text-token="body-md">Today, 8:00 AM</span>
+        `;
+        document.getElementById('injection-list').prepend(li);
+        backdrop.hidden = true;
+      });
+
+      document.querySelectorAll('.site-dot').forEach(dot => {
+        dot.addEventListener('click', () => {
+          document.getElementById('site-status').textContent = dot.dataset.site;
+        });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const f = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.setAttribute('aria-selected', b === btn ? 'true' : 'false');
+            b.className = b === btn
+              ? 'filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm'
+              : 'filter-btn shrink-0 px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm';
+          });
+          document.querySelectorAll('#injection-list > li').forEach(item => {
+            item.hidden = (f !== 'all' && item.dataset.siteCat !== f);
+          });
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
