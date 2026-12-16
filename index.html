@@ -6,6 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Strength Log">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <meta name="theme-color" content="#F4F1EA">
 <title>Strength Log</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -647,6 +651,29 @@ function groupSessionsByDate(entries) {
 }
 
 
+// Save a JSON file. In an iPhone home-screen app a plain download link can open a
+// dead-end viewer, so use the share sheet ("Save to Files") when it is available.
+function saveJSONFile(filename, obj, pretty) {
+  const text = JSON.stringify(obj, null, pretty);
+  try {
+    const file = new File([text], filename, { type: "application/json" });
+    if (navigator.canShare && navigator.share && navigator.canShare({ files: [file] })) {
+      navigator.share({ files: [file], title: filename }).catch(err => {
+        if (err && err.name !== "AbortError") downloadJSONFile(filename, text);
+      });
+      return;
+    }
+  } catch (_) {}
+  downloadJSONFile(filename, text);
+}
+function downloadJSONFile(filename, text) {
+  const url = URL.createObjectURL(new Blob([text], { type: "application/json" }));
+  const a = document.createElement("a");
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 function exportData() {
   try {
     const exportObj = {
@@ -656,13 +683,7 @@ function exportData() {
       settings: { ...settings },         // name, height, age, sex, units
       theme: activeTheme,                // active theme
     };
-    const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "strength-log-" + new Date().toISOString().slice(0,10) + ".json";
-    a.click();
-    URL.revokeObjectURL(url);
+    saveJSONFile("strength-log-" + new Date().toISOString().slice(0,10) + ".json", exportObj, 2);
   } catch(e) { alert("Export failed: " + e.message); }
 }
 
@@ -2624,7 +2645,7 @@ function renderMore() {
       ${rowI("ruler", "Height", `<input class="rowinp" data-chg="height" value="${esc(settings.height || "")}" placeholder="5'11&quot;" autocomplete="off">`)}</ul></section>
     <section class="sec"><h2 class="lbl" style="padding-bottom:6px">Data</h2><ul class="list" style="border-bottom:1px solid var(--ov)">
       ${btnRow("download", "Export training log", "doexport")}${btnRow("upload", "Import from file", "doimport")}${btnRow("trash", "Reset all data", "doreset", "", true)}</ul>
-      <input type="file" id="import-file-input" accept=".json" data-chg="import" hidden><div id="import-status" class="import-status"></div></section>
+      <input type="file" id="import-file-input" accept=".json,application/json,text/plain" data-chg="import" hidden><div id="import-status" class="import-status"></div></section>
     <p class="colophon sm">Strength Log · stored on this device only</p>`;
 }
 
@@ -2890,7 +2911,7 @@ function trtLog() {
       <section style="display:flex;flex-direction:column;gap:4px;padding-top:8px">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><button class="btn ghost" data-act="trtexport">${ic("download", 16)}Export</button><button class="btn ghost" data-act="trtimport">${ic("upload", 16)}Import</button></div>
         <button class="link" style="align-self:center;margin-top:8px" data-act="trtreset">Clear TRT data</button>
-        <input type="file" id="trt-import" accept=".json" data-chg="trtimport" hidden>
+        <input type="file" id="trt-import" accept=".json,application/json,text/plain" data-chg="trtimport" hidden>
         ${trtNote("Stored on this device only. A personal log, not medical advice.")}</section></div>`;
 }
 
@@ -2964,8 +2985,7 @@ Object.assign(ACT, {
   tlabopen(k) { ui.trt.labOpen = ui.trt.labOpen === k ? null : k; render(); },
   tlabdel(id) { if (confirm("Delete this lab result?")) { TRT.deleteLab(id); render(); } },
   trtexport() {
-    const blob = new Blob([JSON.stringify(TRT.exportState(), null, 1)], { type: "application/json" }), a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = "trt-data-" + trtD(Date.now()) + ".json"; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    saveJSONFile("trt-data-" + trtD(Date.now()) + ".json", TRT.exportState(), 1);
   },
   trtimport() { document.getElementById("trt-import").click(); },
   trtreset() { if (confirm("Delete all TRT data on this device (regimen, injections and labs)? This cannot be undone.")) { TRT.reset(); ui.trt.site = null; render(); } },
@@ -2992,6 +3012,12 @@ if (!settings.rest) settings.rest = "90";
 render();
 if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 
+</script>
+<script>
+// Offline support: lets the home-screen app open without a connection.
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
 </script>
 </body>
 </html>
